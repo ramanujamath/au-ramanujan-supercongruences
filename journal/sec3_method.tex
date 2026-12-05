@@ -1,0 +1,61 @@
+\section{The method}\label{sec:method}
+
+\subsection{Single-row identities}
+Let $(F,G)$ be a WZ pair with $G(n,0)=\lambda\,t_n$ for a constant $\lambda\neq0$. We use two kinds of telescoping.
+
+\emph{Truncation at positive $k$.} Suppose that $F(n,k)=0$ for $k>n$ and that $G(0,k)=0$. Summing the relation $F(n,k-1)-F(n,k)=G(n+1,k)-G(n,k)$ over $0\le n<p$ and $k\ge1$ collapses the double sum onto one row:
+\begin{equation}\label{eq:row}
+S(p)=\sum_{k\ge1}G(p,k),
+\end{equation}
+a sum with finitely many nonzero terms.
+
+\emph{Truncation at negative $k$.} Suppose that $F$ and $G$ are written with Gamma functions so that a factor $1/\Gamma(k+cn+1)^e$ vanishes for $k\le-cn-1$. Then the WZ relation holds at all integers $k$, and telescoping over $0\le n<p$ and $-cp\le k<0$ gives
+\[
+S(p)=-\lambda^{-1}\sum_{j=1}^{cp}F(p,-j).
+\]
+We use this form in Section~\ref{sec:pi4}.
+
+In both cases $S(p)$ is an exact finite sum of terms evaluated at $n=p$, and each term is a quotient of factorials of linear forms in $p$ and $k$.
+
+\subsection{Blocks}
+For $N<p^2$, write $N=tp+r$ with $0\le r<p$. Separating the multiples of $p$ gives
+\[
+N!=p^{t}\,t!\prod_{\substack{1\le i\le N\\ p\nmid i}}i,
+\]
+and the last product is a $p$-adic unit. Hence the valuation of a term of the row is a step function of $k$, and the row splits into \emph{blocks} on which the valuation is constant. On each block we write
+\[
+G(p,k)=p^{v}\,\ell(k)\,\bigl(1+p\,\varepsilon_1(k)+p^2\varepsilon_2(k)+\cdots\bigr),
+\]
+where $\ell(k)$ is a hypergeometric term such as $16^k/\binom{2k}{k}^2$ or $\binom{2k}{k}/4^k$, and each $\varepsilon_i$ is a polynomial in harmonic numbers and Fermat quotients. The $\varepsilon_i$ come from the expansion $\log\prod_j(1+cp/j)=\sum_{r\ge1}(-1)^{r+1}(cp)^r\sum_j j^{-r}$.
+
+The terms at the ends of the blocks are closed products. The following lemma reduces each of them to the congruences~\ref{K:wol}--\ref{K:leh}.
+
+\begin{lemma}\label{lem:split}
+For $j\ge1$ and $c\in\Q$ put
+\[
+E_j=\prod_{i=1}^{p-1}\Bigl(1+\frac{jp}i\Bigr),\qquad F_c=\prod_{i=1}^{m}\Bigl(1+\frac{cp}i\Bigr),\qquad D=F_{-1}.
+\]
+\begin{enumerate}
+\item If $a\ge0$ and $0\le b<p$, then $(ap+b)!=a!\,p^a\,(p-1)!^a\,E_1\cdots E_{a-1}\cdot b!\prod_{i=1}^{b}(1+\frac{ap}i)$.
+\item $m!^2=(-1)^m(p-1)!/D$.
+\item Modulo $p^4$ we have $\log E_j\equiv-\frac13(j+j^2)p^3B_{p-3}$ and
+\[
+\log F_c\equiv cpH_m-\tfrac12c^2p^2H^{(2)}_m+\tfrac13c^3p^3H^{(3)}_m .
+\]
+In particular $\log F_c\equiv-2c\,pq+c\,p^2q^2\pmod{p^3}$ and $\log E_j\equiv0\pmod{p^3}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~(1), divide $\{1,\dots,ap+b\}$ into the blocks $\{jp+1,\dots,jp+p-1\}$ for $0\le j<a$, the multiples $p,2p,\dots,ap$, and the tail $\{ap+1,\dots,ap+b\}$. The $j$-th block has product $(p-1)!E_j$, where $E_0=1$. For~(2), pair $u$ with $p-u$ to get $(p-1)!=\prod_{u=1}^{m}u(p-u)=(-1)^mm!^2D$. For~(3), expand the logarithms and apply~\ref{K:wol} and~\ref{K:leh}.
+\end{proof}
+
+For each closed product below, we apply Lemma~\ref{lem:split}(1) to every factorial and Lemma~\ref{lem:split}(2) to the resulting powers of $m!$. All powers of $(p-1)!$ then cancel. What remains is a rational function of $p$, a power of $2^{p-1}=1+pq$, and a monomial in the $E_j$, the $F_c$ and $D$, which Lemma~\ref{lem:split}(3) expands.
+
+\subsection{Single sums}
+After the expansion, each proof reduces to evaluating, modulo $p$ or $p^2$, sums such as
+\[
+\sum_{k=1}^{m}\frac{16^k}{k^a\binom{2k}{k}^2},\qquad
+\sum_{k=1}^{m}\frac{\binom{2k}{k}^2}{16^k k}\,w(k),\qquad
+\sum_{k=0}^{m}\binom{m}{k}x^k\,w(k),
+\]
+where $w(k)$ is a polynomial in harmonic numbers. Individual sums of this kind may involve constants, such as Lucas quotients or finite dilogarithms, that do not appear in the final answer. We arrange the single-row identity so that the sums which occur can be evaluated by exact identities.

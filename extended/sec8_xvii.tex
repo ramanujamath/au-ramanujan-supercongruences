@@ -1,0 +1,118 @@
+\section{The $1/\pi^3$ series XVII modulo $p^8$}\label{sec:xvii}
+
+\begin{theorem}\label{thm:XVII}
+For primes $p>5$, with $t_n=\frac{(\frac12)_n^7}{n!^7}\frac{(6n+1)(28n^2+8n+1)}{64^n}$ (so that $\sum_{n\ge0}t_n=32/\pi^3$),
+\[
+S(p)=\sum_{n<p}t_n\equiv\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}.
+\]
+The congruence modulo $p^7$ has a complete proof. The refinement modulo $p^8$ is computer-assisted, through Lemma~\ref{lem:Lambda}.
+\end{theorem}
+
+\subsection{A classical pair and the single row}
+Au's seed for XVII has a $q\to1$ limit containing $1/(k^2(1-k)_n^2(1+k)_n^2)=\frac{\pi^2}{\sin^2\pi k}\Gamma(n+1-k)^{-2}\Gamma(n+1+k)^{-2}$. Dropping the $1$-periodic factor $\pi^2/\sin^2\pi k$ gives a regular pair:
+\[
+\hat F(n,k)=\frac{(2k+1)n^3(2n-1)(n-k)^2(\frac12)_n^4(\frac12-2k)_n^2(\frac12+2k)_n^2}{(2n-4k-3)^2(2n-4k-1)^2(2n)!\,n!^2\,16^n\,\Gamma(n+1-k)^2\Gamma(n+1+k)^2},
+\]
+\[
+\hat G(n,k)=\frac{(6n+1)(16k^2-28n^2-8n-1)}{8192}\cdot\frac{(\frac12)_n^4(\frac12-2k)_n^2(\frac12+2k)_n^2}{(2n)!\,n!^2\,16^n\,\Gamma(n+1-k)^2\Gamma(n+1+k)^2},
+\]
+with $\hat F(n+1,k)-\hat F(n,k)=\hat G(n,k+1)-\hat G(n,k)$ and $\hat G(n,0)=-t_n/8192$. For $k\ge1$ both vanish when $n<k$, so
+\[
+S(N)=8192\sum_{k=0}^{N-1}\hat F(N,k)\qquad(N\ge1).
+\]
+
+\subsection{Structure of the row}
+Keeping the two pole factors exact,
+\[
+\hat F(p,k)=-\frac{p^5(2k+1)\,U_k}{512\,(4k+1-2p)^2(4k+3-2p)^2},
+\]
+where $U_k$ is an explicit product of factors $(1\pm cp/i)$ (exact formulas for $k<p/2$ and $k>p/2$). Mod $p$, $U_k\equiv Q_k$ with $Q_k=\frac1{16},\frac9{16},\frac{225}{16}$ on $k<p/4$, $p/4<k<3p/4$ and $k>3p/4$. The steps come from the multiples $p,3p,5p$ inside $(\frac12\pm2k)_p$, by Wilson's theorem. Two \emph{special} indices, where $4k+1-2p$ or $4k+3-2p$ equals $\pm p$, have valuation $3$. The middle index $k=m$ has valuation $6$.
+
+Write $u=4k+2-2p=e+tp$ with $0<e<p$ and $t\in\{-2,-1,0,1\}$. Then $t$, and hence $Q$, depends only on $e\bmod4$, and
+\[
+S(p)=8192\hat F(p,0)+8192(\text{special terms})+8192\hat F(p,m)-16p^5\Lambda,
+\]
+where $\Lambda=\sum_{\text{generic }k}(2k+1)U_k/((4k+1-2p)^2(4k+3-2p)^2)$. Expanding $U_k=Q_k\exp(pA_1+p^2A_2+\cdots)$ gives $\Lambda\equiv\Lambda_0+p\Lambda_1+p^2\Lambda_2\pmod{p^3}$. Here $A_1,A_2$ are explicit in the harmonic numbers $H^*_{4k}$, $H_{2k}$, $H_k$ (lower half) and $H^*_{2j}$, $H_j$, $H_k$ (upper half), with $j=2k-p$.
+
+\subsection{Colored harmonic sums}
+Let
+\[
+Z_j(a)=\sum_{\substack{0<n<p\\ n\equiv a\ (4)}}n^{-j},\qquad
+T_{ab}(r,s)=\sum_{\substack{0<n<e<p\\ n\equiv r,\ e\equiv s\ (4)}}n^{-a}e^{-b}.
+\]
+After partial fractions in $e$, $\Lambda_0$ is a combination of the $Z_j$ (depth one). $\Lambda_1$ involves the $32$ double sums $T_{12},T_{21}$, plus lines and boundary terms. $\Lambda_2$ involves weight-$4$ double and triple sums.
+
+\begin{proposition}[relations]\label{prop:rel}
+The following hold mod $p$ (and their lifts mod $p^2$ where stated):
+\begin{enumerate}
+\item stuffle: $T_{ab}(r,s)+T_{ba}(s,r)=Z_a(r)Z_b(s)-[r=s]Z_{a+b}(r)$, with depth-$3$ analogues;
+\item reflection $n\mapsto p-n$;
+\item distribution $n\mapsto2n$ and $n\mapsto4n$;
+\item three- and four-variable sums $\sum_{a+b+c(+d)=Np}$, $N=1,2$, expanded in two different ways: via an outer variable, and by pairing $1/(x_ix_j)=\frac1G(\frac1{x_i}+\frac1{x_j})$ with $G+H=Np$;
+\item the linear shuffle relation for finite colored multiple zeta values (Singer--Zhao; Tasaka): $\sum_{w\in u\sqcup\!\sqcup v}A(w)\equiv(-1)^{|v|}(\prod y)^pA(u,v^*)$.
+\end{enumerate}
+At weight $2$ these give every level-$4$ double sum as elementary. At weight $3$ the provable rank is $30$, against a numerical rank of $31$. At weight $4$ the double-sum rank is $46$ against $47$, and the triple-sum rank is $189$ against $191$.
+\end{proposition}
+
+The gaps mean that one weight-$3$ constant ($\Theta=T_{12}(0,0)$) and one weight-$4$ constant ($\Omega=T_{13}(0,0)$) cannot be eliminated by the provable relations. Numerically each equals an elementary expression plus an irreducible part. The proof never uses the missing relations: it shows that the non-elementary directions cancel \emph{in the provable quotient}.
+
+\subsection{Proof of Au's conjecture (mod $p^7$)}
+At this precision we need $\Lambda_0$ mod $p^2$, $\Lambda_1$ mod $p$, and the closed terms mod $p^7$.
+\begin{itemize}
+\item $\Lambda_0$ reduces exactly to depth-one sums $Z_j(a)$, $j\le3$. These are classical (Lehmer; Z.-H.~Sun~\cite{SunZH}):
+\begin{gather*}
+Z_1(1)\equiv\tfrac12q+\tfrac14c_4q-p(\tfrac14q^2+\tfrac18c_4q^2),\qquad Z_2(1)\equiv\tfrac14E_{p-3}+p\bigl(\tfrac1{24}B_{p-3}-\tfrac1{32}c_4B_{p-3}-\tfrac14\delta E\bigr),\\
+Z_3(1)\equiv\tfrac18B_{p-3}+\tfrac1{64}c_4B_{p-3},
+\end{gather*}
+and similarly for the other classes.
+\item $\Lambda_1$: the weight $W(n,E)$ of the double sum is class-constant except on finitely many explicit lines. The line structure was derived by hand from the index maps $n\mapsto sc\cdot n\bmod p$, $sc\in\{1,2,4\}$. With stuffle, reflection, distribution and the triple-sum symmetry (rank $30$), the interior vector lies in the provable span. Substituting the depth-one values gives
+\[
+\Lambda_1\equiv\tfrac{809}{576}-\tfrac54c_4+\tfrac5{36}q+\tfrac{13}8c_4q+\tfrac{127}{64}c_4B_{p-3}\pmod p.
+\]
+\item Closed terms: $8192\hat F(p,0)\equiv-\frac{p^5}9+p^6(-\frac{10}{27}+\frac{20}9q)$ and $8192\hat F(p,m)\equiv-9p^6$. The two special terms sum to $c_4p^3+p^5(\frac72-\frac72c_4-14E_{p-3})+p^6(-\frac{33}8+3c_4+30c_4B_{p-3}+14\delta E)$. These use the quarter-range value $H_{\lfloor p/4\rfloor}\equiv-3q+\frac32pq^2-p^2q^3+c_4p(E_{2p-4}-2E_{p-3})-\frac7{12}p^2B_{p-3}\pmod{p^3}$, which is derived from Lehmer's half-range values and Sun's $H^{(2)}_{\lfloor p/4\rfloor}$ mod $p^2$.
+\end{itemize}
+The pieces cancel order by order at $p^5$ and $p^6$. This leaves $S(p)\equiv c_4p^3\pmod{p^7}$.
+
+\subsection{Mod $p^8$}
+The final argument rests on two lemmas.
+
+\begin{lemma}[$\Psi$, closed terms]\label{lem:Psi}
+Substitute the expansion of $\Lambda$ into $S(p)$. The remaining closed-term residual is a polynomial in $p,q$ and the quarter- and half-range sums $U_r=Z_r(0)$, $V_r=Z_r(2)$, and it is $\equiv-3p^7E_{p-5}\pmod{p^8}$.
+\end{lemma}
+\begin{proof}
+Use the \emph{$p$-adic Faulhaber method}. For a $p$-adic unit $x$ with $x+M=y+p/4$, $y\in\{\frac14,\frac12,\frac34\}$, and $n=1-r+(p-1)p^e$,
+\[
+\sum_{0\le j<M}(j+x)^{-r}=\lim_{e\to\infty}\frac{B_n(y+p/4)-B_n(x)}{n},
+\]
+because $(j+x)^{(p-1)p^e}\to1$. The limits $b(m)=\lim B_n/n$ and $e(m)=\lim E_n$ exist by Kummer's congruences, and $\lim B_{(p-1)p^e}=1-1/p$. Substituting into the residual and expanding, the coefficients of $p^{-2},\dots,p^6$ vanish identically as polynomials in $q,b(\cdot),e(\cdot)$, in both classes $p\equiv1,3\pmod4$. The $p^7$ coefficient is exactly $-3e(-4)\equiv-3E_{p-5}$.
+\end{proof}
+
+\begin{lemma}[$\Lambda$, bulk]\label{lem:Lambda}
+$\Lambda$ is congruent mod $p^3$ to an explicit polynomial in $Z_j(r)$ ($j\le4$) and $q$, with no $\Theta$, $q\Theta$ or $\Omega$ content.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+We describe what was computed and what a reader must check. The first step contains the one non-rigorous ingredient, which is why the mod $p^8$ statement is labelled computer-assisted: the per-class templates below were \emph{fitted} at two primes in each residue class rather than derived, and a full proof would have to establish their form for all $p$.
+First, $\Lambda_0$ mod $p^3$, $\Lambda_1$ mod $p^2$ and $\Lambda_2$ mod $p$ are written exactly by per-class templates and partial fractions. These are $p$-independent combinations of $Z_j(r)$, $q$, the double sums $T_{ab}(r,s)$ of weight $\le4$, and a triple-sum vector $c_3\cdot T_3$. The templates agree at two primes in each class.
+
+Second, $c_3\cdot T_3$ is reduced to depth $\le2$ by the relations of Proposition~\ref{prop:rel}. All $1899$ relations were rebuilt with their full lower-depth parts and checked exactly. Every double sum is then reduced by the provable weight-$2,3,4$ systems.
+
+Third, the components outside the provable span cancel exactly between $\Lambda_1$ and $\Lambda_2$. In the two-dimensional provable quotients these components are:
+\begin{itemize}
+\item weight $3$: $\Lambda_1$'s vector $c'$ against $\Lambda_2$'s cross-term and plane vectors. The provable quotient has the line $(1,3)$, and the two contributions are $\mp\frac{52}3(1,3)$ for $p\equiv1$ and $\pm26(1,3)$ for $p\equiv3\pmod 4$;
+\item $q\times$weight $3$: the $c_3$ products against $C\cdot S_E$;
+\item weight $4$: $\Lambda_1$'s lift, $t$- and window vectors, totalling $(-\frac{620}7,\frac{836}7)$ for $p\equiv1$ and $(92,-116)$ for $p\equiv3$, against $\Lambda_2$'s exact negatives.
+\end{itemize}
+Finally, the remaining $Z_j(r)$ are expanded by the Faulhaber method. $\Lambda$ minus its fitted digits vanishes identically in $q,b(m),e(m)$ at orders $p^{-2}$ through $p^2$.
+\end{proof}
+
+Together, Lemmas~\ref{lem:Psi} and~\ref{lem:Lambda} prove Theorem~\ref{thm:XVII}. The external inputs are Faulhaber's formula, Kummer's congruences, the residue of $L_p(s,\mathbf1)$ at $s=1$, and the colored shuffle theorem (used only in reducing $c_3\cdot T_3$).
+
+\begin{remark}[quarter-range harmonic numbers]
+As a by-product we obtain, with $n=\lfloor p/4\rfloor$, $\delta^2E=(E_{3p-5}-2E_{2p-4}+E_{p-3})/p^2$ and $\delta B=(B_{2p-4}/(2p-4)-B_{p-3}/(p-3))/p$:
+\begin{align*}
+H_n&\equiv-3q+p(\tfrac32q^2-c_4E_{p-3})+p^2(-q^3-\tfrac7{12}B_{p-3}+c_4\delta E)\\&\quad+p^3(\tfrac34q^4-\tfrac7{36}B_{p-3}-c_4E_{p-5}-\tfrac74\delta B-c_4\delta^2E)\pmod{p^4},\\
+H^{(2)}_n&\equiv4c_4E_{p-3}+p(\tfrac{14}3B_{p-3}-4c_4\delta E)+p^2(\tfrac{14}9B_{p-3}+12c_4E_{p-5}+14\delta B+4c_4\delta^2E)\pmod{p^3},\\
+H^{(3)}_n&\equiv-9B_{p-3}+p(-3B_{p-3}-48c_4E_{p-5}-27\delta B)\pmod{p^2},\qquad H^{(4)}_n\equiv64c_4E_{p-5}\pmod p .
+\end{align*}
+The leading terms are Lehmer's and Sun's. The full formulas were confirmed for all $76$ primes $13\le p<420$.
+\end{remark}

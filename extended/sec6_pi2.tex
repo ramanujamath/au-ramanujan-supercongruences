@@ -1,0 +1,110 @@
+\section{$1/\pi^2$ series: Series IX and VIII}\label{sec:pi2}
+
+\subsection{Series IX}
+\begin{theorem}\label{thm:IX}
+For $p>5$,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^3(\frac12)_{2n}}{n!^5\,64^n}\,(120n^2+34n+3)\equiv3p^2+\frac72p^5B_{p-3}\pmod{p^6}.
+\]
+\end{theorem}
+(Here $(\frac14)_n(\frac34)_n=(\frac12)_{2n}/4^n$.)
+
+\emph{Pair and row.} Zudilin's pair~\cite{Zud} is
+\[
+F(n,k)=\frac{(120n^2-84nk+34n-10k+3)(\frac12)_n^3(\frac12)_{2n+k}}{2^{6n}(1)_n^3(1)_{n-k}^2(\frac12)_k^3},\qquad
+G(n,k)=\frac{(\frac12)_n^3(\frac12)_{2n+k-1}}{2^{6n-8}(1)_{n-1}^3(1)_{n-k}^2(\frac12)_k^3},
+\]
+with $F(n,k-1)-F(n,k)=G(n+1,k)-G(n,k)$. Hence $S(p)=\sum_{k=1}^pG(p,k)$. The valuations are $5$ for $k\le m$, $2$ at $k=m+1$ and $3$ for $k\ge m+2$.
+
+\emph{Pieces.} Write $L_s=\binom{2s}s^2/(16^ss)$.
+\begin{enumerate}
+\item Lower block: $G(p,k)/p^5\equiv\frac34\,16^k/(k^2(2k-1)\binom{2k}k^2)$. By Lemma~\ref{lem:B} the lower block is $\equiv\frac{21}4p^5B_{p-3}$.
+\item Corner: $G(p,m+1)\equiv3p^2(1+pq)^{-10}-\frac{21}2p^5B_{p-3}$.
+\item Edge: $G(p,p)\equiv-15p^3-(90-180q)p^4-(540-1080q+1170q^2)p^5$.
+\item Bulk: for $1\le s\le m-1$, $G(p,m+1+s)\equiv\frac{15}2p^3L_s(1+p\varepsilon_s+p^2\varepsilon_{2,s})$ with
+\[
+\varepsilon_s=-10q+H_s-2O_s-\frac5{2s},\qquad \varepsilon_{2,s}=\tfrac12\varepsilon_s^2+5q^2-\tfrac{11}4H^{(2)}_s-O^{(2)}_s+\frac{25}{8s^2}.
+\]
+\end{enumerate}
+These corrections have exactly the shape of the Series VII corrections. With $u=H_s-2O_s=2H_s-2H_{2s}$,
+\[
+X_2^{\rm IX}=X_2^{\rm VII}+\sum_sL_s\Bigl[-\frac us+\frac4{s^2}+\frac{16q}{s}-4qu+34q^2-2H^{(2)}_s\Bigr].
+\]
+The new sums are closed by Section~\ref{sec:vii}: $\sum_{s<m}L_su/s\equiv16q-2B_{p-3}$ (from $Q_2$), $\sum_{s<m}L_s/s^2\equiv8+\frac{32}3q^3+\frac43B_{p-3}$ and $\sum_{s<m}L_sH^{(2)}_s\equiv4B_{p-3}$ (from Proposition~\ref{prop:kernel}). The assembly is:
+
+\begin{center}\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+order & lower & corner & edge & bulk & total\\\midrule
+$p^2$ & -- & $3$ & -- & -- & $3$\\
+$p^3$ & -- & $-30q$ & $-15$ & $15+30q$ & $0$\\
+$p^4$ & -- & $165q^2$ & $-90+180q$ & $90-180q-165q^2$ & $0$\\
+$p^5$ & $\frac{21}4B$ & $-660q^3-\frac{21}2B$ & $-540+1080q-1170q^2$ & $540-1080q+1170q^2+660q^3+\frac{35}4B$ & $\frac72B$\\\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection{Series VIII as an acceleration of Series IX}
+\begin{theorem}\label{thm:VIII}
+For $p>5$,
+\[
+\sum_{n=0}^{p-1}(-1)^n\binom{2n}{n}^5\frac{820n^2+180n+13}{2^{20n}}\equiv13p^2-\frac76p^5B_{p-3}\pmod{p^6}.
+\]
+\end{theorem}
+
+Use Guillera's integer-$k$ pair for IX~\cite{Gui05}:
+\begin{gather*}
+G(n,k)=(-1)^k(120n^2+84nk+34n+10k+3)\,\beta(n,k),\qquad F(n,k)=\frac{512(-1)^kn^3}{4n-2k-1}\,\beta(n,k),\\
+\beta(n,k)=\frac{\binom{2k}k^3\binom{2n}n^4\binom{4n-2k}{2n-k}}{2^{16n+4k}\binom{2n}k\binom{n+k}n^2},
+\end{gather*}
+which satisfies $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$. Here $G(n,0)$ is the IX summand, and $F(n+1,n)+G(n,n)$ is exactly $\frac14$ of the VIII summand.
+
+\begin{proposition}[acceleration]\label{prop:accVIII}
+For every $N$, $\ S_{\rm VIII}(N)=4S_{\rm IX}(N)+4\sum_{k<N}F(N,k)$.
+\end{proposition}
+\begin{proof}
+Sum the WZ relation over $0\le k<n$. This gives $G(n,0)=F(n+1,n)+G(n,n)-(A(n+1)-A(n))$ with $A(N)=\sum_{k<N}F(N,k)$; then telescope over $n<N$.
+\end{proof}
+
+So Theorem~\ref{thm:VIII} is equivalent to $A(p)\equiv\frac{p^2}4-\frac{91}{24}p^5B_{p-3}\pmod{p^6}$. The row $F(p,\cdot)$ has valuations $3$ ($k<m$), $2$ ($k=m$) and $5$ ($k>m$). The pieces are:
+\begin{itemize}
+\item corner $F(p,m)\equiv\frac{p^2}4(1+pq)^{-6}+\frac{17}{24}p^5B_{p-3}$ (Lemma~\ref{lem:VIIIprod});
+\item tail $\sum_{k>m}F(p,k)\equiv-\frac7{16}p^5B_{p-3}$, which is the IX lower-block sum again;
+\item edge $F(p,0)\equiv-\frac34p^3(1+pq)^{-16}(1+4p+16p^2)$ (Lemma~\ref{lem:VIIIprod});
+\item bulk ($k=m-s$, $1\le s<m$): $F(p,m-s)=\frac38p^3(1+pq)^{-16}L_sU_s$ (Lemma~\ref{lem:VIIIprod}), where $U_s\equiv1+p\varepsilon_s+p^2\varepsilon2_s$ with $\varepsilon_s=10q+3u-\frac3{2s}$ and $\varepsilon2_s=\frac12\varepsilon_s^2-5q^2-\frac34H^{(2)}_s-9O^{(2)}_s+\frac9{8s^2}$.
+\end{itemize}
+Since $\varepsilon=3\varepsilon_{\rm VII}+28q+3/s$, all the bulk sums reduce to Sections~\ref{sec:vii} and the IX computation. The result is $X_1\equiv6-4q+52q^2$ and $X_2\equiv18-12q-6q^2+324q^3-\frac{45}2B_{p-3}$. Adding up gives $A(p)\equiv\frac{p^2}4-\frac{91}{24}p^5B_{p-3}$, and therefore $S_{\rm VIII}\equiv12p^2+p^2+(14-\frac{91}6)p^5B_{p-3}=13p^2-\frac76p^5B_{p-3}$.
+
+\begin{lemma}[products for Series VIII]\label{lem:VIIIprod}
+With $E_j,F_c,D$ as in Lemma~\ref{lem:split}, $a_l=2l-1$ and $L_s=\binom{2s}s^2/(16^ss)$, the following are exact:
+\begin{align*}
+F(p,0)&=-\frac{3p^3}{4(1-4p)}\cdot\frac{E_1^3E_2E_3}{(1+pq)^{16}},\qquad
+F(p,m)=\frac{p^2}4\cdot\frac{E_1^4E_2\,D^3}{F_1^3\,(1+pq)^{18}},\\
+F(p,m-s)&=K_p\,L_s\,\hat S_s\quad(1\le s<m),\qquad K_p=\frac{3p^3}8\cdot\frac{E_1^4E_2\,D^3}{F_1^3\,(1+pq)^{18}},\\
+\hat S_s&=\frac{\prod_{i\le2s+1}(1+\frac{3p}i)\,\prod_{l\le s}(1-\frac p{a_l})^3(1-\frac{3p}{a_l})^2}{\prod_{j\le2s}(1-\frac pj)^3\,\prod_{l\le s+1}(1+\frac{3p}{a_l})\,(1+\frac{3p}{2s})}.
+\end{align*}
+Consequently $F(p,0)$ and $F(p,m)$ have the stated expansions, $K_p\equiv\frac38p^3(1+pq)^{-6}\pmod{p^6}$, and $U_s=(1+pq)^{10}\hat S_s\cdot(1+O(p^3))$ has the stated expansion mod $p^3$.
+\end{lemma}
+\begin{proof}
+\emph{Identities.} Here $k=m-s$ gives $2k=p-1-2s$, $4p-2k=3p+1+2s$, $2p-k=p+m+1+s$, $p+k=p+m-s$ and $4p-2k-1=3p+2s$, so
+\[
+\beta(p,m-s)=\frac{(p-1-2s)!^3\,(3p+1+2s)!\,\binom{2p}p^4\,p!^2}{(m-s)!^3\,(p+m+1+s)!\,(2p)!\,(p+m-s)!^2\,2^{16p+4m-4s}}.
+\]
+Apply Lemma~\ref{lem:split}(1) with $b=m+1+s$ and $b=m-s$, and use
+\[
+(m-s)!=\frac{m!}{(-\frac12)^s(2s-1)!!\prod_{l\le s}(1-\frac p{a_l})},\qquad (m+1+s)!=m!\,\frac{(2s+1)!!}{2^{s+1}}\prod_{l\le s+1}\Bigl(1+\frac p{a_l}\Bigr),
+\]
+which come from $m-i=-\frac12(2i+1)(1-\frac p{2i+1})$ and $m+l=\frac12(2l-1)(1+\frac p{2l-1})$. Also $\prod_{i\le m\pm r}(1+\frac pi)$ differs from $F_1$ by the factors $1+\frac p{m+l}=\frac{3p+a_l}{p+a_l}$, and $(1+\frac p{a})\frac{3p+a}{p+a}=1+\frac{3p}a$, $(1-\frac pa)\frac{3p-a}{p-a}=1-\frac{3p}a$. The $s$-dependent rational numbers combine to $(-1)^{m}\cdot2\cdot\frac{(2s-1)!!^4}{(2s)!^2\cdot2s}=c_4L_s$, and Lemma~\ref{lem:split}(2) removes $m!^6$; the $s$-independent remainder is $K_p$. The identities for $F(p,0)$ and $F(p,m)$ are the same computation with $s$ absent.
+
+\emph{Expansions.} By Lemma~\ref{lem:split}(3), modulo $p^4$,
+\[
+3\log\frac D{F_1}=-6pH_m-2p^3H^{(3)}_m\equiv12pq-6p^2q^2+4p^3q^3+\tfrac{15}2p^3B_{p-3},
+\]
+$\log E_1^4E_2\equiv-\frac{14}3p^3B_{p-3}$, and $-18\log(1+pq)\equiv-18pq+9p^2q^2-6p^3q^3$. The sum is $-6\log(1+pq)+\frac{17}6p^3B_{p-3}$, which gives $F(p,m)$ mod $p^6$ and $K_p$ mod $p^6$ (the $B_{p-3}$ term of $K_p$ only enters at $p^6$). For $F(p,0)$ only relative precision $p^3$ is needed, where $E_j\equiv1$.
+
+For $\hat S_s$ modulo $p^3$, the logarithms of the five products are $3pH_{2s+1}-\frac92p^2H^{(2)}_{2s+1}$; $-3pO_s-\frac32p^2O^{(2)}_s$ and $-6pO_s-9p^2O^{(2)}_s$; $3pH_{2s}+\frac32p^2H^{(2)}_{2s}$; $-3pO_{s+1}+\frac92p^2O^{(2)}_{s+1}$; and $-\frac{3p}{2s}+\frac{9p^2}{8s^2}$. Using $H_{2s+1}-O_{s+1}=H_{2s}-O_s$, $H_{2s}=O_s+\frac12H_s$ and $H^{(2)}_{2s}=O^{(2)}_s+\frac14H^{(2)}_s$, the total is
+\[
+p\Bigl(3H_s-6O_s-\frac3{2s}\Bigr)+p^2\Bigl(-\frac34H^{(2)}_s-9O^{(2)}_s+\frac9{8s^2}\Bigr).
+\]
+Together with $K_p\equiv\frac38p^3(1+pq)^{-16}\cdot(1+pq)^{10}$ and $\log(1+pq)^{10}\equiv10pq-5p^2q^2$, this is exactly $\log(1+p\varepsilon_s+p^2\varepsilon2_s)$ mod $p^3$, with $u=H_s-2O_s$.
+\end{proof}

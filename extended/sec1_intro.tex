@@ -1,0 +1,110 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Ramanujan-type series and their truncations}
+A \emph{Ramanujan-type series} is an identity
+\[
+\sum_{n=0}^{\infty} t_n=\frac{C}{\pi^k},\qquad t_n=P(n)\,\frac{\prod_{i}(a_i)_n}{n!^{d}}\,z^n,
+\]
+where $(a)_n=a(a+1)\cdots(a+n-1)$ is the rising factorial, the $a_i$ are rationals with small denominators, $P$ is a polynomial, $z$ is rational and $C$ is algebraic. Van Hamme, Zudilin and others observed that the \emph{truncations}
+\[
+S(p)=\sum_{n=0}^{p-1}t_n
+\]
+satisfy surprisingly strong congruences modulo powers of a prime $p$ (``supercongruences''), with $1/\pi^k$ replaced by $p^k$ times a sign~\cite{Zud,Long,GuoZud}.
+
+K.~C.~Au~\cite{AuJSC,Au} recently produced $q$-analogues of a large family of such series, by building Wilf--Zeilberger pairs from ``seeds'' (Dougall's ${}_7F_6$ summation and its relatives). His examples include classical $1/\pi$ series (I--VI, X, XVI, \dots), the $1/\pi^2$ series of Guillera (VII--IX), Gourevich's $1/\pi^3$ series (XVII) and the $1/\pi^4$ series of Cullen (XIII) and Zhao (XIV). Au also conjectured that the XVII truncation satisfies $S(p)\equiv(-1/p)p^3\pmod{p^7}$.
+
+\subsection{A uniform $p$-adic law}
+Let $a=P(0)$ be the constant term of the polynomial, let $k$ be the power of $\pi$, and let $\chi$ be the quadratic character for which the leading term is $a\chi(p)p^k$ (see Table~\ref{tab:main}).
+
+\begin{observation}[the $p$-adic law]\label{obs:law}
+For each series in Table~\ref{tab:main}, there are a rational constant $c$ and a quadratic character $\psi$ with $\psi(-1)=(-1)^k$ such that, for every prime $13\le p<300$,
+\begin{equation}\label{eq:law}
+S(p)\equiv a\,\chi(p)\,p^{k}+c\,p^{2k+1}L(2+k-p,\psi)\pmod{p^{2k+2}}.
+\end{equation}
+\end{observation}
+
+Here $L(s,\psi)$ is the Dirichlet $L$-function. Its values at non-positive integers are rational and are expressed through Bernoulli or Euler numbers:
+\begin{gather*}
+L(3-p,\chi_{-4})=\tfrac12E_{p-3},\qquad L(5-p,\chi_{-4})=\tfrac12E_{p-5},\\
+L(4-p,\mathbf 1)\equiv\tfrac13B_{p-3},\qquad L(6-p,\mathbf 1)\equiv\tfrac15B_{p-5}\pmod p.
+\end{gather*}
+The even-character cases ($1/\pi^2$, $1/\pi^4$) therefore produce Bernoulli numbers and the odd ones ($1/\pi$, $1/\pi^3$) produce Euler numbers or twisted $L$-values.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Series & $P(n)$; parameters; $z$ & leading term & correction & status here\\
+\midrule
+II & $6n+1$; $(\frac12)^3$; $\frac14$ & $p\Leg{-1}{p}$ & $-p^3E_{p-3}$ & known (Mao--Wen)\\
+III & $42n+5$; $(\frac12)^3$; $\frac1{64}$ & $5p\Leg{-1}{p}$ & $-p^3E_{p-3}$ & Thm~\ref{thm:III}\\
+V, VI & $20n+3$; $(\frac12,\frac14,\frac34)$; $-\frac14$ & $3p\Leg{-1}{p}$ & $3p^3E_{p-3}$ & known (arXiv:1910.00779)\\
+IV & $6n+1$; $(\frac12)^3$; $-\frac18$ & $p\Leg{-2}{p}$ & $p^3L(3-p,\chi_{-8})$ & Thm~\ref{thm:IV}\\
+I & $154n+15$; $(\frac12,\frac16,\frac56)$; $-\frac{27}{512}$ & $15p\Leg{-2}{p}$ & $15p^3L(3-p,\chi_{-8})$ & Thm~\ref{thm:I}\\
+XVI & $8n+1$; $(\frac12,\frac14,\frac34)$; $\frac19$ & $p\Leg{-3}{p}$ & $-\frac{15}8p^3L(3-p,\chi_{-3})$ & Thm~\ref{thm:XVI}\\
+X & $28n+3$; $(\frac12,\frac14,\frac34)$; $-\frac1{48}$ & $3p\Leg{-3}{p}$ & $\frac{15}8p^3L(3-p,\chi_{-3})$ & Thm~\ref{thm:XVI}\\
+(1103) & $26390n+1103$; $(\frac12,\frac14,\frac34)$; $\frac1{99^4}$ & $1103p\Leg{-2}{p}$ & $-\frac5{1089}p^3L(3-p,\chi_{-8})$ & control; App.~\ref{app:1103}\\
+VII & $20n^2+8n+1$; $(\frac12)^5$; $-\frac14$ & $p^2$ & $-\frac76p^5B_{p-3}$ & Thm~\ref{thm:VII}\\
+VIII & $820n^2+180n+13$; $(\frac12)^5$; $-\frac1{2^{10}}$ & $13p^2$ & $-\frac76p^5B_{p-3}$ & Thm~\ref{thm:VIII}\\
+IX, XV & $120n^2+34n+3$; $(\frac12)^3(\frac14,\frac34)$; $\frac1{16}$ & $3p^2$ & $\frac72p^5B_{p-3}$ & Thm~\ref{thm:IX}\\
+XVII & $(6n+1)(28n^2+8n+1)$; $(\frac12)^7$; $\frac1{64}$ & $\Leg{-1}{p}p^3$ & $-3p^7E_{p-5}$ & Thm~\ref{thm:XVII}\\
+XIII & $P_{13}(n)$; $(\frac12)^7(\frac14,\frac34)$; $\frac1{2^{12}}$ & $21p^4$ & $\frac{279}{20}p^9B_{p-5}$ & mod $p^6$, Thm~\ref{thm:pi4}\\
+XIV & $P_{14}(n)$; $(\frac12)^5(\frac14,\frac34,\frac13,\frac23)$; $-\frac{27}{256}$ & $9p^4$ & $-\frac{837}{10}p^9B_{p-5}$ & mod $p^8$, Thm~\ref{thm:pi4}\\
+\bottomrule
+\end{tabular}}
+\caption{The series studied, with the constants of the law~\eqref{eq:law}. Here $P_{13}(n)=43680n^4+20632n^3+4340n^2+466n+21$ and $P_{14}(n)=4528n^4+3180n^3+972n^2+147n+9$. ``Parameters'' lists the upper Pochhammer symbols; the lower ones are $n!^{d}$ with $d$ equal to their number.}
+\label{tab:main}
+\end{table}
+
+For Series VII the law also appears to hold for truncations at $p^2-1$: for $p=13,17,19,23$ we found $\sum_{n<p^2}t_n\equiv p^4-\tfrac76p^7B_{p-3}\pmod{p^8}$. This suggests a family $p^{2r}-\tfrac76p^{2r+3}B_{p-3}\pmod{p^{2r+4}}$, a $1/\pi^2$ analogue of a conjecture of Z.-W.~Sun for $\sum(3n+1)\binom{2n}{n}^3/16^n$, which has the same constant $7/6$.
+
+\subsection{Main results}
+``Proved'' below means: proved for all primes $p>5$ (or $p>11$ where stated), assuming the classical congruences listed in Section~\ref{sec:notation} (Wolstenholme, Glaisher, Lehmer, Morley--Carlitz, Jacobsthal, Z.-H.~Sun's quarter-range values) and the specific published congruences cited at the point of use. Every step was also checked numerically. Steps called ``routine'' are finite expansions of explicit products, all of which reduce by Lemma~\ref{lem:split} to the classical inputs. The only results that depend on machine computation beyond checking are the mod $p^8$ case of Theorem~\ref{thm:main3} (labelled computer-assisted) and the $p^9$ digit in Proposition~\ref{prop:dominant}(b), which no theorem uses. The WZ certificates are rational-function identities found and verified by computer algebra, as is standard.
+
+\begin{theorem}[$1/\pi$ series, mod $p^4$]\label{thm:main1}
+The law~\eqref{eq:law} holds mod $p^4$ for Series III, IV, I, XVI and X.
+\end{theorem}
+
+\begin{theorem}[$1/\pi^2$ series, mod $p^6$]\label{thm:main2}
+The law~\eqref{eq:law} holds mod $p^6$ for Series VII, IX and VIII.
+\end{theorem}
+
+\begin{theorem}[$1/\pi^3$, mod $p^8$]\label{thm:main3}
+For Gourevich's series XVII,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^7}{n!^7}\,\frac{(6n+1)(28n^2+8n+1)}{64^n}\equiv\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}.
+\]
+The congruence mod $p^7$ (Au's conjecture) is proved. The mod $p^8$ refinement is \emph{computer-assisted}: one step (Lemma~\ref{lem:Lambda}) uses an exact but machine-performed reduction with $1899$ relations among colored harmonic sums, and coefficient templates fixed by matching at two primes per residue class.
+\end{theorem}
+
+\begin{theorem}[$1/\pi^4$]\label{thm:main4}
+For primes $p>5$,
+\[
+S_{\rm XIII}(p)\equiv 21p^4\pmod{p^6},\qquad S_{\rm XIV}(p)\equiv 9p^4\pmod{p^8}.
+\]
+Moreover $S_{\rm XIV}(p)\equiv 9p^4\pmod{p^9}$ if and only if the congruence
+\begin{equation}\tag{C}
+\sum_{t=1}^{(p-1)/2}\frac{(-1)^t\,(566t^2-445t+89)\binom{3t}{t}}{t^4\,(2t-1)\,(3t-1)\,\binom{2t}{t}^3}\equiv 0\pmod p
+\end{equation}
+holds.
+\end{theorem}
+
+(C) holds for all primes $7\le p<1500$, but not mod $p^2$. It is the $p$-adic counterpart of a $\pi^4$ series that we found numerically (Section~\ref{sec:C}):
+\[
+\sum_{t\ge1}\frac{(-1)^t\,(566t^2-445t+89)\binom{3t}{t}}{t^4(2t-1)(3t-1)\binom{2t}{t}^3}=-\frac25\pi^4 .
+\]
+
+\subsection{Methods in brief}
+All proofs follow one template (Section~\ref{sec:method}). Take a WZ pair $(F,G)$ whose $k=0$ column is the series. Find a \emph{single-row identity} expressing $S(p)$ exactly as a finite sum of closed products $G(p,k)$ or $F(p,k)$. Split that row into blocks by $p$-adic valuation. Expand each block in $p$ to the required relative precision. The resulting single sums are binomial--harmonic sums mod small powers of $p$. Evaluating them is the real work, and new tools are needed for it:
+\begin{itemize}
+\item a parameter-shift identity for $\sum_k\binom{x}{k}\binom{-1-x}{k}/k$ (Lemma~\ref{lem:R});
+\item a \emph{finite arcsine-squared identity} (Theorem~\ref{thm:arcsin});
+\item the functional equations of finite dilogarithms, proved from scratch in characteristic $p$ (Section~\ref{sec:chi3});
+\item for XVII, a complete reduction of level-$4$ colored multiple harmonic sums of weights $3$ and $4$ to depth-one sums (Section~\ref{sec:xvii}).
+\end{itemize}
+Two \emph{acceleration identities} reduce Series I to Series IV and Series VIII to Series IX: in each case the faster series is a diagonal of the slower series' WZ pair.
+
+\subsection{Organisation}
+Section~\ref{sec:notation} fixes notation and lists the classical inputs, and Section~\ref{sec:method} describes the method. Section~\ref{sec:vii} gives the complete proof for Series VII, the model case. Sections~\ref{sec:pi1}--\ref{sec:chi3} treat the $1/\pi$ and $1/\pi^2$ series, and Section~\ref{sec:xvii} treats XVII. Section~\ref{sec:pi4} treats XIII and XIV and contains the analysis of (C). Section~\ref{sec:open} lists open problems. Appendix~\ref{app:verify} describes the numerical verification, and Appendix~\ref{app:1103} audits an independent proof for the $1103$ series.

@@ -1,0 +1,8 @@
+# identity: sum_{k=1}^n K(n,k) w(k) = closed form;  name=Hk/k, order J=3
+# recurrence coefficients c_0..c_J (polynomials in n):
+(n + 1)**3/8
+-(n**3 + 5*n**2 + 11*n + 9)/8
+-(n**3 + 7*n**2 + 19*n + 19)/8
+(n + 3)**3/8
+# certificate g(n,k) (G = K(n,k) g):
+k*(Hk*k*(2*k*n**2 + 8*k*n + 9*k + n**2 + 4*n + 3) + 2*k**3 - 3*k**2 - 2*k*n**2 - 8*k*n - 8*k - n**2 - 4*n - 3)/(2*(k - n - 3)*(k - n - 2)*(k - n - 1))

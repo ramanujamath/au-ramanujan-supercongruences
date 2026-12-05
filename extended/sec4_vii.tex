@@ -1,0 +1,221 @@
+\section{The model case: Series VII modulo $p^6$}\label{sec:vii}
+
+\begin{theorem}\label{thm:VII}
+For primes $p>5$,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^5}{n!^5}\,(20n^2+8n+1)\,\frac{(-1)^n}{4^n}\equiv p^2-\frac76\,p^5B_{p-3}\pmod{p^6}.
+\]
+\end{theorem}
+
+Zudilin~\cite{Zud} lists this as conjectural modulo $p^5$. The case $p=5$ was checked directly.
+
+\subsection{The WZ pair and the single row}
+Zudilin's pair is
+\[
+F(n,k)=(20n^2-12nk+8n-2k+1)\,\frac{(-1)^{n+k}(\frac12)_n^3(\frac12)_{n+k}(\frac12)_{n-k}}{4^n\,(1)_n^3\,(1)_{n-k}^2\,(\frac12)_k^2},
+\]
+\[
+G(n,k)=\frac{32n^3\,F(n,k)}{(2n+2k-1)(20n^2-12nk+8n-2k+1)}.
+\]
+It satisfies $F(n,k-1)-F(n,k)=G(n+1,k)-G(n,k)$, with $F(n,k)=0$ for $k>n$ and $G(0,k)=0$; also $F(n,0)=t_n$.
+
+Summing over $0\le n<p$ and $1\le k\le m$ gives the classical three-piece split
+\[
+S(p)=F(m,m)+\sum_{j=1}^{m}F(m+j,m)+\sum_{k=1}^{m}G(p,k)
+\]
+(corner $+$ tail $+$ WZ sum). Expanding the tail term by term leads to sums of $(-1)^j/\binom{2j}{j}$. These carry Fibonacci quotients that cancel only in the total; see Remark~\ref{rem:golden}.
+
+We avoid this by rearranging. Summing the WZ relation in $k$ from $m$ to $n$, for each $n$ in the tail, rewrites the tail as $\sum_{n=m+1}^{p-1}(F(n,n)-G(n,n))+\sum_{k=m+1}^{p-1}G(p,k)$. Since $F(n,n+1)=G(n,n+1)=0$, the WZ relation at $k=n+1$ gives $F(n,n)=G(n+1,n+1)$, so the diagonal telescopes. The result is the single-row identity
+\begin{equation}\label{eq:VIIrow}
+S(p)=\sum_{k=1}^{p}G(p,k).
+\end{equation}
+
+\subsection{Blocks}
+For $1\le k\le m$ each $G(p,k)$ has valuation $5$; $G(p,m+1)$ has valuation $2$; $G(p,p)$ has valuation $3$; and $G(p,m+1+s)$, $1\le s\le m-1$, has valuation $3$. We write
+\[
+S(p)=\underbrace{\sum_{k\le m}G(p,k)}_{\text{lower}}+G(p,m+1)+\underbrace{\sum_{s=1}^{m-1}G(p,m+1+s)}_{\text{bulk}}+G(p,p),
+\]
+and prove the values in Table~\ref{tab:vii}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Piece & value mod $p^6$ & inputs\\
+\midrule
+lower & $-\frac74p^5B_{p-3}$ & Lemma~\ref{lem:B}\\
+$G(p,m+1)$ & $p^2\,2^{-6(p-1)}-\frac{13}6p^5B_{p-3}$ & closed product, \ref{K:wol}--\ref{K:mor}\\
+$G(p,p)$ & $-3p^3-(12-24q)p^4-(48-96q+108q^2)p^5$ & closed product\\
+bulk & $\frac32p^3\bigl[S_0+pX_1+p^2X_2\bigr]$ & Lemmas~\ref{lem:X1},~\ref{lem:X2}\\
+\bottomrule
+\end{tabular}
+\caption{The pieces of the VII row. The $q$-terms cancel at $p^3,p^4,p^5$; the $B_{p-3}$ coefficients add to $-\frac{13}6+\frac{11}4-\frac74=-\frac76$.}\label{tab:vii}
+\end{table}
+
+\subsection{The lower block}
+By Legendre's formula, for $1\le k\le m$,
+\[
+\frac{G(p,k)}{p^5}\equiv-\frac{16^k}{4k^2(2k-1)\binom{2k}{k}^2}\pmod p,\qquad\frac1{k^2(2k-1)}=-\frac2k-\frac1{k^2}+\frac4{2k-1}.
+\]
+So the lower block is governed by the following lemma.
+
+\begin{lemma}\label{lem:B}
+Let $T_k=16^k/\binom{2k}{k}^2$. Then, modulo $p$,
+\[
+\text{(B1)}\ \sum_{k=1}^m\frac{T_k}{k}\equiv-2E_{p-3},\qquad
+\text{(B2)}\ \sum_{k=1}^m\frac{T_k}{k^2}\equiv-8E_{p-3},\qquad
+\text{(B3)}\ \sum_{k=1}^m\frac{T_k}{2k-1}\equiv\tfrac74B_{p-3}-3E_{p-3}.
+\]
+Consequently $\sum_{k\le m}T_k/(k^2(2k-1))\equiv7B_{p-3}$, and the lower block is $\equiv-\frac74p^5B_{p-3}\pmod{p^6}$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:halfbinom}, $T_k\equiv1/\binom mk^2$, so $T_k\equiv T_{m-k}$ for $0\le k\le m$.
+
+(B2) Since $k\binom mk=m\binom{m-1}{k-1}$ and $m^2\equiv\frac14$, we get $\sum_k T_k/k^2\equiv4\sum_{i=0}^{m-1}\binom{m-1}{i}^{-2}$. Mao and Sun~\cite[eq.~(2.8), $a=1$]{MaoSun} evaluate the latter sum as $-2E_{p-3}$.
+
+(B1) The ratio $T_{k+1}/T_k=4(k+1)^2/(2k+1)^2$ gives the exact identity
+\[
+\sum_{k=1}^{m}T_k\Bigl(\frac4k-\frac1{k^2}\Bigr)=\frac{(2m+1)^2T_{m+1}}{(m+1)^2}-4 .
+\]
+Here $(2m+1)^2=p^2$ cancels the $p^2$ in the denominator of $T_{m+1}$, and the right side is $\equiv4-4=0$. Hence (B1) $\equiv\frac14$(B2).
+
+(B3) Reflect $k\mapsto m-k$; then $1/(2k-1)$ becomes $-1/(2(k+1))\pmod p$. Shifting with $T_k/(k+1)=T_{k+1}(2k+1)^2/(4(k+1)^3)$ gives
+\[
+\text{(B3)}\equiv-\tfrac12\Bigl(\text{(B1)}-\text{(B2)}+\tfrac14\sum_{i\le m}\frac{T_i}{i^3}\Bigr).
+\]
+Finally use Z.-W.~Sun's congruence $\sum_{k\le m}16^k/(k^3\binom{2k}{k}^2)\equiv-14B_{p-3}$~\cite{SunZW}.
+\end{proof}
+
+\subsection{The bulk}
+Put $L(s)=\binom{2s}{s}^2/(16^s s)$. For $1\le s\le m-1$, an exact expansion of the factorials gives
+\[
+G(p,m+s+1)\equiv\tfrac32\,p^3L(s)\bigl(1+p\,\varepsilon_s+p^2\varepsilon'_s\bigr)\pmod{p^6},
+\]
+with
+\begin{align*}
+\varepsilon_s&=-6q+H_s-2O_s-\frac3{2s},\\
+\varepsilon'_s&=\tfrac12H_s^2-2H_sO_s+2O_s^2-\tfrac34H^{(2)}_s-O^{(2)}_s-\frac{3H_s}{2s}+\frac{3O_s}{s}+\frac9{4s^2}-6qH_s+12qO_s+\frac{9q}{s}+21q^2.
+\end{align*}
+So the bulk equals $\frac32p^3[S_0+pX_1+p^2X_2]$ with
+\[
+S_0=\sum_{s<m}L(s)\ (\text{mod }p^3),\qquad X_1=\sum_{s<m}L(s)\varepsilon_s\ (\text{mod }p^2),\qquad X_2=\sum_{s<m}L(s)\varepsilon'_s\ (\text{mod }p).
+\]
+
+\emph{$S_0$.} This is the full-range sum $\sum_{k<p}\binom{2k}{k}^2/(16^kk)\equiv-2H_m\pmod{p^3}$ (Tauraso~\cite{Tau}), minus the upper half, which is $\equiv\frac72p^2B_{p-3}$ (Z.-W.~Sun), minus the $s=m$ term, which is $L(m)\equiv-2(1+pq)^2(1+p+p^2)$ by Carlitz.
+
+\subsection{The Legendre kernel}
+The key device is Tauraso's kernel
+\[
+K(n,k)=(-1)^k\binom nk\binom{n+k}{k},
+\]
+the coefficients of the shifted Legendre polynomial $P_n(1-2x)$. At $n=m$,
+\[
+K(m,k)=\frac{\binom{2k}{k}^2}{16^k}\prod_{i=1}^{k}\Bigl(1-\frac{p^2}{(2i-1)^2}\Bigr),
+\]
+so $L(s)\equiv K(m,s)/s\pmod{p^2}$.
+
+\begin{proposition}[kernel identities]\label{prop:kernel}
+For all $n\ge1$, with $N_n=\sum_{i\le n}(-1)^iH_i/i^2$:
+\begin{align*}
+\sum_{k=1}^{n}\frac{K(n,k)}{k}&=-2H_n, &
+\sum_{k=1}^{n}\frac{K(n,k)}{k^2}&=-2H_n^2,\\
+\sum_{k=1}^{n}\frac{K(n,k)}{k^3}&=-\tfrac43H_n^3-\tfrac23H^{(3)}_n, &
+\sum_{k=1}^{n}\frac{K(n,k)}{k^4}&=-\tfrac23H_n^4-\tfrac43H_nH^{(3)}_n,\\
+\sum_{k=1}^{n}\frac{K(n,k)H_k}{k}&=2\hat H^{(2)}_n, &
+\sum_{k=1}^{n}\frac{K(n,k)H_{2k}}{k}&=2\hat H^{(2)}_n-H^{(2)}_n,\\
+\sum_{k=1}^{n}\frac{K(n,k)H^{(2)}_k}{k}&=-2H^{(3)}_n, &
+\sum_{k=1}^{n}\frac{K(n,k)H_k^2}{k}&=2H^{(3)}_n-4\hat H^{(3)}_n+8N_n,\\
+\sum_{k=1}^{n}\frac{K(n,k)H_k}{k^2}&=4H_n\hat H^{(2)}_n+2\hat H^{(3)}_n-4N_n.
+\end{align*}
+Sums weighted by $H_{n+k}$, $H_kH_{n+k}$ and $H_{n+k}^2-H^{(2)}_{n+k}$ against $K(n,k)/k$, and $\sum_k K(n,k)H_{n+k}/k^2$, also have closed forms in the same basis.
+\end{proposition}
+
+\begin{proof}
+\emph{Pure powers.} Put $F_s(n)=\sum_kK(n,k)/k^s$. From $K(n+1,k)=K(n,k)(n+1+k)/(n+1-k)$, creative telescoping with certificate $R=2k^2/((n+1)^{s+1}(k-n-1))$ gives
+\[
+F_s(n+1)-F_s(n)=\sum_{j=1}^{s-1}\frac{2F_{s-j}(n)}{(n+1)^j}-\frac{2}{(n+1)^s}.
+\]
+The stated closed forms satisfy this recurrence with $F_s(0)=0$, so they hold by induction.
+
+\emph{Harmonic weights.} Each weight is a parameter derivative of a hypergeometric factor:
+$\binom{e+k-1}{k}=\frac ek(1+eH_{k-1}+\cdots)$;
+$(1+f)_k(1-f)_k/k!^2=1-f^2H^{(2)}_k+\cdots$;
+$(1+g)_k/k!=1+gH_k+\cdots$;
+$(\frac12+g)_k/(\frac12)_k=1+2gO_k+\cdots$;
+$(n+1+f)_k/(n+1)_k=1+f(H_{n+k}-H_n)+\cdots$.
+For each family, Zeilberger's algorithm gives a recurrence in $n$ of order $2$ to $4$. Its certificate was verified as a rational identity, and the boundary terms vanish. Expanding in the parameters gives recurrences for the coefficient sums. The closed forms satisfy them identically (checked symbolically, using shift rules for $H,H^{(r)},\hat H^{(r)},N$), and they agree with the defining sums for $n\le29$, which fixes the initial values.
+\end{proof}
+
+\begin{lemma}\label{lem:X1}
+$X_1\equiv(6-20q-12q^2)+p\bigl(12-8q-36q^2+\tfrac{14}3B_{p-3}\bigr)\pmod{p^2}$.
+\end{lemma}
+
+\begin{proof}
+Exactly, $\varepsilon_s=-6q+2H_s-2H_{2s}-\frac{3}{2s}$. By Proposition~\ref{prop:kernel} the alternating sums cancel:
+\[
+\sum_{s=1}^{m}\frac{K(m,s)}{s}\varepsilon_s=12qH_m+2H^{(2)}_m+3H_m^2\equiv-12q^2+\tfrac{14}3pB_{p-3}\pmod{p^2},
+\]
+by~\ref{K:leh}. Subtracting the $s=m$ term (Carlitz, and $H_{p-1}\equiv0$) gives the claim.
+\end{proof}
+
+\subsection{The second-order sum}
+Write $D_s=H_{2s}-H_s$. Mod $p$, and after moving the $O^{(2)}$-part into $S_0$,
+\[
+\varepsilon'_s+O^{(2)}_s=2D_s^2+\frac{3D_s}{s}+12qD_s-\tfrac34H^{(2)}_s+\frac9{4s^2}+\frac{9q}{s}+21q^2.
+\]
+Every term except the first two is a closed kernel sum. The two remaining sums are
+\[
+Q=\sum_{k=1}^{m}\frac{\binom{2k}{k}^2D_k^2}{16^kk},\qquad Q_2=\sum_{k=1}^{m}\frac{\binom{2k}{k}^2D_k}{16^kk^2}.
+\]
+
+\begin{lemma}\label{lem:X2}
+$Q_2\equiv B_{p-3}$ and $Q\equiv-\frac72B_{p-3}\pmod p$. Consequently
+$X_2\equiv18-60q+106q^2+36q^3-\frac12B_{p-3}\pmod p$.
+\end{lemma}
+
+\begin{proof}
+Mod $p$ we have $2(m+i)=(2i-1)+p$, hence $O_k\equiv\frac12(H_{m+k}-H_m)$ and $D_k\equiv\frac12(H_{m+k}-H_k-H_m)$. For $Q_2$ all three resulting kernel sums are closed, and the alternating terms cancel at $n=m$:
+\[
+Q_2\equiv\tfrac12\bigl(2H_mH^{(2)}_m-H^{(3)}_m\bigr)\equiv B_{p-3},
+\]
+since $H^{(2)}_m\equiv0$ and $H^{(3)}_m\equiv-2B_{p-3}$. For $Q$, the same substitution leaves exactly one non-closed piece, $\sum_kK(m,k)H^{(2)}_{m+k}/k\equiv 4R$, where $R$ is the sum of Lemma~\ref{lem:R} below. Every other piece is closed, and $R\equiv-\frac72B_{p-3}$ gives the value of $Q$. Reassembling $X_2$ from these values gives the stated formula.
+\end{proof}
+
+\begin{lemma}\label{lem:R}
+\[
+R=\sum_{k=1}^{m}\frac{\binom{2k}{k}^2}{16^k\,k}\,O^{(2)}_k\equiv-\frac72B_{p-3}\pmod p.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $c_k(x)=\binom xk\binom{-1-x}{k}$ and $S_N(x)=\sum_{k\le N}c_k(x)/k$. We first show that, for every $N$,
+\begin{equation}\label{eq:shift}
+S_N(x)-S_N(x-1)=-\frac2x+\frac{2}{N!^2\,x}\prod_{i=1}^{N}(i^2-x^2).
+\end{equation}
+Both sides vanish at $N=0$. Put $\Pi=\prod_{i<N}(x^2-i^2)$. Then $c_N(x)=(-1)^Nx(x+N)\Pi/N!^2$ and $c_N(x-1)=(-1)^Nx(x-N)\Pi/N!^2$, so $[c_N(x)-c_N(x-1)]/N=(-1)^N2x\Pi/N!^2$, which is the increment of the right side; induction on $N$ finishes. (At an integer $x=n\le N$ the product vanishes, which recovers $\sum_kK(n,k)/k=-2H_n$.)
+
+Now take $N=m$, $x_j=j-\frac p2$ and $\alpha=-\frac12+\delta$. Since $-\frac12-m=-\frac p2$, telescoping~\eqref{eq:shift} gives
+\[
+S_m(-\tfrac12+\delta)=S_m(-\tfrac p2+\delta)+\sum_{j=1}^{m}\Bigl[-\frac{2}{x_j+\delta}+b_m(x_j+\delta)\Bigr],\qquad b_m(x)=\frac{2}{m!^2x}\prod_{i=1}^{m}(i^2-x^2).
+\]
+Differentiate twice at $\delta=0$ and reduce mod $p$; all quantities are $p$-integral, and $x_j\equiv j$.
+\begin{enumerate}
+\item Near $0$, $c_k(x)=-x(1+x)\prod_{i=1}^{k-1}(i-x)(i+1+x)/k!^2$, so $c_k''(0)=-2/k^2$ and $S''(-\frac p2)\equiv-2H^{(3)}_m\equiv4B_{p-3}$.
+\item The term $-2/(x_j+\delta)$ contributes $-4/j^3$.
+\item In $b_m$ the factor $j^2-x^2$ vanishes at $x=j$. Writing $b_m=(j^2-x^2)g$ gives $b_m''(x_j)\equiv-2g(j)-4jg'(j)$. Using $\binom{m+j}{j}\equiv(-1)^j\binom mj$ and $H_{m+j}\equiv H_{m-j}$, one finds $g(j)\equiv-1/j^3$ and $g'(j)/g(j)\equiv-5/(2j)$. Hence $b_m''(x_j)\equiv-8/j^3$.
+\end{enumerate}
+Altogether $S''(-\frac12)\equiv4B_{p-3}-12H^{(3)}_m\equiv28B_{p-3}$. At $\alpha=-\frac12$ each $c_k$ has vanishing first derivative and $c_k''=-8O^{(2)}_k\binom{2k}{k}^2/16^k$, so $S''(-\frac12)=-8R$.
+\end{proof}
+
+\subsection{Closed products and assembly}
+The two boundary terms are
+\[
+G(p,p)=\frac{32p^3\binom{4p}{2p}\binom{2p}{p}^2}{256^p(4p-1)},\qquad
+G(p,m+1)=\frac{64p^2(-1)^m\binom{2p}{p}^4\binom{p-1}{m}\binom{3p-1}{p-1}}{4^{5p}\binom{p+m}{m}}.
+\]
+Jacobsthal and Glaisher~\ref{K:wol}, Carlitz~\ref{K:mor}, and Lehmer's values~\ref{K:leh} (which give $\binom{p+m}{m}\equiv(1+pq)^{-2}(1-\frac{29}{12}p^3B_{p-3})$) yield the values in Table~\ref{tab:vii}. Adding the four rows proves Theorem~\ref{thm:VII}.
+
+\begin{remark}[a golden-ratio detour]\label{rem:golden}
+The term-by-term tail of the three-piece split leads to $C_1=\sum_{j\le m}(-1)^j(10j-3)/(j^2(2j-1)\binom{2j}{j})\equiv\frac73pB_{p-3}\equiv H^{(2)}_m\pmod{p^2}$. Its infinite version is $\sum_{j\ge1}(\cdots)=-\pi^2/3$. Over $\mathbb R$ this is a golden-ratio dilogarithm identity: the pieces are $-\frac2{\sqrt5}\log\varphi$, $-2\log^2\varphi$, \dots, and $\zeta(2)$ enters through Landen's $\mathrm{Li}_2(\varphi^{-2})=\pi^2/15-\log^2\varphi$. The $p$-adic pieces carry Fibonacci quotients. The single-row identity~\eqref{eq:VIIrow} avoids all of this.
+\end{remark}

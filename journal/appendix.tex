@@ -1,0 +1,79 @@
+\appendix
+\section{Computer verifications}\label{app:comp}
+
+The ancillary files contain the data and the Python (SymPy) scripts used in the proofs. Each script checks an identity between rational functions exactly; no floating-point arithmetic is involved.
+
+\subsection{The WZ pairs of Series XIII and XIV}
+The files \texttt{cert\_XIII.txt} and \texttt{cert\_XIV.txt} contain the polynomials $P_{13}$ and $P_{14}$ of Section~\ref{sec:pi4}. The script \texttt{verify\_wz.py} computes the ratios $F(n+1,k)/F(n,k)$ and $F(n,k+1)/F(n,k)$ from the Gamma-product definitions, divides the WZ relation by $F(n,k)$, and checks that the resulting rational function of $n$ and $k$ vanishes. This proves Proposition~\ref{prop:wz1314}.
+
+\subsection{Kernel identities}
+Let $K(n,k)=(-1)^k\binom nk\binom{n+k}k$ and let $w(n,k)$ be a weight built from $1/k$ and harmonic numbers. To prove $A(n):=\sum_{k=1}^nK(n,k)w(n,k)=C(n)$ we exhibit polynomials $c_0(n),\dots,c_J(n)$ and a function $g(n,k)$, polynomial in the harmonic numbers with coefficients rational in $n$ and $k$, such that, with $t(n,k)=K(n,k)w(n,k)$ and $G(n,k)=K(n,k)g(n,k)$,
+\begin{equation}\label{eq:ctel}
+\sum_{j=0}^{J}c_j(n)\,t(n+j,k)=G(n,k+1)-G(n,k).
+\end{equation}
+After division by $K(n,k)$ and use of the shift rules $H_{k+1}=H_k+\frac1{k+1}$, $H_{n+k+1}=H_{n+k}+\frac1{n+k+1}$, $H_{2k+2}=H_{2k}+\frac1{2k+1}+\frac1{2k+2}$ (and their analogues for $H^{(2)}$), \eqref{eq:ctel} becomes a polynomial identity in the harmonic numbers with rational-function coefficients, which is checked exactly. Summing~\eqref{eq:ctel} over $1\le k\le n$ gives
+\[
+\sum_{j=0}^{J}c_j(n)A(n+j)=G(n,n+1)-G(n,1)+\sum_{j=1}^{J}c_j(n)\sum_{i=1}^{j}t(n+j,n+i),
+\]
+where $G(n,n+1)$ is the value of $K(n,n)\cdot K(n,k+1)g(n,k+1)/K(n,k)$ at $k=n$. The script checks symbolically, in terms of $\binom{2n}n$, $H_{2n}$, $H^{(2)}_{2n}$ and the harmonic quantities of $n$, that $C(n)$ satisfies the same inhomogeneous recurrence; the terms containing $\binom{2n}n$ cancel. Since $c_J(n)\neq0$ for $n\ge1$ and $A(n)=C(n)$ for $1\le n\le J$, it follows that $A(n)=C(n)$ for all $n\ge1$.
+
+The following certificates were found and verified; the data are in \texttt{kernel\_cert\_*.txt} and the scripts are \texttt{prove.py}, \texttt{verify.py}, \texttt{ct.py} and \texttt{ct2.py}.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+weight $w$ & order $J$ & leading coefficient $c_J(n)$\\\midrule
+$H_k/k$ & $3$ & $(n+3)^3/8$\\
+$H^{(2)}_k/k$ & $4$ & $-(n+4)^4/8$\\
+$H_{2k}/k$ & $4$ & $-(n+4)^3(2n+7)/96$\\\bottomrule
+\end{tabular}
+\end{center}
+The identity for $H_k/k$ is also proved by hand in Proposition~\ref{prop:kernel}.
+
+\subsection{Kernel identities of degree three}\label{app:deg3}
+Throughout this subsection $n\ge1$ is fixed and
+\[
+u(c)=\frac{(-1)^c}{c^2\binom nc},\qquad U=\sum_{c=1}^nu(c),\quad U_3=\sum_{c=1}^n\frac{u(c)}c,\quad T_1=\sum_{c=1}^nu(c)H_c,\quad T_3=\sum_{c=1}^nu(c)H_{n-c},
+\]
+\[
+B_1=\sum_{k=1}^n\frac{(-1)^k\binom nkH_k}{k^2},\qquad B_2=\sum_{k=1}^n\frac{(-1)^k\binom nk(H_k^2+H^{(2)}_k)}{k},\qquad B_3=\sum_{k=1}^n\frac{(-1)^k\binom nkH_k^2}{k}.
+\]
+We have $U=H^{(2)}_n+2\hat H^{(2)}_n$ by~\eqref{eq:Un}.
+
+\emph{Step 1: reduction.} Let $\Phi_s(b,\varepsilon)=\sum_{k=1}^n(-n)_k(b)_k/(k!\,(1-\varepsilon)_k\,k^s)$ for $s=1,2$, a polynomial in $b$, and $V(c,\varepsilon)=(1-\varepsilon-c)_n/(1-\varepsilon)_n$. As in the proof of Proposition~\ref{prop:kernel},
+\[
+\Phi_1(b,\varepsilon)-\Phi_1(b-1,\varepsilon)=\frac{V(b-1,\varepsilon)-1}{b-1},\qquad \Phi_2(b,\varepsilon)-\Phi_2(b-1,\varepsilon)=\frac{\Phi_1(b-1,\varepsilon)}{b-1}.
+\]
+For an integer $c\in[1,n]$, the polynomial $(1-\varepsilon-c)_n$ has exactly one factor $-\varepsilon$, and a direct expansion gives
+\[
+\frac{\partial_\varepsilon V(c,0)}c=u(c),\qquad \frac{\partial_\varepsilon^2V(c,0)}c=2u(c)\bigl(H_{c-1}-H_{n-c}+H_n\bigr),
+\]
+and, for $g(b)=\partial_\varepsilon V(b-1,0)/(b-1)$, $g'(c+1)=-u(c)\bigl(2H_{n-c}-2H_{c-1}-H_n\bigr)-u(c)/c$. The values at $b=1$ are $\partial_\varepsilon\Phi_1(1,0)=-H^{(2)}_n$, $\partial_\varepsilon\Phi_2(1,0)=B_1$, $\partial_\varepsilon^2\Phi_1(1,0)=B_2$ and $\partial_b\partial_\varepsilon\Phi_1(1,0)=B_3$. Summing the difference equations over $b=2,\dots,n+1$ (and differentiating them, which is legitimate because both sides are polynomials in $b$) gives
+\begin{align*}
+\sum_{k=1}^n\frac{K(n,k)H_k}{k^2}&=B_1-H_nH^{(2)}_n+H_nU-T_1,\\
+\sum_{k=1}^n\frac{K(n,k)(H_k^2+H^{(2)}_k)}{k}&=B_2+2(T_1-U_3-T_3)+2H_nU,\\
+\sum_{k=1}^n\frac{K(n,k)H_k(H_{n+k}-H_n)}{k}&=B_3-2T_3+2(T_1-U_3)+H_nU-U_3 .
+\end{align*}
+
+\emph{Step 2: recursions in $n$.} For a function $f$, put $X_f(n)=\sum_{k=1}^n(-1)^k\binom nkf(k)$ and $\tilde X_f(n)=\sum_{c=1}^n(-1)^cf(c)/\binom nc$. From $\binom nk-\binom{n-1}k=\frac kn\binom nk$ and $\binom nc^{-1}=\frac{n-c}n\binom{n-1}c^{-1}$ we get
+\[
+X_f(n)-X_f(n-1)=\frac1nX_{kf}(n),\qquad \tilde X_f(n)-\tilde X_f(n-1)=-\frac1n\tilde X_{cf}(n-1)+(-1)^nf(n),
+\]
+and Abel summation gives $X_F(n)=\frac1nX_{k(F(k)-F(k-1))}(n)$ when $F(0)=0$. Hence $X_{H}(n)=-\frac1n$, $X_{H^{(2)}}(n)=-\frac{H_n}n$ and $X_{H^2}(n)=\frac1n(H_n-\frac2n)$. When $f$ involves $H_{n-c}$ one uses $H_{n-c}=H_{n-1-c}+\frac1{n-c}$ in addition. For the sums
+\[
+V({\nu})=\sum_{c=1}^{\nu}\frac{(-1)^c}{c\binom {\nu}c},\qquad Y({\nu})=\sum_{c=1}^{\nu}\frac{(-1)^cH_c}{\binom {\nu}c},\qquad Y_3({\nu})=\sum_{c=1}^{\nu}\frac{(-1)^cH_{{\nu}-c}}{\binom {\nu}c},
+\]
+the Beta integral $\binom {\nu}c^{-1}=({\nu}+1)\int_0^1t^c(1-t)^{{\nu}-c}\,dt$ and the identity $\sum_{c=j}^{\nu}x^cy^{{\nu}-c}=x^jy^{{\nu}+1-j}-x^{{\nu}+1}$ for $y-x=1$ give
+\begin{gather*}
+V({\nu})=\frac{(-1)^{\nu}-1}{{\nu}+1},\qquad Y_3({\nu})=(-1)^{\nu}Y({\nu})-H_{\nu},\\
+Y({\nu})=\frac{{\nu}+1}{{\nu}+2}\Bigl(\frac{(-1)^{{\nu}+1}-1}{{\nu}+2}+\frac{(-1)^{\nu}}{{\nu}+1}+(-1)^{\nu}H_{\nu}\Bigr),
+\end{gather*}
+the last by $c\mapsto {\nu}-c$. These recursions express each of $W({\nu})=\sum_c(-1)^cH_c/(c\binom {\nu}c)$, $W_3({\nu})=\sum_c(-1)^cH_{{\nu}-c}/(c\binom {\nu}c)$, $T_1$, $T_3$, $U_3$, $B_1$, $B_2$ and $B_3$ at $n$ through its value at $n-1$ and quantities already determined.
+
+\emph{Step 3: verification.} The script \texttt{kernel\_deg3.py} takes the closed forms
+\begin{gather*}
+W=\tfrac{1-(-1)^{\nu}}{({\nu}+1)^2}+\tfrac{(-1)^{\nu}H_{\nu}}{{\nu}+1}+H^{(2)}_{\nu}+2\hat H^{(2)}_{\nu},\qquad W_3=\tfrac{1-(-1)^{\nu}}{({\nu}+1)^2}-\tfrac{H_{\nu}}{{\nu}+1},\\
+T_1=-H_nH^{(2)}_n-H^{(3)}_n-2H_n\hat H^{(2)}_n-2\hat H^{(3)}_n+4N_n+M_n,\\ T_3=H_nH^{(2)}_n-2H^{(3)}_n+2H_n\hat H^{(2)}_n-\hat H^{(3)}_n-2N_n,\\
+U_3=-H_nH^{(2)}_n-2H_n\hat H^{(2)}_n+\hat H^{(3)}_n+2N_n+M_n,\qquad B_1=-H_nH^{(2)}_n-H^{(3)}_n+M_n,\\
+B_2=-2H^{(3)}_n,\qquad B_3=M_n-2H^{(3)}_n,
+\end{gather*}
+where $M_n=\sum_{i\le n}H_i/i^2$ and $N_n=\sum_{i\le n}(-1)^iH_i/i^2$. It checks symbolically that each closed form satisfies its recursion from Step~2 (using the shift rules for $H^{(r)}_n$, $\hat H^{(r)}_n$, $M_n$, $N_n$ and $(-1)^n$), and that it has the correct value at $n=1$; by induction the closed forms hold for all $n\ge1$. It then substitutes them into Step~1, together with $\sum_kK(n,k)H^{(2)}_k/k=-2H^{(3)}_n$ from Appendix~\ref{app:comp}, and checks that the results are the three closed forms of Proposition~\ref{prop:kernel}. Finally it expands the right-hand side of the Pfaff--Saalsch\"utz identity to order $a^2\varepsilon$ and $a\varepsilon^2$ and checks that the resulting relations give the stated closed forms for the weights $H_{n+k}/k^2$ and $(H_{n+k}^2-H^{(2)}_{n+k})/k$. All checks are exact.

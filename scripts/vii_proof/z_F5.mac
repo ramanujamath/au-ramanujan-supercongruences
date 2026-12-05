@@ -1,0 +1,4 @@
+load(zeilberger)$
+K:(-1)^k*binomial(n,k)*binomial(n+k,k)$
+r:Zeilberger((-1)^k*binomial(n,k)*binomial(n+k+f,k)*binomial(e+k-1,k),k,n)$
+with_stdout("rec_F5.txt", print(string(r)))$

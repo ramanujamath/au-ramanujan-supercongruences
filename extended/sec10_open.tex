@@ -1,0 +1,28 @@
+\section{Summary of status and open problems}\label{sec:open}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Series & proved & remaining\\\midrule
+III, IV, I & mod $p^4$ & ---\\
+XVI, X & mod $p^4$ & ---\\
+VII, IX, VIII & mod $p^6$ & higher truncations $p^r-1$ (Section~\ref{sec:intro})\\
+XVII & mod $p^7$; mod $p^8$ computer-assisted & a hand proof of Lemma~\ref{lem:Lambda}\\
+XIV & mod $p^8$ & mod $p^9$ $\iff$ (C); the $p^9$ digit of $\mathcal B$ and $\mathcal C$\\
+XIII & mod $p^6$ & positive run to relative precision $p^3$ and beyond\\
+1103 & (external) & see Appendix~\ref{app:1103}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item \textbf{Prove (C).} Every route found reduces it to one of the following:
+\begin{itemize}
+\item an algebraic reason for the Frobenius-stability of the XIV ``eigenline'' at $z=-\frac{27}{256}$;
+\item a $p$-adic substitute for the limit $s\to\infty$ in the real proof of~\eqref{eq:pi4series};
+\item a fourth-order analysis of the Ap\'ery-type sums $\sum_k\binom mk^4r(k)\,(\text{harmonic weights})$, in which the modular eigenvalue $a(p)$ and the quasi-period-like constant $Y$ cancel.
+\end{itemize}
+A more elementary route may come from the recent polynomial congruences of Mattarei--Tauraso for $\sum_k\binom{rk}kx^k/k$ with $r=3$~\cite{MT25}: (C) is a $\binom{3t}t$-sum, but its weight $1/\binom{2t}t^3$ is not covered by their generating-function method.
+\item \textbf{Prove the $\pi^4$ series~\eqref{eq:pi4series}} rigorously. The regularised WZ pair of Section~\ref{sec:pi4} reduces it to first-order expansions in $\varepsilon$ of the column $F(\frac12+\varepsilon,\frac12-\varepsilon+s)$ and of finitely many limits $G(J+\frac12+\varepsilon,\infty)$.
+\item \textbf{Underived relations.} One weight-$3$ and one weight-$4$ level-$4$ colored double-sum relation hold numerically but are not derived. For example, for $p\equiv3\pmod4$, $T_{12}(0,1)+\frac13\Theta\equiv-\frac34qZ_2+\frac{11}7Z_3$. Two of the $191$ numerical weight-$4$ triple-sum relations are also underived. None of these is needed for Theorem~\ref{thm:XVII}.
+\item \textbf{Higher truncations.} The VII pattern $p^{2r}-\frac76p^{2r+3}B_{p-3}\pmod{p^{2r+4}}$ for sums to $p^r-1$.
+\end{enumerate}

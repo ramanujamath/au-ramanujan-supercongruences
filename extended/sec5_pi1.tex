@@ -1,0 +1,164 @@
+\section{$1/\pi$ series with $\chi_{-4}$ and $\chi_{-8}$: Series III, IV and I}\label{sec:pi1}
+
+\subsection{Series III}
+\begin{theorem}\label{thm:III}
+For $p\ge5$,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^3}{n!^3}\,\frac{42n+5}{64^n}\equiv5p\Leg{-1}{p}-p^3E_{p-3}\pmod{p^4}.
+\]
+\end{theorem}
+
+\emph{Pair and row.} Zudilin's pair has polynomial $P(n,k)=84n^2-56nk+4k^2+52n-12k+5$ and vanishes for $k>2n+1$. Its mate is $G=128n^2(2n-k+1)F/((2n+2k-1)P)$. Since $G(0,k)=0$, we get $S(p)=\sum_kG(p,k)$. The row splits into six blocks:
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+block & $k$-range & value mod $p^4$ & proof\\\midrule
+B1 & $1\ldots m$ & $-p^3E_{p-3}$ & leading term $-p^3\,4^k/(2k(2k-1)\binom{2k}k)$; Lemma~\ref{lem:W}\\
+B4 & $p+1\ldots p+m$ & $6p^3E_{p-3}$ & leading term $3p^3\,4^j/(j(2j-1)\binom{2j}j)$; Lemma~\ref{lem:W}\\
+B2+B3 & $m+1\ldots p$ & $-p\,c_4-6p^3E_{p-3}$ & closed products; first order with Lemma~\ref{lem:Omega}\\
+B5+B6 & $p+m+1\ldots2p+1$ & $6p\,c_4$ & closed products; first order with Lemma~\ref{lem:Omega}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:W}
+With $V(k)=4^k/\binom{2k}k$, $\ W=\sum_{k\le m}\frac{V(k)}{k(2k-1)}\equiv2E_{p-3}\pmod p$.
+\end{lemma}
+\begin{proof}
+The ratio $V(k+1)/V(k)=2(k+1)/(2k+1)$ makes $\sum V/k$ telescope, giving $\sum V/k\equiv2c_4-2$. Reflection gives $V(m-k)\equiv c_4V(k)$. A shift then gives $\sum V/(2k-1)\equiv-\frac12c_4(\sum V/k-\frac12\sum V/k^2)$. Sun's congruence $\sum4^k/(k^2\binom{2k}k)\equiv4c_4E_{p-3}$ gives $\sum V/(2k-1)\equiv-1+E_{p-3}+c_4$. Finally $W=2\sum V/(2k-1)-\sum V/k$.
+\end{proof}
+
+\begin{lemma}\label{lem:Omega}
+$\Omega=\sum_{s\le m}(-1)^s\binom ms\frac{O_s}{s}\equiv-2c_4E_{p-3}\pmod p$.
+\end{lemma}
+\begin{proof}
+Let $T_N(x)=\sum_{s\le N}\binom{x+s-1}{s}/s$. It satisfies the shift identity $T_N(x)-T_N(x-1)=(\binom{x+N-1}{N}-1)/(x-1)$, and $\Omega\equiv\frac12T_m'(\frac12)$. Telescope from $x=\frac p2$ down to $\frac12$. In $\binom{g+j-1+p/2}{m}$ the factor with $i=j-1$ equals $g+\frac p2$, so the derivative of each term is $\equiv(-1)^{m-j}/(j\binom mj)$. The remaining terms vanish because $H^{(2)}_m\equiv O^{(2)}_m\equiv0$. Hence $\Omega\equiv-c_4W$.
+\end{proof}
+
+The first-order blocks use, for $1\le s<m$ and $L'(s)=\binom{2s}s/(4^ss)$,
+\[
+G(p,m+1+s)\equiv-\tfrac32c_4p^2L'(s)(1+p\varepsilon_s),\qquad G(p,p+m+1+s)\equiv15c_4p^2L'(s)(1+p\varepsilon'_s),
+\]
+with $\varepsilon_s=-3q+\frac52H_s-3O_s-\frac3{2s}$ and $\varepsilon'_s=-5q+\frac32H_s-O_s-\frac5{2s}$. Mod $p^2$, $\binom{2s}s/4^s=(-1)^s\binom ms(1+pO_s)$, so the sums reduce to $\sum(-1)^s\binom ns/s=-H_n$, $\sum(-1)^s\binom nsH_s/s=-H^{(2)}_n$, $\sum(-1)^s\binom ns/s^2=-\frac12(H_n^2+H^{(2)}_n)$ and Lemma~\ref{lem:Omega}. The four closed products are handled by the next lemma.
+
+\begin{lemma}[closed products for Series III]\label{lem:IIIclosed}
+In closed form,
+\[
+G(n,k)=\frac{128n^2(-1)^k(\frac12)_n(\frac12)_{n+k}(\frac12)_{n-k}^2}{16^n\,n!^2\,(2n-k)!\,(2n+2k-1)},
+\]
+with $(\frac12)_{-j}=(-4)^jj!/(2j)!$. In the notation of Lemma~\ref{lem:split} there are exact identities
+\begin{align*}
+G(p,m+1)&=-c_4\,p\,\frac{E_1^2E_2\,D^2}{F_1^2\,(1+pq)^{11}}, &
+G(p,p+m+1)&=6c_4\,p\,\frac{E_1E_2E_3E_4}{F_2\,(1+pq)^{9}},\\
+G(p,p)&=\frac{3p^2}{1-4p}\cdot\frac{E_1E_2E_3}{(1+pq)^{10}}, &
+G(p,2p)&=-\frac{30p^2}{1-6p}\cdot\frac{E_3E_4E_5}{E_1\,(1+pq)^{8}}.
+\end{align*}
+Consequently, modulo $p^4$,
+\begin{gather*}
+G(p,m+1)\equiv-\frac{c_4p}{(1+pq)^3},\qquad G(p,p+m+1)\equiv\frac{6c_4p}{(1+pq)^5},\\
+G(p,p)\equiv3p^2(1+p(4-10q)),\qquad G(p,2p)\equiv-30p^2(1+p(6-8q)).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+For the identities, write each half-integer Pochhammer symbol as $(\frac12)_N=(2N)!/(4^NN!)$ and apply Lemma~\ref{lem:split}(1),(2). For example, at $k=m+1$ the factorials are $(2p)!$, $p!^3$, $(3p+1)!$, $(p+m+1)!$, $(p-1)!^2$, $m!^2$, $(p+m)!$, and $2p+2k-1=3p$; the powers of $2$ in the denominator total $2^{11p-1}=2^{10}(1+pq)^{11}$. The other three cases are identical in kind.
+
+For the congruences: $G(p,m+1)$ and $G(p,p+m+1)$ have valuation $1$, so we need their logarithms mod $p^3$, where $E_j\equiv1$ and $\log F_c\equiv c\log(1+pq)^{-2}$ by Lemma~\ref{lem:split}(3). This gives the exponents $2\cdot2+2\cdot2-11=-3$ and $4-9=-5$. The other two have valuation $2$, so only logarithms mod $p^2$ matter, where all $E_j\equiv1$, and $\frac1{1-4p}(1+pq)^{-10}\equiv1+4p-10pq$, $\frac1{1-6p}(1+pq)^{-8}\equiv1+6p-8pq$.
+\end{proof}
+
+\subsection{A finite arcsine-squared identity}
+The next result is the main new tool for the $\chi_{-8}$ and $\chi_{-3}$ series. Its limit as $n\to\infty$ is the classical $2\arcsin^2(\sqrt z)=\sum_{k\ge1}(4z)^k/(k^2\binom{2k}k)$.
+
+\begin{theorem}[finite arcsine-squared identity]\label{thm:arcsin}
+For every $n\ge1$, as polynomials in $z$,
+\[
+\sum_{k=1}^{n}\frac{\binom{2n}{n+k}}{\binom{2n}{n}}\cdot\frac{2(-1)^{k-1}\bigl(1-T_k(1-2z)\bigr)}{k^2}=\sum_{k=1}^{n}\frac{(4z)^k}{k^2\binom{2k}{k}},
+\]
+where $T_k$ is the Chebyshev polynomial of the first kind.
+\end{theorem}
+\begin{proof}
+Expand $T_k(1-2z)=\sum_j(-1)^j\frac{k}{k+j}\binom{k+j}{2j}(4z)^j$; this is $\cos2k\theta$ in powers of $2\sin\theta$. Comparing coefficients of $z^j$ reduces the identity to
+\[
+S_j(n):=\sum_{k=j}^{n}(-1)^{k+j}\binom{2n}{n+k}\frac{\binom{k+j}{2j}}{k(k+j)}=\frac{\binom{2n}{n}}{2j^2\binom{2j}{j}}.
+\]
+Zeilberger's algorithm gives the certificate $R=k(k-j)(2n+1)/(n-k+1)$. Its pole at $k=n+1$ cancels against the factorials, the boundary terms vanish, and summing over $k$ gives $S_j(n+1)=2(2n+1)S_j(n)/(n+1)$. The right side satisfies the same recurrence, and both equal $1/(2j^2)$ at $n=j$.
+\end{proof}
+
+\begin{corollary}\label{cor:arcsinp}
+For $z\in\{1,\frac14,\frac12,\frac34\}$, modulo $p$:
+\begin{align*}
+\sum_{k\le m}\frac{4^k}{k^2\binom{2k}k}&\equiv4c_4E_{p-3}, &
+\sum_{k\le m}\frac{1}{k^2\binom{2k}k}&\equiv\tfrac43c_4E_{p-3},\\
+\sum_{k\le m}\frac{2^k}{k^2\binom{2k}k}&\equiv4c_8L_8, &
+\sum_{k\le m}\frac{3^k}{k^2\binom{2k}k}&\equiv\tfrac13H^{(2)}_{\lfloor p/6\rfloor}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Take $n=m$. For $k\le m$, $\binom{2m}{m+k}/\binom{2m}m=\prod_{i\le k}\frac{m+1-i}{m+i}\equiv(-1)^k$. At $z=\sin^2\theta$, $T_k(1-2z)=\cos2k\theta$ takes periodic values, so the left side becomes a combination of $H^{(2)}_m\equiv0$, $H^{(2)}_{\lfloor p/4\rfloor}$, $H^{(2)}_{\lfloor p/6\rfloor}$ and $H^{(2)}_{\lfloor p/8\rfloor}$. These are evaluated by~\ref{K:quarter} and~\ref{K:char}. For example, at $z=\frac12$ the factor $1-T_k(0)$ is $1,2,1,0$ according to $k\bmod4$, and the result is $-2c_4E_{p-3}+\frac14H^{(2)}_{\lfloor p/8\rfloor}\equiv4c_8L_8$.
+\end{proof}
+
+\subsection{Series IV}
+\begin{theorem}\label{thm:IV}
+For $p>5$,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^3}{n!^3}(6n+1)\Bigl(-\frac18\Bigr)^n\equiv p\Leg{-2}{p}+p^3L(3-p,\chi_{-8})\pmod{p^4}.
+\]
+\end{theorem}
+
+\emph{Pair and row.} Zudilin's pair is $F(n,k)=(6n-2k+1)(-1)^{n+k}(\frac12)_{n+k}(\frac12)^2_{n-k}/(2^{3n-k}n!^2(n-k)!)$ and $G=16n^2F/((2n+2k-1)(6n-2k+1))$, with $F(n,0)=t_n$ and $F(n,k)=0$ for $k>n$. Then $S(p)=\sum_{k=1}^pG(p,k)$.
+
+\emph{Lower block.} For $k\le m$, Legendre's formula gives $G(p,k)/p^3\equiv8^k/(4k(2k-1)\binom{2k}k)$. So the lower block is $\frac{p^3}4W_8$, where
+\[
+W_8=\sum_{k\le m}\frac{8^k}{k(2k-1)\binom{2k}{k}}.
+\]
+Reflection $k\mapsto m+1-k$ fixes $k(2k-1)$ mod $p$ and sends $\binom mk$ to $\binom m{k-1}\equiv\binom mk\cdot\frac{2k}{1-2k}$. Hence $W_8\equiv c_8\sum_{j\le m}2^j/(j^2\binom{2j}j)\equiv4L_8$ by Corollary~\ref{cor:arcsinp}. So the lower block is $\equiv p^3L_8\pmod{p^4}$.
+
+\emph{Upper block.} For $1\le s\le m-1$, splitting off the multiples of $p$ gives the exact identity $G(p,m+1+s)=p^2K_pA_sQ_s(p)$. Here $A_s=\binom{2s}s/(2^ss)$; $K_p$ is a closed product with $K_p\equiv\frac32c_8(1-\frac{11}2pq)\pmod{p^2}$; and $Q_s\equiv1+p\varepsilon_s$ with $\varepsilon_s=\frac52H_s-O_s-\frac3{2s}-2H_m$. The needed sums are:
+\begin{enumerate}
+\item $\sum A_s$ mod $p^2$, from Mattarei--Tauraso~\cite[eq.~(40)]{MT} at $t=2$. Their result gives the full range; the top half is reflected by $k\binom{2k}{k}\binom{2(p-k)}{p-k}\equiv-2p$ onto $p\sum_{j\le m}2^j/(j^2\binom{2j}j)$, which is evaluated above.
+\item With $A_s\equiv(-2)^s\binom ms/s$, modulo $p$:
+\begin{gather*}
+\sum A_s/s\equiv-\tfrac{q^2}2+c_4E_{p-3}-4c_8,\qquad \sum A_sH_s\equiv c_4E_{p-3}-4c_8q,\\ \sum A_sO_s\equiv2c_8q+c_4E_{p-3}-4c_8L_8 .
+\end{gather*}
+These come from the identities
+\[
+\sum_s\binom ns\frac{x^s}{s^2}=\sum_{j\le n}\frac1j\sum_{i\le j}\frac{(1+x)^i-1}{i},\qquad \sum_k\binom nkx^kH_k=(1+x)^n\Bigl[H_n-\sum_{j\le n}\frac{(1+x)^{-j}}{j}\Bigr]
+\]
+at $x=-2$.
+\item The closed products $G(p,m+1)$ and $G(p,p)$, expanded with Lehmer and Glaisher.
+\end{enumerate}
+Assembling, the upper block is $\equiv p\,c_8\pmod{p^4}$; the $L_8$ terms cancel. This proves Theorem~\ref{thm:IV}.
+
+\subsection{Series I as an acceleration of Series IV}
+\begin{theorem}\label{thm:I}
+For $p>5$,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n(\frac16)_n(\frac56)_n}{n!^3}(154n+15)\Bigl(-\frac{27}{512}\Bigr)^n\equiv15p\Leg{-2}{p}+15p^3L(3-p,\chi_{-8})\pmod{p^4}.
+\]
+\end{theorem}
+
+Let $(F,G)$ be the Series IV pair. The term ratio of $F(2n,n)$ is exactly $-27(n+\frac16)(n+\frac12)(n+\frac56)/(512(n+1)^3)$, the term ratio of Series I. This suggests the following identity.
+
+\begin{proposition}[acceleration]\label{prop:accI}
+For every $N\ge0$, $\ S_{\rm I}(N)=16\sum_{k=N+1}^{2N}G(2N,k)$.
+\end{proposition}
+\begin{proof}
+Let $D(N)$ be the right side, so $D(0)=0$. Applying the WZ relation twice and telescoping in $k$ gives $D(N+1)-D(N)=16[F(2N+1,N+1)+F(2N,N+1)-G(2N,N+1)]$. A Gamma-function simplification shows that this equals the $N$-th term of Series I.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:I}]
+Compare row $2p$ with row $p$. The ratio $R_j=G(2p,p+j)/G(p,j)$ is the closed form
+\[
+R_j=\frac{4(2p+2j-1)}{6p+2j-1}\cdot4^{-2p}\Bigl(\frac{p!}{(2p)!}\Bigr)^2\prod_{\substack{o\text{ odd}\\2p+2j<o<6p+2j}}o .
+\]
+Away from the multiples of $p$ the product is $\equiv(p-1)!^2\equiv1$. The multiples are $3p\cdot5p$ for $j\le m$ and $5p\cdot7p$ for $j>m$, so $R_j\equiv\frac{15}{16}$ or $\frac{35}{16}$ mod $p$, with explicit higher-order corrections. This gives $S_{\rm I}(p)-15S_{\rm IV}(p)\equiv X\pmod{p^4}$, where $X$ involves the Series IV corner $c=G(p,m+1)$, the edge $e=G(p,p)$, the upper sum $u$ and $W=\sum_{s<m}G(p,m+1+s)H_{s-1}$. All of these are known from the Series IV proof, except for the sum
+\[
+Y=\sum_{s=1}^{m-1}\frac{\binom{2s}{s}}{2^ss}H_{s-1}\equiv\tfrac12q^2+4c_8-4c_8q\pmod p.
+\]
+To prove this, use the identity $\sum_k\binom nk\frac{x^kH_{k-1}}{k}=\sum_{1\le i<j\le n}\frac{((1+x)^i-1)((1+x)^{j-i}-1)}{ij}$ at $x=-2$. This reduces $Y$ to $T_{oe}=\sum_{i<j\le m,\ i\text{ odd},\ j\text{ even}}1/(ij)$.
+
+Comparing $\binom pk/p\equiv(-1)^{k-1}(1-pH_{k-1})/k$ with $(2^p-2)/p$ gives $T_{oe}-T_{eo}\equiv-q^2/2$. Lehmer's $H_{\lfloor p/4\rfloor}\equiv-3q$ gives $T_{oe}+T_{eo}\equiv\frac34q^2$. So $T_{oe}\equiv q^2/8$. Substituting, $X\equiv0\pmod{p^4}$ identically, and Theorem~\ref{thm:IV} gives the claim.
+\end{proof}
+
+\begin{remark}
+Before the acceleration identity was found, Series I was reduced to a balanced truncated ${}_2F_1$ ``tail'' congruence. That congruence resisted the Long--Ramakrishna perturbation method and $q$-microscoping: every regular deformation fails at the same quarter-singular indices. The acceleration bypasses this entirely.
+\end{remark}

@@ -1,0 +1,205 @@
+\section{$1/\pi$ series with $\chi_{-3}$: Series XVI and X}\label{sec:chi3}
+
+\begin{theorem}\label{thm:XVI}
+For $p>5$, modulo $p^4$,
+\[
+\sum_{n<p}\frac{(\frac12)_n(\frac14)_n(\frac34)_n}{n!^3}\frac{8n+1}{9^n}\equiv c_3p-\frac{15}8p^3L_3,\qquad
+\sum_{n<p}\frac{(\frac12)_n(\frac14)_n(\frac34)_n}{n!^3}\frac{28n+3}{(-48)^n}\equiv3c_3p+\frac{15}8p^3L_3 .
+\]
+\end{theorem}
+
+Over $\mathbb R$ these series are not proved by a bare WZ pair. Guillera proves them via Clausen's identity, which is why template searches for a pair fail. The proof below instead uses Guillera's first-order generator, which links the two series.
+
+\subsection{The pair and the two identities}
+Guillera's generator~\cite{Gui11} is
+\begin{gather*}
+G(n,k)=\frac{(-3)^k\binom{2n}n\binom{4n}{2n}\binom{2k}k\binom{2n+2k}{n+k}(8n+2k+1)}{2^{8n+6k}3^{2n}\binom{2n-1/2}{k}},\\
+F(n,k)=G(n,k)\frac{36n^2}{(8n+2k+1)(4n-2k-1)}.
+\end{gather*}
+(The second certificate factor is $4n-2k-1$; the factor $2n-2k-1$ in the printed table fails the WZ relation.) It satisfies $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$. Here $G(n,0)$ is the XVI summand, and $F(n+1,n)+G(n,n)=\frac38\times$ the X summand. As in Proposition~\ref{prop:accVIII},
+\[
+\tfrac38S_{\rm X}(N)=S_{\rm XVI}(N)+A(N),\qquad A(N)=\sum_{k<N}F(N,k),
+\]
+and shifting the column gives
+\[
+S_{\rm XVI}(p)=\sum_{n<p}G(n,m+1)-\sum_{k=0}^{m}F(p,k).
+\]
+
+\subsection{The row $A(p)$}
+The row has valuations $2\,|\,1\,|\,3$:
+\begin{itemize}
+\item corner $F(p,m)\equiv\frac{c_3p}8\,3^{-3(p-1)/2}\pmod{p^4}$ (closed product);
+\item upper block $k=p-j$, $1\le j\le m$: $F(p,p-j)/p^3\equiv\frac9{64}(16/3)^j/(j(2j-1)\binom{2j}j)$, which is $\equiv\frac{45}{64}p^3L_3$ in total by Lemma~\ref{lem:U3};
+\item lower block $k<m$: $F(p,k)=-\frac38p^2t_k(1+p\delta_k)$ with $t_k=\binom{2k}k(3/16)^k/(2k+1)$ and $\delta_k=-8q-2q_3-H_k+6O_k+\frac4{2k+1}$. By Lemmas~\ref{lem:S3} and~\ref{lem:T3}, its total is $\frac{c_3p}8(1-3^{-3(p-1)/2})+\frac{15}8p^3L_3$.
+\end{itemize}
+Hence $A(p)\equiv\frac18c_3p+\frac{165}{64}p^3L_3$.
+
+\begin{lemma}[$S_3$]\label{lem:S3}
+$\displaystyle\sum_{k<m}t_k\equiv\frac{c_3-(-3)^m}{p}\pmod{p^2}$.
+\end{lemma}
+\begin{proof}
+By Z.-W.~Sun's product trick, $\binom{m+k}{2k}=\binom{2k}k(-16)^{-k}\prod_{j\le k}(1-p^2/(2j-1)^2)$. So $t_k\equiv\binom{m+k}{2k}(-3)^k/(2k+1)\pmod{p^2}$ for $k<m$, while $t_m\equiv(-3)^m/p$. The Chebyshev identity
+\[
+\sum_{k=0}^n\binom{n+k}{2k}\frac{y^k}{2k+1}=\frac{\sin((2n+1)\varphi)}{(2n+1)\sin\varphi},\qquad y=-4\sin^2\varphi,
+\]
+at $y=-3$ ($\varphi=\pi/3$) and $n=m$ gives $c_3/p$.
+\end{proof}
+
+\subsection{Finite dilogarithm tools}
+All identities below are in $\F_p[x]$. The common principle is this: if $F'=0$ in characteristic $p$ then $F\in\F_p[x^p]$, so a degree bound plus one or two evaluations forces $F=0$. We use $H_{p-1}\equiv H^{(2)}_{p-1}\equiv0$, Glaisher's~\eqref{eq:Gl}, and $\Li_1'(x)=(1-x^{p-1})/(1-x)$.
+
+\begin{proposition}\label{prop:polylog}
+Let $A_k=\sum_{e\le k}(-1)^e/e$. In $\F_p[x]$ (and in $\F_{p^2}$ after evaluation):
+\begin{enumerate}[label=(\roman*)]
+\item (Inv) $\Li_2(1/x)=x^{-p}\Li_2(x)$.
+\item (Ref) $x^p\Li_2(x)+(1-x)^p\Li_2(1-x)+\frac12\Li_1(x)^2=0$.
+\item (Dup) $\Li_2(x^2)=2[(1+x^p)\Li_2(x)+(1-x^p)\Li_2(-x)]$.
+\item (D1) $\sum_{k<p}x^kH_k/k=\Li_2(x)-\Li_2(1-x)$.
+\item (D2) $\sum_{k<p}x^kA_k/k=\Li_2(-x)+\Li_2(1-x)-2\Li_2(\frac{1-x}2)-2q\Li_1(x)-q^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Substitute $k\mapsto p-k$.
+
+(ii) Call the left side $F$; it has degree at most $2p-1$. Using $(x^p)'=0$ and $\Li_1(1-x)=\Li_1(x)$,
+\[
+F'=\Li_1(x)\Bigl[x^{p-1}-(1-x)^{p-1}+\sum_{k=0}^{p-2}x^k\Bigr]=0,
+\]
+so $F=c_0+c_1x^p$. Since $F(0)=H^{(2)}_{p-1}=0$ and $F(1)=\frac12H_{p-1}^2=0$, we get $F=0$.
+
+(iii) With $a=x^p$, $A=(1-x)^p$, $B=(1+x)^p$, Glaisher gives $p[(1+a)\Li_1(x)+(1-a)\Li_1(-x)-\Li_1(x^2)]\equiv(1+a-B)(1-a-A)\pmod{p^2}$. Both factors are divisible by $p$, so the bracket vanishes in $\F_p[x]$. Hence the derivative of the difference of the two sides of (iii) vanishes. The difference is $0$ at $x=0$ and $-3H^{(2)}_{p-1}=0$ at $x=1$.
+
+(iv) Multiply the derivative of the left side by $x(1-x)$. It telescopes to $\Li_1(x)$, which is $x(1-x)$ times the derivative of the right side. Both sides have degree $<p$ and agree at $0$.
+
+(v) Here $A_{p-1}\equiv-2q$. The same computation reduces (v) to $\Li_1(x)+\Li_1(-x)-2\Li_1(\frac{1-x}2)+2q=0$, which follows from~\eqref{eq:Gl} and $2^{1-p}\equiv1-pq$. The constant of integration is $-2\Li_2(\frac12)-q^2=0$, by (ii) at $x=\frac12$.
+\end{proof}
+
+\begin{lemma}[$U_3$]\label{lem:U3}
+$\displaystyle\sum_{j=1}^m\frac{(16/3)^j}{j(2j-1)\binom{2j}j}\equiv5L_3\pmod p$.
+\end{lemma}
+\begin{proof}
+Write $u_j$ for the $j$-th term. We use three facts, valid modulo $p$ for $0\le j\le m$:
+\begin{enumerate}
+\item $\binom{2j}j\equiv(-4)^j\binom mj$. Indeed, $\binom mj=\prod_{i\le j}\frac{m+1-i}i$ and $m+1-i\equiv-\frac{2i-1}2$, so
+\[
+\binom mj\equiv\Bigl(-\frac12\Bigr)^j\frac{(2j-1)!!}{j!}=(-4)^{-j}\binom{2j}j.
+\]
+\item $\binom m{j-1}\equiv\binom mj\cdot\frac{2j}{1-2j}$ for $1\le j\le m$, because $\binom m{j-1}=\binom mj\frac j{m+1-j}$ and $m+1-j\equiv\frac{1-2j}2$.
+\item $(-4)^m\equiv(-1)^m$ and $3^m\equiv\Leg3p$, so $(-\frac43)^m\equiv\Leg{-1}p\Leg3p=c_3$.
+\end{enumerate}
+By (1), $u_j\equiv(-\frac43)^j\big/\bigl(j(2j-1)\binom mj\bigr)$. By (2), $j(2j-1)\binom mj\equiv-\frac12(2j-1)^2\binom m{j-1}$. Put $i=m+1-j$, so $1\le i\le m$. Then $\binom m{j-1}=\binom mi$ and $2j-1=p-2i\equiv-2i$, hence
+\[
+u_j\equiv-\frac{(-\frac43)^{m+1-i}}{2i^2\binom mi}\equiv-\frac12\Bigl(-\frac43\Bigr)^{m+1}\frac{(-\frac34)^i(-4)^i}{i^2\binom{2i}i}=\frac23c_3\,\frac{3^i}{i^2\binom{2i}i},
+\]
+using (1) again and then (3). Summing over $i$ and applying Corollary~\ref{cor:arcsinp} at $z=\frac34$,
+\[
+U_3\equiv\frac23c_3\sum_{i\le m}\frac{3^i}{i^2\binom{2i}i}\equiv\frac29c_3H^{(2)}_{\lfloor p/6\rfloor}\equiv\frac29c_3\cdot\frac{45}2c_3L_3=5L_3
+\]
+by~\ref{K:char}.
+\end{proof}
+
+\begin{remark}
+An earlier version of this lemma went through the finite dilogarithm at $\theta=1+2\omega$; the reflection argument above avoids $\F_{p^2}$ entirely. Both the lemma and the intermediate congruence $U_3\equiv\frac29c_3H^{(2)}_{\lfloor p/6\rfloor}$ were re-checked in exact arithmetic for all primes $13\le p<90$.
+\end{remark}
+
+\begin{lemma}[$T_3$]\label{lem:T3}
+$\displaystyle\sum_{k<m}t_k\Bigl(-H_k+6O_k+\frac4{2k+1}\Bigr)\equiv-5L_3-4c_3qq_3-\tfrac12c_3q_3^2\pmod p$.
+\end{lemma}
+\begin{proof}
+Throughout, $\omega$ is a primitive cube root of unity, $\theta=1+2\omega$ (so $\theta^2=-3$), and congruences are in $\Z_{(p)}[\omega]$. Since $\omega^p\in\{\omega,\omega^2\}$ according to $p\bmod3$, every formula below holds in both residue classes with $\omega^p$ written explicitly. Put $a_j=\binom{2j}j3^{-j}$.
+
+\emph{Step 1: reflection.} Let $k<m$ and $i=m-k\in[1,m]$. By fact~(1) in the proof of Lemma~\ref{lem:U3}, $\binom{2k}k\equiv(-4)^k\binom mk$; also $2k+1=p-2i\equiv-2i$, $\binom mk=\binom mi$, and $(-\frac34)^m\equiv c_3$. Hence
+\[
+t_k\equiv\frac{(-\frac34)^{m-i}\binom mi}{-2i}\equiv-c_3\frac{(-\frac43)^i\binom mi}{2i}\equiv-c_3\frac{a_i}{2i}.
+\]
+For the weights, $\frac1{m-r}\equiv-\frac2{2r+1}$ gives $H_{m-i}\equiv H_m+2O_i$; $H_{p-1-n}\equiv H_n$ gives $H_{2(m-i)}\equiv H_{2i}$; and $O_n=H_{2n}-\frac12H_n$. Therefore
+\[
+-H_k+6O_k+\frac4{2k+1}\equiv-4H_m-2H_{2i}+4H_i-\frac2i,
+\qquad\text{so}\qquad
+\sum_{k<m}t_k\Bigl(-H_k+6O_k+\frac4{2k+1}\Bigr)\equiv-\frac{c_3}2R,
+\]
+with $R=\sum_{j\le m}f_j$ and $f_j=\frac{a_j}j\bigl(-4H_m-2H_{2j}+4H_j-\frac2j\bigr)$. It remains to show $R\equiv10c_3L_3+8qq_3+q_3^2$.
+
+\emph{Step 2: completing the range.} Let $R^{\rm full}=\sum_{0<j<p}f_j$. For $m<j<p$ we have $p\mid\binom{2j}j$, so only the $H_{2j}$-term of $f_j$ survives, and there $pH_{2j}\equiv1$ (the only non-integral term is $\frac1p$). Writing $j=p-i$ and using $i\binom{2i}i\binom{2j}j\equiv-2p\pmod{p^2}$,
+\[
+\sum_{m<j<p}\frac{a_jH_{2j}}j\equiv\sum_{i\le m}\frac{3^{i-1}}{-i}\cdot\frac{-2}{i\binom{2i}i}=\frac23\sum_{i\le m}\frac{3^i}{i^2\binom{2i}i}\equiv\frac29H^{(2)}_{\lfloor p/6\rfloor}\equiv5c_3L_3,
+\]
+by Corollary~\ref{cor:arcsinp} and~\ref{K:char}. Hence $R\equiv R^{\rm full}+10c_3L_3$.
+
+\emph{Step 3: Tauraso's congruences.} With $H_m\equiv-2q$,
+\[
+R^{\rm full}\equiv8q\,S_8-2S_{18}+4S_{13}-2S_9,
+\]
+where $S_8,S_9,S_{13},S_{18}$ are the full-range sums of $a_j/j$, $a_j/j^2$, $a_jH_j/j$, $a_jH_{2j}/j$. Tauraso~\cite[eqs.~(8), (9), (13), (18) of the 2016 paper]{Tau} evaluates these at any $x$ in terms of $\alpha,\beta=\frac12(1\pm\sqrt{1-4x})$. At $x=\frac13$ we take $\sqrt{1-4x}=\theta/3$, so that
+\[
+\alpha=\frac{2+\omega}3=\frac1{1-\omega},\qquad\beta=\frac{1-\omega}3=\frac{-\omega}{1-\omega},\]\[\frac\beta\alpha=-\omega,\qquad\frac{\alpha}{\sqrt{1-4x}}=-\omega,\qquad\frac{-\beta}{\sqrt{1-4x}}=-\omega^2,
+\]
+$2x-\alpha=-\omega/3$, and $(1-4x)^{p/2}:=(1-4x)^m\sqrt{1-4x}\equiv c_3\theta/3$. The four congruences become
+\begin{align*}
+S_8&\equiv\Li_1(\alpha)+\Li_1(\beta)=2\Li_1(\alpha), &
+S_9&\equiv2\Li_2(\alpha)+2\Li_2(\beta),\\
+S_{13}&\equiv\tfrac23c_3\theta\bigl(\Li_2(-\omega)-\Li_2(-\omega^2)\bigr), &
+S_{18}&\equiv-\tfrac{\omega^p}3\Li_2(\omega)+2\alpha^p\Li_2(-\omega).
+\end{align*}
+(We also re-checked these four specialisations in exact arithmetic for all $13\le p<60$.)
+
+\emph{Step 4: the polylogarithm values.}
+\begin{enumerate}[label=(\alph*)]
+\item $\Li_1(\alpha)\equiv\frac12q_3$ and $\Li_1(\omega)\equiv\frac12(\omega^p-1)q_3$. Both follow from~\eqref{eq:Gl}, using $\alpha^p+\beta^p=(1-\omega^p)/(1-\omega)^p$, $(1-\omega)^2=-3\omega$, $(1-\omega)^p=(1-\omega)(-3\omega)^m$, $(-3)^m\equiv c_3(1+\frac p2q_3)\pmod{p^2}$, and $\omega^m=1$ or $\omega^2$ according as $p\equiv1$ or $2\pmod 3$.
+\item $\Li_2(\omega)\equiv\bigl(\frac34(1+c_3)+\frac32\omega\bigr)L_3$. Split $\sum_{k<p}\omega^k/k^2$ by $k\bmod3$ into $s_0+\omega s_1+\omega^2s_2$. Then $s_0=\frac19H^{(2)}_{\lfloor p/3\rfloor}\equiv\frac12c_3L_3$, $s_0+s_1+s_2=H^{(2)}_{p-1}\equiv0$ and $s_1-s_2=\sum\chi_{-3}(k)/k^2\equiv\frac32L_3$, by~\ref{K:char}.
+\item The remaining values follow from Proposition~\ref{prop:polylog}:
+\begin{itemize}
+\item $\Li_2(\omega^2)=\omega^{-p}\Li_2(\omega)$ by (Inv), and then $\Li_2(-\omega)$ from (Dup) at $x=\omega$: $\Li_2(\omega^2)=2[(1+\omega^p)\Li_2(\omega)+(1-\omega^p)\Li_2(-\omega)]$;
+\item $\Li_2(-\omega^2)=\Li_2(1/(-\omega))=-\omega^{-p}\Li_2(-\omega)$ by (Inv);
+\item $\Li_2(1-\omega)$ from (Ref) at $x=\omega$, then $\Li_2(\alpha)=(1-\omega)^{-p}\Li_2(1-\omega)$ by (Inv);
+\item $\Li_2(\beta)=\Li_2(1-\alpha)$ from (Ref) at $x=\alpha$.
+\end{itemize}
+Here $\alpha^p=\alpha$ or $\beta$, and $(1-\omega)^p\equiv1-\omega^p$.
+\end{enumerate}
+
+\emph{Step 5: assembly.} Carrying out the substitutions in (c) gives, with $L=L_3$, the following values (each is a short computation in $\Q(\omega)$; note $\omega^2=-1-\omega$):
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $p\equiv1\pmod 3$ ($c_3=1$) & $p\equiv2\pmod3$ ($c_3=-1$)\\\midrule
+$\Li_2(\omega)$ & $\frac32(1+\omega)L$ & $\frac32\omega L$\\
+$\Li_2(-\omega)$ & $\frac34(1-\omega)L$ & $-\frac34(2+\omega)L$\\
+$\Li_2(-\omega^2)$ & $\frac34(2+\omega)L$ & $-\frac34(1-\omega)L$\\
+$\Li_2(\alpha)$ & $\frac12(1+\omega)L-\frac18q_3^2$ & $\frac12\omega L-\frac18q_3^2$\\
+$\Li_2(\beta)$ & $-\frac12\omega L-\frac18q_3^2$ & $-\frac12(1+\omega)L-\frac18q_3^2$\\\bottomrule
+\end{tabular}
+\end{center}
+Substituting into Step~3, all $\omega$'s cancel and in both classes
+\[
+S_8\equiv q_3,\qquad S_9\equiv c_3L_3-\tfrac12q_3^2,\qquad S_{13}\equiv\tfrac32c_3L_3,\qquad S_{18}\equiv2c_3L_3 .
+\]
+(These four were also checked directly in exact arithmetic for $13\le p<60$.) Hence
+\[
+R^{\rm full}\equiv8q\cdot q_3-2\cdot2c_3L_3+4\cdot\tfrac32c_3L_3-2\bigl(c_3L_3-\tfrac12q_3^2\bigr)=8qq_3+q_3^2 .
+\]
+With Step~2 this gives $R\equiv10c_3L_3+8qq_3+q_3^2$, and Step~1 gives the lemma.
+\end{proof}
+
+\subsection{The column lemma}
+By the column identity, XVI is equivalent to
+\[
+\text{col}:=\sum_{n<p}G(n,m+1)\equiv\tfrac98c_3p\pmod{p^4}.
+\]
+Write $\text{col}=G(0,m+1)\sum_{n<p}\rho_n$, where
+\[
+\rho_n=\frac{(1+\frac p2)_n(-\frac p4)_n(\frac12-\frac p4)_n(\frac{p+10}8)_n}{n!^2(\frac{p+3}2)_n(\frac{p+2}8)_n}9^{-n}.
+\]
+\begin{itemize}
+\item The lower block $1\le n<m$ has $\rho_n=(-\frac p4)r_n(1+p\delta_n)$ with $r_n=\frac{4n+1}{n(2n+1)9^n}$.
+\item The upper block $n=p-j$ has $\rho_{p-j}=\frac p{144}s_j(1+p\delta'_j)$ with $s_j=\frac{(4j-1)9^j}{j(2j-1)}$.
+\end{itemize}
+The corrections $\delta_n,\delta'_j$ are harmonic polynomials, derived factor by factor. Then $\text{col}\equiv G(0,m+1)(1+\rho_m+pN)\pmod{p^4}$, where $N$ collects the four sums $\sum r_n$, $\sum r_n\delta_n$, $\sum s_j$ and $\sum s_j\delta'_j$. Their dilogarithm parts combine to $-\frac7{144}(4\Li_2(\frac13)-\Li_2(-\frac13))$ plus closed terms.
+
+\begin{lemma}[closing relation]\label{lem:close}
+$4\Li_2(\frac13)-\Li_2(-\frac13)\equiv-\frac32q_3^2\pmod p$.
+\end{lemma}
+\begin{proof}
+Follow the chain $-\frac13\to\frac43\to\frac34\to\frac14\to\pm\frac12\to\frac32\to\frac23\to\frac13$: (Ref) at $-\frac13$; (Inv) $\Li_2(\frac43)=\frac43\Li_2(\frac34)$; (Ref) at $\frac34$; (Dup) at $\frac12$; (Ref) at $\frac12$, giving $\Li_2(\frac12)=-\frac12\Li_1(\frac12)^2$; (Ref) at $-\frac12$; (Inv) $\Li_2(\frac32)=\frac32\Li_2(\frac23)$; (Ref) at $\frac13$. This expresses $\Li_2(-\frac13)$ through $\Li_2(\frac13)$ and squares of $\Li_1$ values, each a Fermat-quotient polynomial by~\eqref{eq:Gl}.
+\end{proof}
+
+Symbolically over $\Q[q,q_3,t]$ with $t=\Li_2(\frac13)$, $N$ minus its target is identically zero: the $t$-terms cancel and the $q,q_3$-polynomials agree. The closed products $G(0,m+1)\equiv\frac34c_3p\frac{p+2}{p+1}(1+pq_3)^{1/2}$ and $\rho_m$ follow from Wolstenholme, Jacobsthal, Morley and Lehmer. This proves the column lemma, hence XVI. With $A(p)$, the identity $S_{\rm X}=\frac83(S_{\rm XVI}+A)$ gives X.

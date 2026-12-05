@@ -1,0 +1,54 @@
+\section{Notation and classical congruences}\label{sec:notation}
+
+Throughout, $p>5$ is a prime and $m=(p-1)/2$. Congruences between rational numbers are taken in $\Z_{(p)}$, the ring of rational numbers whose denominators are prime to $p$, and $\vp$ denotes the $p$-adic valuation.
+
+\subsection{Notation}
+For $a\in\Q$ and $n\ge0$ let $(a)_n=a(a+1)\cdots(a+n-1)$, with $(a)_0=1$. Then $\binom{2k}{k}/4^k=(\frac12)_k/k!$, and since $\frac12\equiv-m\pmod p$,
+\begin{equation}\label{eq:halfbinom}
+\frac{(\frac12)_k}{k!}\equiv(-1)^k\binom{m}{k}\pmod p\qquad(0\le k\le m).
+\end{equation}
+
+For integers $n\ge0$ and $r\ge1$ we use the harmonic numbers $H_n^{(r)}=\sum_{i=1}^n i^{-r}$, the odd harmonic numbers $O_n^{(r)}=\sum_{i=1}^{n}(2i-1)^{-r}$ and the alternating sums $\hat H_n^{(r)}=\sum_{i=1}^{n}(-1)^i i^{-r}$, and we write $H_n=H_n^{(1)}$ and $O_n=O_n^{(1)}$.
+
+The Fermat quotients are $q=(2^{p-1}-1)/p$ and $q_3=(3^{p-1}-1)/p$. We write $c_4=\Leg{-1}{p}$, $c_8=\Leg{-2}{p}$ and $c_3=\Leg{-3}{p}$, and $\chi_{-4},\chi_{-8},\chi_{-3}$ denote the odd quadratic characters of conductors $4$, $8$ and $3$. The Bernoulli and Euler numbers are $B_n$ and $E_n$. Finally,
+\[
+L_3=L(3-p,\chi_{-3}),\qquad L_8=L(3-p,\chi_{-8}),
+\]
+which are $p$-integral rational numbers, and $\delta E=(E_{2p-4}-E_{p-3})/p$, which is $p$-integral by Kummer's congruences.
+
+\subsection{Classical congruences}
+We use the following results; each holds for $p>5$.
+\begin{enumerate}[label=(K\arabic*)]
+\item\label{K:wol} (Wolstenholme, Glaisher, Jacobsthal) $\binom{2p-1}{p-1}\equiv1-\tfrac23p^3B_{p-3}\pmod{p^4}$, and more generally $\binom{ap}{bp}\equiv\binom ab\bigl(1-\tfrac13ab(a-b)p^3B_{p-3}\bigr)\pmod{p^4}$. Moreover $H_{p-1}\equiv-\tfrac13p^2B_{p-3}\pmod{p^3}$, $H^{(2)}_{p-1}\equiv\tfrac23pB_{p-3}\pmod{p^2}$ and $H^{(3)}_{p-1}\equiv0\pmod p$.
+\item\label{K:leh} (Lehmer~\cite{Leh}) $H_m\equiv-2q+pq^2-\tfrac23p^2q^3-\tfrac7{12}p^2B_{p-3}\pmod{p^3}$, $H^{(2)}_m\equiv\tfrac73pB_{p-3}\pmod{p^2}$ and $H^{(3)}_m\equiv-2B_{p-3}\pmod p$.
+\item\label{K:mor} (Morley, Carlitz) $(-1)^m\binom{p-1}{m}\equiv4^{p-1}+\tfrac1{12}p^3B_{p-3}\pmod{p^4}$.
+\item\label{K:quarter} (Lehmer~\cite{Leh}, Z.-H.~Sun~\cite{SunZH}) $H_{\lfloor p/4\rfloor}\equiv-3q\pmod p$, and
+\[
+H^{(2)}_{\lfloor p/4\rfloor}\equiv c_4(8E_{p-3}-4E_{2p-4})+\tfrac{14}3pB_{p-3}\pmod{p^2};
+\]
+in particular $H^{(2)}_{\lfloor p/4\rfloor}\equiv4c_4E_{p-3}\pmod p$.
+\item\label{K:char} (Z.-H.~Sun~\cite{SunZH}) Modulo $p$,
+\begin{gather*}
+\sum_{k=1}^{p-1}\frac{\chi_{-3}(k)}{k^2}\equiv\tfrac32L_3,\qquad H^{(2)}_{\lfloor p/3\rfloor}\equiv\tfrac92c_3L_3,\qquad H^{(2)}_{\lfloor p/6\rfloor}\equiv\tfrac{45}2c_3L_3,\\
+H^{(2)}_{\lfloor p/8\rfloor}\equiv 8c_4E_{p-3}+16c_8L_8 .
+\end{gather*}
+These follow from $H^{(2)}_N\equiv-\tfrac12B_{p-2}(N+1)\pmod p$, where $B_n(x)$ is the Bernoulli polynomial, and the distribution relations for Bernoulli polynomials.
+\end{enumerate}
+
+\subsection{Finite polylogarithms}
+For $x$ in $\F_p$, in $\F_{p^2}$ or in $\Z[x]$, put
+\[
+\Li_1(x)=\sum_{k=1}^{p-1}\frac{x^k}{k},\qquad \Li_2(x)=\sum_{k=1}^{p-1}\frac{x^k}{k^2}.
+\]
+Glaisher's identity is the congruence
+\begin{equation}\tag{Gl}\label{eq:Gl}
+p\,\Li_1(x)\equiv1-x^p-(1-x)^p\pmod{p^2}
+\end{equation}
+in $\Z[x]$. In particular $\Li_1(1-x)=\Li_1(x)$ in $\F_p[x]$, and $\Li_1(\tfrac12)\equiv q\pmod p$.
+
+\subsection{WZ pairs}
+Two hypergeometric terms $F(n,k)$ and $G(n,k)$ form a \emph{WZ pair} if
+\[
+F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k),
+\]
+or if the same relation holds with the roles of $n$ and $k$ exchanged. In all our pairs $G=R\cdot F$ for an explicit rational function $R$, the \emph{certificate}. After division by $F(n,k)$, the WZ relation becomes an identity between rational functions, which can be checked directly. For the two large certificates of Section~\ref{sec:pi4} we supply the polynomials and a verification script as ancillary files.

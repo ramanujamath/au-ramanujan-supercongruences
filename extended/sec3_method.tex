@@ -1,0 +1,60 @@
+\section{The method}\label{sec:method}
+
+\subsection{Single-row identities}
+Let $(F,G)$ be a WZ pair with $G(n,0)=\lambda\,t_n$ for a constant $\lambda\neq0$. There are two typical situations.
+
+\emph{(a) Truncation in $k$.} Suppose $F(n,k)=0$ for $k>n$ (a factor $1/(1)_{n-k}$) and $G(0,k)=0$. Summing $F(n,k-1)-F(n,k)=G(n+1,k)-G(n,k)$ over $0\le n<p$ and $k\ge1$ collapses the double sum onto one row:
+\begin{equation}\label{eq:row}
+S(p)=\sum_{k\ge1}G(p,k)\qquad\text{(finitely many nonzero terms).}
+\end{equation}
+
+\emph{(b) Truncation at negative $k$.} If $F$ and $G$ are written with Gamma functions so that a factor $1/\Gamma(k+cn+1)^e$ vanishes for $k\le-cn-1$, the WZ relation continues to hold at all integers $k$. Telescoping over $0\le n<p$ and $-cp\le k<0$ then gives
+\[
+S(p)=-\lambda^{-1}\sum_{j=1}^{cp}F(p,-j).
+\]
+This is the form used for the $1/\pi^4$ series (Section~\ref{sec:pi4}).
+
+In either case $S(p)$ becomes an \emph{exact} finite sum of closed products evaluated at $n=p$. Every such term is a quotient of factorials of linear forms in $p$ and $k$.
+
+\subsection{Blocks and expansions}
+For $N<p^2$, write $N=tp+r$ with $0\le r<p$. Separating the multiples of $p$ gives
+\[
+N!=p^{t}\,t!\prod_{\substack{1\le i\le N\\ p\nmid i}}i,
+\]
+and the last product is a $p$-adic unit. So the valuation of a row term is a step function of $k$. The row splits into blocks on which the valuation is constant. On each block we write
+\[
+G(p,k)=p^{v}\,\ell(k)\,\bigl(1+p\,\varepsilon_1(k)+p^2\varepsilon_2(k)+\cdots\bigr),
+\]
+where the leading term $\ell(k)$ is a classical hypergeometric term (typically $16^k/\binom{2k}{k}^2$, $\binom{2k}{k}/4^k$, or $\binom{m}{k}^4$ after~\eqref{eq:halfbinom}), and the $\varepsilon_i$ are polynomials in harmonic numbers $H_k$, $O_k$, $H^{(r)}_k$ and Fermat quotients. These come from $\log\prod(1+cp/j)=\sum_r(-1)^{r+1}(cp)^rH^{(r)}/r$.
+
+A few isolated terms, at the block boundaries, have lower valuation. They are closed products, and we expand them using~\ref{K:wol}--\ref{K:quarter} and the following bookkeeping, which makes every such expansion a finite hand computation.
+
+\begin{lemma}[factorial splitting]\label{lem:split}
+For $j\ge1$ and real $c$ put
+\[
+E_j=\prod_{i=1}^{p-1}\Bigl(1+\frac{jp}i\Bigr),\qquad F_c=\prod_{i=1}^{m}\Bigl(1+\frac{cp}i\Bigr),\qquad D=F_{-1}.
+\]
+\begin{enumerate}
+\item If $a\ge0$ and $0\le b<p$, then $(ap+b)!=a!\,p^a\,(p-1)!^a\,E_1\cdots E_{a-1}\cdot b!\prod_{i\le b}(1+\frac{ap}i)$.
+\item $m!^2=(-1)^m(p-1)!/D$.
+\item Modulo $p^4$: $\log E_j\equiv-\frac13(j+j^2)p^3B_{p-3}$, and
+\[
+\log F_c\equiv cpH_m-\tfrac12c^2p^2H^{(2)}_m+\tfrac13c^3p^3H^{(3)}_m .
+\]
+In particular $\log F_c\equiv-2c\,pq+c\,p^2q^2\pmod{p^3}$ and $\log E_j\equiv0\pmod{p^3}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Group $1,\dots,ap+b$ into the blocks $\{jp+1,\dots,jp+p-1\}$ for $j<a$, the multiples $p,2p,\dots,ap$, and the tail $ap+1,\dots,ap+b$. The $j$-th block has product $(p-1)!E_j$, with $E_0=1$. (2) Pair $u$ with $p-u$: $(p-1)!=\prod_{u\le m}u(p-u)=(-1)^mm!^2D$. (3) Expand the logarithms and use~\ref{K:wol} and~\ref{K:leh}, together with $H^{(3)}_{p-1}\equiv0\pmod p$.
+\end{proof}
+
+In every closed product below, applying (1) to each factorial and (2) to the resulting powers of $m!$ makes all powers of $(p-1)!$ cancel. What remains is an explicit rational function of $p$, a power of $2^{p-1}=1+pq$, and a monomial in the $E_j$, $F_c$ and $D$, which (3) expands.
+
+\subsection{Single sums}
+After expansion, the proof reduces to evaluating sums such as
+\[
+\sum_{k=1}^{m}\frac{16^k}{k^a\binom{2k}{k}^2},\qquad
+\sum_{k=1}^{m}\frac{\binom{2k}{k}^2}{16^k k}\,(\text{harmonic weight}),\qquad
+\sum_{k\le m}\binom{m}{k}x^k\cdot(\text{weight})
+\]
+modulo $p$ or $p^2$. The main difficulty is that the individual sums often contain ``foreign'' constants: Fibonacci quotients, Pell-type quotients, finite dilogarithms at awkward arguments, or modular-form coefficients. These cancel only in the specific combination produced by the WZ pair. The proofs therefore aim either to reorganise the row so that the foreign constants never appear, or to prove the cancellation by exact identities.

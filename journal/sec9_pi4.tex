@@ -1,0 +1,192 @@
+\section{Series XIII and XIV}\label{sec:pi4}
+
+Let
+\begin{align*}
+t^{\rm XIII}_n&=\frac{(\frac12)_n^7(\frac14)_n(\frac34)_n}{n!^9\,4096^n}\,(43680n^4+20632n^3+4340n^2+466n+21),\\
+t^{\rm XIV}_n&=\frac{(\frac12)_n^5(\frac14)_n(\frac34)_n(\frac13)_n(\frac23)_n}{n!^9}\Bigl(-\frac{27}{256}\Bigr)^n(4528n^4+3180n^3+972n^2+147n+9).
+\end{align*}
+Cullen's and Zhao's formulas, proved by Au~\cite{AuJSC}, state that $\sum_{n\ge0}t^{\rm XIII}_n=2048/\pi^4$ and $\sum_{n\ge0}t^{\rm XIV}_n=768/\pi^4$. Let $S_{\rm XIII}(p)$ and $S_{\rm XIV}(p)$ be the truncations at $n=p-1$.
+
+\begin{theorem}\label{thm:pi4}
+For primes $p>5$,
+\begin{enumerate}
+\item $S_{\rm XIII}(p)\equiv21p^4\pmod{p^6}$, and
+\item $S_{\rm XIV}(p)\equiv9p^4\pmod{p^8}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:pi4} is Theorem~\ref{thm:main4}.
+
+\subsection{WZ pairs}
+Let
+\begin{align*}
+F_{13}(n,k)&=(-1)^n\frac{\Gamma(n+\frac12)^{10}}{\Gamma(2n)^5}\cdot\frac{(2k+3n+\frac12)\,\Gamma(k+n+\frac12)^5\,\Gamma(k+4n)}{\Gamma(k+2n+1)^5\,\Gamma(k-n+\frac32)},\\
+F_{14}(n,k)&=(-1)^n\frac{\Gamma(n+\frac12)^{10}}{\Gamma(2n)^5}\cdot\frac{(2k+n+\frac12)\,\Gamma(k+\frac12)^5\,\Gamma(k+3n)}{\Gamma(k+n+1)^5\,\Gamma(k-2n+\frac32)},
+\end{align*}
+and
+\[
+G_{13}=\frac{F_{13}\,P_{13}(n,k)}{n^5(k+2n+1)^5(4k+6n+1)},\qquad G_{14}=\frac{F_{14}\,P_{14}(n,k)}{n^5(k+n+1)^5(4k+2n+1)},
+\]
+where $P_{13}$ and $P_{14}$ are polynomials of total degree $11$ and degree $9$ in $k$, each with $74$ rational coefficients whose denominators are powers of $2$. They are listed in the ancillary files.
+
+\begin{proposition}\label{prop:wz1314}
+Both $(F_{13},G_{13})$ and $(F_{14},G_{14})$ are WZ pairs: $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$. Moreover $G_{13}(n,0)=t^{\rm XIII}_n/65536$, $G_{14}(n,0)=-t^{\rm XIV}_n/1536$, and
+\begin{equation}\label{eq:shear}
+F_{13}(n,k-n)=F_{14}(n,k).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The ratios $F(n+1,k)/F(n,k)$ and $F(n,k+1)/F(n,k)$ are rational functions, so dividing the WZ relation by $F(n,k)$ turns it into an identity of rational functions in $n$ and $k$, which a direct computation verifies. The remaining identities follow from the definitions.
+\end{proof}
+
+\subsection{Terminating rows}
+At $k=-j<0$ the factor $1/\Gamma(k+2n+1)^5$ vanishes to order $5$ once $j\ge2n+1$, which outweighs every pole of the other factors. Hence $F_{13}(n,-j)=0$ for $j>2n$, and similarly $F_{14}(n,-j)=0$ for $j>n$. The WZ relation holds at all integers $k$ as an identity of meromorphic functions, so telescoping over $0\le n<p$ and $-2p\le k<0$ (respectively $-p\le k<0$) gives, for every integer $p\ge2$,
+\[
+S_{\rm XIII}(p)=-2048\sum_{j=1}^{2p}F_{13}(p,-j),\qquad S_{\rm XIV}(p)=-768\sum_{j=1}^{p}F_{14}(p,-j).
+\]
+Put $\Phi(k)=F_{14}(p,k)$. By~\eqref{eq:shear},
+\[
+S_{\rm XIV}(p)=-768\sum_{k=-p}^{-1}\Phi(k),\qquad S_{\rm XIII}(p)=-2048\sum_{k=-p}^{p-1}\Phi(k).
+\]
+
+\subsection{Proof of Theorem~\ref{thm:pi4}(1) and of~(2) modulo $p^6$}
+Each block of $p$ consecutive values of $\Phi$ consists of
+\begin{itemize}
+\item terms of valuation at least $9$,
+\item two \emph{endpoints}, each of valuation $4$, and
+\item a \emph{middle run} $i=1,\dots,m-1$ with $\Phi\equiv p^5\kappa_p\frac{4i+1}{i(2i+1)}\binom mi^4\pmod{p^6}$, where $\kappa_p$ does not depend on $i$.
+\end{itemize}
+Under $i\mapsto m-i$, the binomial coefficient $\binom mi$ is unchanged, $4(m-i)+1\equiv-(4i+1)$ and $(m-i)(2m-2i+1)\equiv i(2i+1)\pmod p$. Hence the summand of each middle run is antisymmetric, and each middle run vanishes modulo $p^6$.
+
+The endpoints are $\Phi(m)$ and $\Phi(0)$ in the block $0\le k<p$, and $\Phi(-m-1)$ and $\Phi(-p)$ in the block $-p\le k<0$; by~\eqref{eq:shear}, $\Phi(m)$, $\Phi(0)$, $\Phi(-m-1)$ and $\Phi(-p)$ are the terms $j=m+1$, $p$, $p+m+1$ and $2p$ of the XIII row.
+
+\begin{lemma}\label{lem:endpts}
+With $E_j$, $F_c$ and $D$ as in Lemma~\ref{lem:split}, and after removal of the common factor $\pi^7$,
+\begin{align*}
+\Phi(m)&=\frac{3p^4(1-4p)}{1024(1-7p)}\cdot\frac{E_1^7E_2^2\,F_3\,D^5}{F_1^6\,(1+pq)^{28}}, &
+\Phi(0)&=-\frac{3p^4(1+2p)}{2048(1-4p)}\cdot\frac{E_1^6E_2^2E_3}{(1+pq)^{24}},\\
+\Phi(-m-1)&=\frac{3p^4}{64(1-5p)}\cdot\frac{E_1^6E_2E_3E_4}{(1+pq)^{20}}, &
+\Phi(-p)&=-\frac{15p^4(1-2p)}{256(1-6p)}\cdot\frac{E_1E_3E_4E_5}{(1+pq)^{16}}.
+\end{align*}
+Consequently, modulo $p^6$,
+\begin{gather*}
+-2048\,\Phi(m)\equiv p^4(-6-18p+72pq),\qquad -2048\,\Phi(0)\equiv p^4(3+18p-72pq),\\
+-768\,\Phi(-m-1)\equiv p^4(-36-180p+720pq),\qquad -768\,\Phi(-p)\equiv p^4(45+180p-720pq).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+At $n=p$ every Gamma value in $F_{14}(p,k)$ is at an integer or a half-integer. For $k=m$, for example, the factorials are those of $(\frac12)_p$, $(2p-1)!$, $(\frac12)_m$, $(3p+m-1)!$, $(p+m)!$ and, through $1/\Gamma(\frac12-(p+m))$, $(3p-1)!$ and $(p+m)!$; and $2k+n+\frac12=2p-\frac12$. Lemma~\ref{lem:split}(1),(2) turns each product into the stated form. For the congruences only logarithms modulo $p^2$ matter, since each endpoint has valuation $4$. Modulo $p^2$, Lemma~\ref{lem:split}(3) gives $E_j\equiv1$ and $F_c\equiv(1+pq)^{-2c}$. For $\Phi(m)$ the total exponent of $1+pq$ is therefore $-6+10+12-28=-12$, and
+\[
+-2048\,\Phi(m)\equiv-6p^4\,\frac{1-4p}{1-7p}\,(1-12pq)\equiv p^4(-6-18p+72pq).
+\]
+The other three cases are the same computation with exponents $-24$, $-20$ and $-16$.
+\end{proof}
+
+By~\eqref{eq:shear}, the XIII row uses the multiples $-2048\,\Phi(-m-1)$ and $-2048\,\Phi(-p)$, which are $\frac83$ times the XIV values. In units of $p^4$, the eight endpoint contributions modulo $p^2$ are therefore:
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+XIII, $j=m+1$ & $-6-18p+72pq$ & XIV, $j=m+1$ & $-36-180p+720pq$\\
+XIII, $j=p$ & $3+18p-72pq$ & XIV, $j=p$ & $45+180p-720pq$\\
+XIII, $j=p+m+1$ & $-96-480p+1920pq$ & & \\
+XIII, $j=2p$ & $120+480p-1920pq$ & & \\\bottomrule
+\end{tabular}
+\end{center}
+The entries sum to $21$ for XIII and to $9$ for XIV, with vanishing coefficients of $p$. This proves part~(1) and part~(2) modulo $p^6$.
+
+\subsection{Proof of Theorem~\ref{thm:pi4}(2)}
+Telescoping the XIV pair over $0\le n<p$ and $-m\le k<0$ instead gives the exact decomposition
+\begin{equation}\label{eq:xivdec}
+S_{\rm XIV}(p)=-768\Bigl[G_{14}(m,-m)+\mathcal B+\mathcal C\Bigr],\qquad \mathcal B=\sum_{t=1}^{m}G_{14}(m+t,-m),\quad \mathcal C=\sum_{k=-m}^{-1}F_{14}(p,k).
+\end{equation}
+
+\begin{lemma}\label{lem:val}
+Every term of $\mathcal B$ has valuation at least $8$, and every term of $\mathcal C$ has valuation at least $9$.
+\end{lemma}
+\begin{proof}
+All Gamma values that occur are at integers or half-integers. We use
+\[
+\Gamma(N+\tfrac12)=\frac{(2N)!}{4^NN!}\sqrt\pi,\qquad\frac1{\Gamma(\frac12-N)}=\frac{(2N)!}{(-4)^NN!\sqrt\pi}\qquad(N\ge0).
+\]
+Every term contains the same power of $\pi$, so only the factorials matter. Since all arguments are less than $5p<p^2$, we have $\vp(N!)=\lfloor N/p\rfloor$.
+
+For a term of $\mathcal C$ we have $n=p$ and $k=-j$ with $1\le j\le m$. The factor $\Gamma(p+\frac12)^{10}$ has valuation $10$, and $\Gamma(2p)^{-5}=(2p-1)!^{-5}$ has valuation $-5$. The factors $\Gamma(\frac12-j)^5$ and $\Gamma(p-j+1)^{-5}$ are units because $2j<p$. The factor $\Gamma(3p-j)=(3p-j-1)!$ has valuation $2$, since $2p\le3p-j-1<3p$. The factor $1/\Gamma(\frac32-j-2p)=1/\Gamma(\frac12-N)$ with $N=2p+j-1$ has valuation $\vp((2N)!)-\vp(N!)=4-2=2$, since $4p\le2N<5p$ and $2p\le N<3p$. Finally, $2k+n+\frac12=\frac12(2p+1-4j)$ has nonnegative valuation. In total the valuation is at least $10-5+2+2=9$.
+
+For a term of $\mathcal B$ we have $n=m+t$ and $k=-m$ with $1\le t\le m$, so that $p<2n\le 2p-2$. The term equals $F_{14}(n,-m)P_{14}(n,-m)/\bigl(n^5(t+1)^5(2t+2-p)\bigr)$. The three factors in the denominator are prime to $p$, and $P_{14}(n,-m)$ is $p$-integral, so it suffices to bound $\vp(F_{14}(n,-m))$. The factor $\Gamma(n+\frac12)^{10}$ has valuation $10$ and $\Gamma(2n)^{-5}$ has valuation $-5$. The factors $\Gamma(\frac12-m)^5$ and $\Gamma(t+1)^{-5}$ are units. The factor $\Gamma(3n-m)=(p+3t-2)!$ has valuation at least $1$. The factor $1/\Gamma(\frac32-m-2n)=1/\Gamma(\frac12-N)$ with $N=\frac12(3p+4t-5)$ has valuation $3-1=2$ if $4t-5<p$, and $4-2=2$ if $p\le4t-5<2p$. Finally, $2k+n+\frac12=\frac12(2t+2-p)$ is a unit. In total the valuation is at least $10-5+1+2=8$.
+\end{proof}
+
+\begin{proposition}\label{prop:dominant}
+We have $-768\,G_{14}(m,-m)\equiv9p^4\pmod{p^8}$.
+\end{proposition}
+\begin{proof}
+At $n=m$ and $k=-m$ we have $k+n+1=1$, $4k+2n+1=2-p$ and $2k+n+\frac12=1-\frac p2$. By the reflection formula $\Gamma(\frac12+x)\Gamma(\frac12-x)=\pi/\cos\pi x$, the product $\Gamma(m+\frac12)^{10}\Gamma(\frac12-m)^5/\Gamma(\frac32-3m)$ equals $\pm(\frac12)_m^5(\frac12)_{3m-1}$ times a power of $\pi$ common to all terms. This gives
+\begin{gather*}
+G_{14}(m,-m)=-c_4\frac{(\frac12)_m^5(1-\frac p2)(\frac12)_{3m-1}\,P_{14}(m,-m)}{(p-2)!^4\,m^5\,(2-p)},\\
+P_{14}(m,-m)=\frac{3p^3(p-1)(3p-4)(3p-2)}{8192}.
+\end{gather*}
+
+\emph{Factorisation.} Let $D$, $E_1$ and $E_2$ be as in Lemma~\ref{lem:split}, and put $E_m'=\prod_{i=1}^{m-1}(1+\frac pi)$. We have $(\frac12)_m=(p-1)!/(4^mm!)$ and $(\frac12)_{3m-1}=(3p-5)!/(4^{3m-1}(3m-1)!)$. By Lemma~\ref{lem:split},
+\[
+(3p-1)!=2p^2(p-1)!^3E_1E_2,\qquad (3m)!=p\,(p-1)!\,(m-1)!\,E_m',\qquad m!^2=(-1)^m(p-1)!/D.
+\]
+Together with $4^{8m}=(1+pq)^8$, all factorials cancel, and we obtain the identity
+\begin{equation}\label{eq:domexact}
+-768\,G_{14}(m,-m)=9p^4\cdot\frac{1-p}{1-3p}\cdot\Psi,\qquad\Psi=\frac{D^3E_1E_2}{E_m'(1+pq)^8}.
+\end{equation}
+
+\emph{Expansion.} We show that $\Psi\equiv(1-3p)/(1-p)\pmod{p^4}$, using $p$-adic logarithms; every factor of $\Psi$ is $\equiv1\pmod p$. Write $B=B_{p-3}$. By Lemma~\ref{lem:split}(3), $\log E_1+\log E_2\equiv-\frac83p^3B$, and by~\ref{K:leh},
+\[
+\log D=-pH_m-\tfrac12p^2H_m^{(2)}-\tfrac13p^3H_m^{(3)}\equiv2pq-p^2q^2+p^3\bigl(\tfrac23q^3+\tfrac1{12}B\bigr)\pmod{p^4}.
+\]
+Since $1/m=-2/(1-p)$, we have $H_{m-1}=H_m+\frac2{1-p}$, $H^{(2)}_{m-1}=H^{(2)}_m-\frac4{(1-p)^2}$ and $H^{(3)}_{m-1}=H^{(3)}_m+\frac8{(1-p)^3}$; hence
+\[
+\log E_m'\equiv2p+4p^2+\tfrac{26}3p^3-2pq+p^2q^2-\tfrac23p^3q^3-\tfrac{29}{12}p^3B\pmod{p^4}.
+\]
+Finally $8\log(1+pq)\equiv8pq-4p^2q^2+\frac83p^3q^3$. In $3\log D+\log E_1+\log E_2-\log E_m'-8\log(1+pq)$ the coefficients of $pq$, $p^2q^2$, $p^3q^3$ and $p^3B$ are
+\[
+6+2-8=0,\qquad -3-1+4=0,\qquad 2+\tfrac23-\tfrac83=0,\qquad \tfrac14-\tfrac83+\tfrac{29}{12}=0,
+\]
+so that
+\[
+\log\Psi\equiv-2p-4p^2-\tfrac{26}3p^3\equiv\log\frac{1-3p}{1-p}\pmod{p^4}.
+\]
+Therefore $\Psi\equiv(1-3p)/(1-p)\pmod{p^4}$, and~\eqref{eq:domexact} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pi4}(2)]
+By Lemma~\ref{lem:val}, $\mathcal B\equiv\mathcal C\equiv0\pmod{p^8}$. Hence~\eqref{eq:xivdec} and Proposition~\ref{prop:dominant} give $S_{\rm XIV}(p)\equiv9p^4\pmod{p^8}$.
+\end{proof}
+
+\subsection{Conjectures for Series XIV}
+By~\eqref{eq:xivdec} and Lemma~\ref{lem:val},
+\begin{equation}\label{eq:mod9}
+S_{\rm XIV}(p)\equiv-768\bigl[G_{14}(m,-m)+\mathcal B\bigr]\pmod{p^9}.
+\end{equation}
+For $1\le t\le m$ put
+\[
+T(t)=\frac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}{t^4\,(2t-1)\,(3t-1)\,\binom{2t}{t}^3}.
+\]
+
+\begin{conjecture}\label{conj:C}
+For every prime $p>5$,
+\begin{equation}\tag{C}
+\sum_{t=1}^{(p-1)/2}T(t)\equiv 0\pmod p,
+\end{equation}
+and $S_{\rm XIV}(p)\equiv9p^4\pmod{p^9}$.
+\end{conjecture}
+
+The two statements of Conjecture~\ref{conj:C} are related as follows. Suppose that
+\begin{equation}\label{eq:twoterms}
+-768\,G_{14}(m,-m)\equiv9p^4\pmod{p^9}\quad\text{and}\quad G_{14}(m+t,-m)\equiv\kappa_p\,p^8\,T(t)\pmod{p^9}\ \ (1\le t\le m)
+\end{equation}
+for some $p$-adic unit $\kappa_p$ independent of $t$. Then~\eqref{eq:mod9} shows that $S_{\rm XIV}(p)\equiv9p^4\pmod{p^9}$ if and only if~(C) holds. Both congruences in~\eqref{eq:twoterms} hold for all primes $7\le p\le31$, and~(C) holds for all primes $7\le p<1500$. The congruence (C) does not hold modulo $p^2$.
+
+The sum in~(C) is the truncation at $t=m$ of the following series.
+
+\begin{conjecture}\label{conj:pi4}
+\[
+\sum_{t=1}^{\infty}\frac{(-1)^t\,(566t^2-445t+89)\binom{3t}{t}}{t^4\,(2t-1)\,(3t-1)\,\binom{2t}{t}^3}=-\frac25\pi^4 .
+\]
+\end{conjecture}
+
+The two sides of Conjecture~\ref{conj:pi4} agree to $79$ decimal digits. In the sense of Guillera and Rogers~\cite{GuiRog}, the series is an ``upside-down'' series: its summand is the reciprocal of a hypergeometric term of the kind that occurs in Ramanujan-type series, times a rational function.

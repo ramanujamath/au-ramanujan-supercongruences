@@ -1,0 +1,52 @@
+\section{Notation and classical inputs}\label{sec:notation}
+
+Throughout, $p>5$ is a prime and
+\[
+m=\frac{p-1}{2}.
+\]
+Congruences between rational numbers are taken in $\Z_{(p)}$, the rationals with denominator prime to $p$. We write $\vp$ for the $p$-adic valuation.
+
+\subsection{Pochhammer symbols, binomials and harmonic numbers}
+\begin{itemize}
+\item $(a)_n=a(a+1)\cdots(a+n-1)$, with $(a)_0=1$.
+\item $\binom{2k}{k}/4^k=(\tfrac12)_k/k!$. The basic reduction mod $p$ is
+\begin{equation}\label{eq:halfbinom}
+\frac{(\frac12)_k}{k!}\equiv(-1)^k\binom{m}{k}\pmod p\qquad(0\le k\le m),
+\end{equation}
+because $\tfrac12\equiv -m\pmod p$.
+\item Harmonic numbers: $H_n^{(r)}=\sum_{i=1}^n i^{-r}$, with $H_n=H_n^{(1)}$. Odd harmonic numbers: $O_n^{(r)}=\sum_{i=1}^{n}(2i-1)^{-r}$, with $O_n=O_n^{(1)}$. Alternating sums: $\hat H_n^{(r)}=\sum_{i\le n}(-1)^i i^{-r}$.
+\item Fermat quotients: $q=q_p(2)=(2^{p-1}-1)/p$ and $q_3=(3^{p-1}-1)/p$.
+\item Characters: $c_4=\Leg{-1}{p}$, $c_8=\Leg{-2}{p}$, $c_3=\Leg{-3}{p}$, and $\chi_{-4},\chi_{-8},\chi_{-3}$ are the odd quadratic characters of conductor $4,8,3$.
+\item $B_n$ and $E_n$ are the Bernoulli and Euler numbers, and $L_3=L(3-p,\chi_{-3})$, $L_8=L(3-p,\chi_{-8})$, read mod $p$.
+\end{itemize}
+
+\subsection{Classical congruences used}
+We use the following standard results, valid for $p>5$:
+\begin{enumerate}[label=(K\arabic*)]
+\item\label{K:wol} (Wolstenholme--Glaisher) $\binom{2p-1}{p-1}\equiv1-\tfrac23p^3B_{p-3}\pmod{p^4}$. More generally, $\binom{ap}{bp}\equiv\binom ab\bigl(1-\tfrac13ab(a-b)p^3B_{p-3}\bigr)\pmod{p^4}$ (Jacobsthal). Also $H_{p-1}\equiv-\tfrac13p^2B_{p-3}\pmod{p^3}$ and $H^{(2)}_{p-1}\equiv\tfrac23pB_{p-3}\pmod{p^2}$.
+\item\label{K:leh} (Lehmer~\cite{Leh}) $H_m\equiv-2q+pq^2-\tfrac23p^2q^3-\tfrac7{12}p^2B_{p-3}\pmod{p^3}$, $H^{(2)}_m\equiv\tfrac73pB_{p-3}\pmod{p^2}$ and $H^{(3)}_m\equiv-2B_{p-3}\pmod p$.
+\item\label{K:mor} (Morley, Carlitz) $(-1)^m\binom{p-1}{m}\equiv4^{p-1}+\tfrac1{12}p^3B_{p-3}\pmod{p^4}$.
+\item\label{K:quarter} (Lehmer, Z.-H.~Sun~\cite{SunZH}) $H_{\lfloor p/4\rfloor}\equiv-3q\pmod p$, $H^{(2)}_{\lfloor p/4\rfloor}\equiv 4c_4E_{p-3}\pmod p$, and the mod $p^2$ refinement
+$H^{(2)}_{\lfloor p/4\rfloor}\equiv c_4(8E_{p-3}-4E_{2p-4})+\tfrac{14}3pB_{p-3}\pmod{p^2}$.
+\item\label{K:char} (Bernoulli-polynomial congruences, Z.-H.~Sun) Character sums such as $\sum_{k<p}\chi_{-3}(k)k^{-2}\equiv\tfrac32L_3$, $\sum_{l\le m}\chi_{-3}(l)l^{-2}\equiv-\tfrac32L_3$, $H^{(2)}_{\lfloor p/3\rfloor}\equiv\tfrac92c_3L_3$, $H^{(2)}_{\lfloor p/6\rfloor}\equiv\tfrac{45}2c_3L_3$ and $H^{(2)}_{\lfloor p/8\rfloor}\equiv 8c_4E_{p-3}+16c_8L_8\pmod p$. Each follows from $H^{(2)}_N\equiv-\tfrac12B_{p-2}(N+1)\pmod p$ together with the distribution relations for Bernoulli polynomials.
+\end{enumerate}
+
+The \emph{Kummer difference} $\delta E=(E_{2p-4}-E_{p-3})/p\pmod p$ appears at the second $p$-adic digit of quarter-range sums.
+
+\subsection{Finite polylogarithms}
+For $x$ in $\F_p$ or $\F_{p^2}$ put
+\[
+\Li_1(x)=\sum_{k=1}^{p-1}\frac{x^k}{k},\qquad \Li_2(x)=\sum_{k=1}^{p-1}\frac{x^k}{k^2}.
+\]
+Glaisher's identity, read in $\Z[x]$, is
+\begin{equation}\tag{Gl}\label{eq:Gl}
+p\,\Li_1(x)\equiv1-x^p-(1-x)^p\pmod{p^2}.
+\end{equation}
+In particular $\Li_1(1-x)=\Li_1(x)$ in $\F_p[x]$ and $\Li_1(\tfrac12)\equiv q$.
+
+\subsection{WZ pairs}
+A pair of hypergeometric terms $(F,G)$ in $(n,k)$ is a \emph{WZ pair} if
+\[
+F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)
+\]
+(or the equivalent relation with the roles of the variables exchanged). In all our pairs $G=R\cdot F$ with an explicit rational \emph{certificate} $R$. The WZ relation is then a rational-function identity. We verified it symbolically, or exactly on large grids when the certificate is large.

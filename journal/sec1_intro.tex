@@ -1,0 +1,83 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}
+A \emph{Ramanujan-type series} is an identity
+\[
+\sum_{n=0}^{\infty} t_n=\frac{C}{\pi^k},\qquad t_n=P(n)\,\frac{\prod_{i=1}^{d}(a_i)_n}{n!^{d}}\,z^n,
+\]
+in which $(a)_n=a(a+1)\cdots(a+n-1)$ is the rising factorial (so $(\frac12)_n^3$ means $\bigl((\frac12)_n\bigr)^3$), the $a_i$ are rational numbers with small denominators, $P$ is a polynomial, $z$ is rational and $C$ is algebraic. For a prime $p$ we consider the truncation
+\[
+S(p)=\sum_{n=0}^{p-1}t_n .
+\]
+Van Hamme~\cite{VH} observed that $S(p)$ often satisfies a congruence modulo a power of $p$ in which $C/\pi^k$ is replaced by $p^k$ times a sign. Such \emph{supercongruences} have been proved for many series, by hypergeometric transformations~\cite{Long}, by Wilf--Zeilberger (WZ) pairs~\cite{Zud} and by $q$-analogues~\cite{GuoZud}.
+
+K.~C.~Au~\cite{AuJSC,Au} has constructed WZ pairs from \emph{WZ seeds}, and in~\cite{Au} he obtained $q$-analogues of a large family of Ramanujan-type series, labelled I--XXI. The family contains classical series for $1/\pi$, the $1/\pi^2$ series of Guillera, Gourevich's $1/\pi^3$ series, whose $q$-analogue is Example~XVII of~\cite{Au}, and the $1/\pi^4$ series of Cullen (XIII) and Zhao (XIV). Au conjectured~\cite[\S1]{Au} that the truncation of Gourevich's series is congruent to $\Leg{-1}{p}p^3$ modulo $p^7$. We keep Au's labels throughout.
+
+\subsection{Main results}
+Throughout, $p>5$ is a prime. Notation not defined here is fixed in Section~\ref{sec:notation}; in particular $c_4=\Leg{-1}p$, $c_8=\Leg{-2}p$, $c_3=\Leg{-3}p$, and $B_n$, $E_n$ denote Bernoulli and Euler numbers.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{2.7}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$k$ & Series & summand $t_n$ & $S(p)$ modulo $p^{2k+2}$ & proved in\\
+\midrule
+$1$ & III & $\dfrac{(\frac12)_n^3}{n!^3}\,(42n+5)\,\dfrac1{64^n}$ & $5c_4p-p^3E_{p-3}$ & Theorem~\ref{thm:III}\\
+$1$ & IV & $\dfrac{(\frac12)_n^3}{n!^3}\,(6n+1)\Bigl(-\dfrac18\Bigr)^n$ & $c_8p+p^3L(3-p,\chi_{-8})$ & Theorem~\ref{thm:IV}\\
+$1$ & I & $\dfrac{(\frac12)_n(\frac16)_n(\frac56)_n}{n!^3}\,(154n+15)\Bigl(-\dfrac{27}{512}\Bigr)^n$ & $15c_8p+15p^3L(3-p,\chi_{-8})$ & Theorem~\ref{thm:I}\\
+$1$ & XVI & $\dfrac{(\frac12)_n(\frac14)_n(\frac34)_n}{n!^3}\,(8n+1)\,\dfrac1{9^n}$ & $c_3p-\frac{15}8p^3L(3-p,\chi_{-3})$ & Theorem~\ref{thm:XVI}\\
+$1$ & X & $\dfrac{(\frac12)_n(\frac14)_n(\frac34)_n}{n!^3}\,(28n+3)\Bigl(-\dfrac1{48}\Bigr)^n$ & $3c_3p+\frac{15}8p^3L(3-p,\chi_{-3})$ & Theorem~\ref{thm:XVI}\\
+$2$ & VII & $\dfrac{(\frac12)_n^5}{n!^5}\,(20n^2+8n+1)\Bigl(-\dfrac14\Bigr)^n$ & $p^2-\frac76p^5B_{p-3}$ & Theorem~\ref{thm:VII}\\
+$2$ & IX & $\dfrac{(\frac12)_n^3(\frac14)_n(\frac34)_n}{n!^5}\,(120n^2+34n+3)\,\dfrac1{16^n}$ & $3p^2+\frac72p^5B_{p-3}$ & Theorem~\ref{thm:IX}\\
+$2$ & VIII & $\dfrac{(\frac12)_n^5}{n!^5}\,(820n^2+180n+13)\Bigl(-\dfrac1{2^{10}}\Bigr)^n$ & $13p^2-\frac76p^5B_{p-3}$ & Theorem~\ref{thm:VIII}\\
+\bottomrule
+\end{tabular}}
+\caption{The series of Theorem~\ref{thm:main12}. In each case $\sum_{n\ge0}t_n=C/\pi^k$ for an algebraic number $C$, and $S(p)=\sum_{n=0}^{p-1}t_n$. Since $(\frac12)_n/n!=\binom{2n}n/4^n$, Series VIII can also be written as $\sum_n(-1)^n\binom{2n}n^5(820n^2+180n+13)/2^{20n}$.}
+\label{tab:main}
+\end{table}
+
+\begin{theorem}\label{thm:main12}
+For each series in Table~\ref{tab:main}, the truncation $S(p)$ satisfies the congruence in the fourth column. That is, the five $1/\pi$ series satisfy it modulo $p^4$ and the three $1/\pi^2$ series modulo $p^6$.
+\end{theorem}
+
+Here $L(s,\chi)$ is the Dirichlet $L$-function of the odd quadratic character $\chi$ of conductor $8$ or $3$; its values at negative integers are rational. Each congruence in Table~\ref{tab:main} has the shape
+\begin{equation}\label{eq:law}
+S(p)\equiv a\,\chi(p)\,p^{k}+c\,p^{2k+1}L(2+k-p,\psi)\pmod{p^{2k+2}},
+\end{equation}
+where $a$ is the value at $n=0$ of the polynomial factor of $t_n$ (for example $a=5$ for Series~III), $\chi$ and $\psi$ are quadratic characters with $\psi(-1)=(-1)^k$, and $c$ is rational. For the trivial character, $L(4-p,\mathbf 1)\equiv\frac13B_{p-3}\pmod p$; for $\chi_{-4}$, $L(3-p,\chi_{-4})=\frac12E_{p-3}$.
+
+\begin{theorem}\label{thm:main3}
+For Gourevich's series,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^7}{n!^7}\,\frac{(6n+1)(28n^2+8n+1)}{64^n}\equiv\Leg{-1}{p}p^3\pmod{p^6}.
+\]
+Moreover, modulo $p^7$ the difference between the two sides is $-16p^6(\Lambda_1-\lambda_p)$, where $\Lambda_1$ is an explicit sum of length $p$ and $\lambda_p$ an explicit constant (Section~\ref{sec:xvii}).
+\end{theorem}
+
+Theorem~\ref{thm:main3} reduces Au's conjecture to the single congruence $\Lambda_1\equiv\lambda_p\pmod p$ (Conjecture~\ref{conj:Au}), which holds for all primes $13\le p<600$.
+
+\begin{theorem}\label{thm:main4}
+For Cullen's series~XIII and Zhao's series~XIV (defined in Section~\ref{sec:pi4}),
+\[
+S_{\rm XIII}(p)\equiv 21p^4\pmod{p^6},\qquad S_{\rm XIV}(p)\equiv 9p^4\pmod{p^8}.
+\]
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main4} rests on WZ pairs for Series~XIII and~XIV with rational certificates (Section~\ref{sec:pi4}). In each pair the terms are products of Gamma values, and the summation in $k$ terminates at negative $k$.
+
+We expect~\eqref{eq:law} to hold for all the series above with $k\ge3$ as well, namely with $S_{\rm XVII}(p)\equiv\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}$, $S_{\rm XIII}(p)\equiv21p^4+\frac{279}{20}p^9B_{p-5}$ and $S_{\rm XIV}(p)\equiv9p^4-\frac{837}{10}p^9B_{p-5}\pmod{p^{10}}$; see Conjectures~\ref{conj:XVII} and~\ref{conj:C}. The next case for Series~XIV is equivalent, under two explicit congruences for single terms, to a congruence for a sum of length $(p-1)/2$ (Conjecture~\ref{conj:C}). That congruence is the truncation of the series in Conjecture~\ref{conj:pi4}, which numerically equals $-\frac25\pi^4$.
+
+\subsection{Method}
+Each proof uses a WZ pair $(F,G)$ whose $k=0$ column is the given series. A telescoping argument expresses $S(p)$ exactly as a finite sum of closed products $G(p,k)$ or $F(p,k)$ (a \emph{single-row identity}). We then split this row according to the $p$-adic valuation of its terms and expand each part in powers of $p$. The resulting single sums are evaluated with the following tools:
+\begin{itemize}
+\item an identity for $\sum_k\binom{x}{k}\binom{-1-x}{k}/k$ under the shift $x\mapsto x-1$ (Lemma~\ref{lem:R});
+\item a finite form of the series for $\arcsin^2$ (Theorem~\ref{thm:arcsin});
+\item functional equations of finite dilogarithms over $\F_p$ (Proposition~\ref{prop:polylog});
+\item for Series~XVII, relations among colored multiple harmonic sums of level~$4$ (Proposition~\ref{prop:rel}).
+\end{itemize}
+Two \emph{acceleration identities} (Propositions~\ref{prop:accI} and~\ref{prop:accVIII}) express Series~I through the WZ pair of Series~IV and Series~VIII through the WZ pair of Series~IX.
+
+\subsection{Organisation}
+Section~\ref{sec:notation} fixes notation and lists the classical congruences we use, and Section~\ref{sec:method} describes the method. Section~\ref{sec:vii} proves the case of Series~VII in full. Sections~\ref{sec:pi1}--\ref{sec:chi3} treat the remaining series of Table~\ref{tab:main}, Section~\ref{sec:xvii} proves Theorem~\ref{thm:main3}, and Section~\ref{sec:pi4} proves Theorem~\ref{thm:main4} and states the conjectures on Series~XIV.

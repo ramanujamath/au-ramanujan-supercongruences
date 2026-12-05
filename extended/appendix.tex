@@ -1,0 +1,26 @@
+\appendix
+
+\section{Numerical verification}\label{app:verify}
+All statements were checked in exact rational or modular arithmetic.
+\begin{itemize}
+\item \emph{The law~\eqref{eq:law}.} Each truncated sum was computed exactly mod $p^{2k+2}$. The constant $c$ was fitted on two thirds of the primes $13\le p<300$ and confirmed on the remaining third.
+\item \emph{WZ pairs.} Every pair was verified as a rational-function identity, or exactly on grids (for example $1\le n\le6$, $0\le k\le6$ for the degree-$11$ certificates). Every single-row and acceleration identity was verified exactly for all $N$ or $p$ in the ranges stated in the text.
+\item \emph{Lemmas.} Each fitted constant was found by LLL (PARI/GP \texttt{qflll}) against a fixed basis of $p$-adic constants and then confirmed on fresh primes. The fitted coefficients are small rationals.
+\item \emph{(C) and the $\pi^4$ series.} (C) was checked for all primes $7\le p<1500$, and~\eqref{eq:pi4series} to $79$ digits. The relation lattices were computed at $450$ digits (real) and over $150$ primes (mod $p$).
+\end{itemize}
+The scripts (Python with \texttt{fractions}/\texttt{sympy}/\texttt{mpmath}, and PARI/GP) are organised by section. The names are cited in the working notes from which this manuscript was prepared.
+
+\section{The $1103$ series: an audit of an independent proof}\label{app:1103}
+Ramanujan's series $\sum(26390n+1103)\frac{(4n)!}{n!^4396^{4n}}=\frac{9801}{2\sqrt2\pi}$ has no known WZ pair. Its refined congruence
+\[
+S_p\equiv1103\,\chi_{-8}(p)\,p-\frac5{1089}\,p^3L(3-p,\chi_{-8})\pmod{p^4}\qquad(p>11)
+\]
+was conjectured by Y.~Zhao, and an unrefereed proof is available~\cite{Zhao1103}. That proof uses the full Frobenius matrix of the symmetric-square equation, the complex multiplication by $\Z[\sqrt{-58}]$ at $z=396^{-4}$, a syntomic Eisenstein class, and a comparison in $K_3(\Q(\sqrt{29},\sqrt{-2}))$. We audited it as a control for Observation~\ref{obs:law}.
+
+\begin{itemize}
+\item The theorem holds for all primes $13\le p<120$. We recomputed it independently, with $L(3-p,\chi_{-8})$ obtained from generalised Bernoulli numbers.
+\item The intermediate claims $Wg_0(z)=0$, $D_{2,p}=0$ and $D_{3,p}/a(z)=4704480\,L(3-p,\chi_{-8})$ hold for $p=17,\dots,43$. Also $24z\cdot4704480=5/1089$ exactly.
+\item We checked the elementary half line by line and found it correct: the interpolation lemma ($H_p\equiv1-10\sigma_pp^3w^3$ mod $p^4$), the first row of the Frobenius matrix mod $p^4$, and the precision bookkeeping of the weighted truncation. One misstatement (``$U(t)$ has integral coefficients'') does not affect the argument.
+\item The deep half depends on four cited results that we could not verify independently: the syntomic Eisenstein class on the whole curve, Gysin compatibility of the syntomic regulator, Borel injectivity with the complex-regulator comparison, and Coleman's limit formula. Three of these citations lack exact theorem numbers.
+\end{itemize}
+\noindent\emph{Verdict:} very likely correct, pending a referee's confirmation of the syntomic inputs.

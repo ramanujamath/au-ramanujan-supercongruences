@@ -1,0 +1,130 @@
+\section{Series XVII}\label{sec:xvii}
+
+Let $t_n=\frac{(\frac12)_n^7}{n!^7}\frac{(6n+1)(28n^2+8n+1)}{64^n}$, so that $\sum_{n\ge0}t_n=32/\pi^3$, and $S(p)=\sum_{n<p}t_n$. For $N\ge1$ write $H^*_N=\sum_{i\le N,\,p\nmid i}1/i$. For $1\le k<p$ put $Q_k=\frac1{16}$, $\frac9{16}$ or $\frac{225}{16}$ according as $4k<p$, $p<4k<3p$ or $4k>3p$, and
+\[
+A_1(k)=\begin{cases}-2-\frac2k-20q+2\bigl(2H^*_{4k}+2H^*_{4k-1}-H_{2k-1}-H_{2k}-H_{k-1}-H_k\bigr),&2k<p,\\[2pt]
+-2-\frac2k-20q+2\bigl(4H^*_{2j}-2H_j-H_{k-1}-H_k\bigr),\quad j=2k-p,&2k>p.\end{cases}
+\]
+Call $k$ \emph{generic} if $k\ne m$ and $p\nmid(4k+1)(4k+3)$, and define
+\[
+\Lambda_1=\sum_{k\text{ generic}}\frac{Q_k(2k+1)A_1(k)}{(4k+1)^2(4k+3)^2},\qquad \lambda_p=\tfrac{809}{576}-\tfrac54c_4+\tfrac5{36}q+\tfrac{13}8c_4q+\tfrac{127}{64}c_4B_{p-3}.
+\]
+
+\begin{theorem}\label{thm:XVII}
+For primes $p>5$,
+\[
+S(p)\equiv\Leg{-1}{p}p^3\pmod{p^6}\qquad\text{and}\qquad S(p)\equiv\Leg{-1}{p}p^3-16p^6(\Lambda_1-\lambda_p)\pmod{p^7}.
+\]
+In particular, Au's conjecture $S(p)\equiv\Leg{-1}{p}p^3\pmod{p^7}$ holds if and only if $\Lambda_1\equiv\lambda_p\pmod p$.
+\end{theorem}
+
+Theorem~\ref{thm:XVII} is Theorem~\ref{thm:main3}.
+
+\subsection{A classical pair and the single row}
+The limit $q\to1$ of Au's $q$-WZ pair for Example~XVII of~\cite{Au} contains the factor $1/(k^2(1-k)_n^2(1+k)_n^2)=\frac{\pi^2}{\sin^2\pi k}\Gamma(n+1-k)^{-2}\Gamma(n+1+k)^{-2}$. Removing the factor $\pi^2/\sin^2\pi k$, which has period $1$ in $k$, gives the WZ pair
+\[
+\hat F(n,k)=\frac{(2k+1)n^3(2n-1)(n-k)^2(\frac12)_n^4(\frac12-2k)_n^2(\frac12+2k)_n^2}{(2n-4k-3)^2(2n-4k-1)^2(2n)!\,n!^2\,16^n\,\Gamma(n+1-k)^2\Gamma(n+1+k)^2},
+\]
+\[
+\hat G(n,k)=\frac{(6n+1)(16k^2-28n^2-8n-1)}{8192}\cdot\frac{(\frac12)_n^4(\frac12-2k)_n^2(\frac12+2k)_n^2}{(2n)!\,n!^2\,16^n\,\Gamma(n+1-k)^2\Gamma(n+1+k)^2},
+\]
+with $\hat F(n+1,k)-\hat F(n,k)=\hat G(n,k+1)-\hat G(n,k)$ and $\hat G(n,0)=-t_n/8192$. For $k\ge1$ both vanish when $n<k$, so
+\[
+S(N)=8192\sum_{k=0}^{N-1}\hat F(N,k)\qquad(N\ge1).
+\]
+
+\subsection{Structure of the row}
+Keeping the two pole factors exact,
+\[
+\hat F(p,k)=-\frac{p^5(2k+1)\,U_k}{512\,(4k+1-2p)^2(4k+3-2p)^2},
+\]
+where $U_k$ is an explicit product of factors $(1\pm cp/i)$ (exact formulas for $k<p/2$ and $k>p/2$). Mod $p$, $U_k\equiv Q_k$ with $Q_k=\frac1{16},\frac9{16},\frac{225}{16}$ on $k<p/4$, $p/4<k<3p/4$ and $k>3p/4$. The steps come from the multiples $p,3p,5p$ inside $(\frac12\pm2k)_p$, by Wilson's theorem. Two \emph{special} indices, where $4k+1-2p$ or $4k+3-2p$ equals $\pm p$, have valuation $3$. The middle index $k=m$ has valuation $6$.
+
+Write $u=4k+2-2p=e+tp$ with $0<e<p$ and $t\in\{-2,-1,0,1\}$. Then $t$, and hence $Q$, depends only on $e\bmod4$, and
+\[
+S(p)=8192\hat F(p,0)+8192(\text{special terms})+8192\hat F(p,m)-16p^5\Lambda,
+\]
+where $\Lambda=\sum_{\text{generic }k}(2k+1)U_k/((4k+1-2p)^2(4k+3-2p)^2)$. Expanding $U_k=Q_k\exp(pA_1(k)+p^2A_2(k)+\cdots)$ gives $\Lambda\equiv\Lambda_0+p\Lambda_1\pmod{p^2}$, where $\Lambda_0=\sum_{k\text{ generic}}Q_k(2k+1)/((4k+1-2p)^2(4k+3-2p)^2)$ and $\Lambda_1$ is the sum defined above; the formula for $A_1(k)$ comes from taking logarithms in the explicit product $U_k$.
+
+\subsection{Colored harmonic sums}
+Let
+\[
+Z_j(a)=\sum_{\substack{0<n<p\\ n\equiv a\ (4)}}n^{-j},\qquad
+T_{ab}(r,s)=\sum_{\substack{0<n<e<p\\ n\equiv r,\ e\equiv s\ (4)}}n^{-a}e^{-b}.
+\]
+After partial fractions in $e$, $\Lambda_0$ is a linear combination of the sums $Z_j(a)$, and $\Lambda_1$ is a linear combination of the $32$ double sums $T_{12}(r,s)$, $T_{21}(r,s)$, of sums $Z_j(a)$, and of boundary terms.
+
+\begin{proposition}[relations]\label{prop:rel}
+The following relations hold modulo $p$:
+\begin{enumerate}
+\item stuffle: $T_{ab}(r,s)+T_{ba}(s,r)=Z_a(r)Z_b(s)-[r=s]Z_{a+b}(r)$, with depth-$3$ analogues;
+\item reflection $n\mapsto p-n$;
+\item distribution $n\mapsto2n$ and $n\mapsto4n$;
+\item three- and four-variable sums $\sum_{a+b+c(+d)=Np}$, $N=1,2$, expanded in two different ways: via an outer variable, and by pairing $1/(x_ix_j)=\frac1G(\frac1{x_i}+\frac1{x_j})$ with $G+H=Np$.
+\end{enumerate}
+\end{proposition}
+
+Relations~(1)--(3) are elementary. For~(4), each sum over $a+b+c\,(+d)=Np$ is evaluated in two ways and the results are compared. In weight~$3$, relations (1)--(4) span a space of rank~$30$ in the space spanned by the $32$ sums $T_{12}(r,s)$ and $T_{21}(r,s)$.
+
+\subsection{Proof of Theorem~\ref{thm:XVII}}
+We need $\Lambda_0$ modulo $p^2$ and the closed terms modulo $p^7$.
+\begin{itemize}
+\item The sum $\Lambda_0$ reduces exactly to depth-one sums $Z_j(a)$ with $j\le3$: by partial fractions in $u=4k+2-2p=e+tp$, the summand is a rational function of $e$ whose shape depends only on $e\bmod4$. The depth-one sums are classical (Lehmer; Z.-H.~Sun~\cite{SunZH}):
+\begin{gather*}
+Z_1(1)\equiv\tfrac12q+\tfrac14c_4q-p(\tfrac14q^2+\tfrac18c_4q^2),\qquad Z_2(1)\equiv\tfrac14E_{p-3}+p\bigl(\tfrac1{24}B_{p-3}-\tfrac1{32}c_4B_{p-3}-\tfrac14\delta E\bigr),\\
+Z_3(1)\equiv\tfrac18B_{p-3}+\tfrac1{64}c_4B_{p-3},
+\end{gather*}
+and similarly for the other classes.
+\item Closed terms: $8192\hat F(p,0)\equiv-\frac{p^5}9+p^6(-\frac{10}{27}+\frac{20}9q)$ and $8192\hat F(p,m)\equiv-9p^6$. The two special terms sum to $c_4p^3+p^5(\frac72-\frac72c_4-14E_{p-3})+p^6(-\frac{33}8+3c_4+30c_4B_{p-3}+14\delta E)$. These use the quarter-range value $H_{\lfloor p/4\rfloor}\equiv-3q+\frac32pq^2-p^2q^3+c_4p(E_{2p-4}-2E_{p-3})-\frac7{12}p^2B_{p-3}\pmod{p^3}$, which follows from Lehmer's half-range values and Sun's $H^{(2)}_{\lfloor p/4\rfloor}$ modulo $p^2$.
+\end{itemize}
+Substituting, the terms of order $p^4$ and $p^5$ cancel, and the terms of order $p^6$ other than $-16p^6\Lambda_1$ add up to $16p^6\lambda_p$. This proves both congruences. \qed
+
+\subsection{Au's conjecture}
+\begin{conjecture}\label{conj:Au}
+For every prime $p>5$, $\Lambda_1\equiv\lambda_p\pmod p$; equivalently, $S(p)\equiv\Leg{-1}{p}p^3\pmod{p^7}$.
+\end{conjecture}
+
+Conjecture~\ref{conj:Au} holds for all primes $13\le p<600$. We describe a reduction that explains it. Write $\Lambda_1=\sum_{0<n,E<p}W(n,E)/(nE^2)$ by expanding the harmonic numbers in $A_1(k)$ and taking partial fractions in $k$. For all primes we examined, the weight $W(n,E)$ depends only on $(n\bmod 4,E\bmod4)$ and on whether $n<E$, except on finitely many lines $n-E=\text{const}$, $E=\text{const}$ and $p-E=\text{const}$, which come from the index maps $n\mapsto c\,n\bmod p$ with $c\in\{1,2,4\}$. If this structure holds for every $p$, then the interior coefficient vector lies in the rank-$30$ span of Proposition~\ref{prop:rel}, and eliminating the double sums gives, for $p\equiv1\pmod4$,
+\begin{equation}\label{eq:lam1red}
+\begin{aligned}
+\Lambda_1\equiv{}&\tfrac{89}{576} +\tfrac{5}{36}q -\tfrac{63}{16}Z_{1}(0) -\tfrac{11}{16}Z_{1}(1) +\tfrac{99}{32}Z_{1}(2)\\
+&\quad -\tfrac{5}{32}Z_{1}(3) -\tfrac{117}{32}Z_{2}(0) -\tfrac{5}{32}Z_{2}(1) -\tfrac{117}{32}Z_{2}(2) -\tfrac{5}{32}Z_{2}(3)\\
+&\quad +\tfrac{135}{4}qZ_{2}(0) +\tfrac{5}{4}qZ_{2}(1) -\tfrac{135}{4}qZ_{2}(2) -\tfrac{5}{4}qZ_{2}(3) +27Z_{3}(0)\\
+&\quad -\tfrac{225}{8}Z_{3}(2) -\tfrac{9}{8}Z_{3}(3) +\tfrac{83}{2}Z_{1}(0)Z_{2}(0) +\tfrac{9}{8}Z_{1}(0)Z_{2}(1) -27Z_{1}(0)Z_{2}(2)\\
+&\quad -\tfrac{9}{8}Z_{1}(0)Z_{2}(3) +\tfrac{5}{8}Z_{1}(1)Z_{2}(0) +\tfrac{107}{8}Z_{1}(1)Z_{2}(2) +\tfrac{1}{2}Z_{1}(1)Z_{2}(3) +\tfrac{27}{2}Z_{1}(2)Z_{2}(0)\\
+&\quad +\tfrac{1}{2}Z_{1}(2)Z_{2}(1) -\tfrac{55}{2}Z_{1}(2)Z_{2}(2) -\tfrac{27}{2}Z_{1}(3)Z_{2}(2) -\tfrac{83}{2}Z_{3}(0) +\tfrac{55}{2}Z_{3}(2)\pmod p,
+\end{aligned}
+\end{equation}
+and for $p\equiv3\pmod4$,
+\[
+\begin{aligned}
+\Lambda_1\equiv{}&\tfrac{1529}{576} -\tfrac{155}{18}q -\tfrac{67}{16}Z_{1}(0) -\tfrac{135}{32}Z_{1}(1) -\tfrac{351}{32}Z_{1}(2)\\
+&\quad +\tfrac{49}{16}Z_{1}(3) -\tfrac{117}{32}Z_{2}(0) -\tfrac{5}{32}Z_{2}(1) -\tfrac{117}{32}Z_{2}(2) -\tfrac{5}{32}Z_{2}(3)\\
+&\quad -\tfrac{135}{4}qZ_{2}(0) +\tfrac{5}{4}qZ_{2}(1) +\tfrac{135}{4}qZ_{2}(2) -\tfrac{5}{4}qZ_{2}(3) -27Z_{3}(0)\\
+&\quad +\tfrac{9}{8}Z_{3}(1) +\tfrac{225}{8}Z_{3}(2) -\tfrac{83}{2}Z_{1}(0)Z_{2}(0) +\tfrac{29}{2}Z_{1}(0)Z_{2}(1) +\tfrac{55}{2}Z_{1}(0)Z_{2}(2)\\
+&\quad -\tfrac{9}{8}Z_{1}(0)Z_{2}(3) +\tfrac{1}{2}Z_{1}(1)Z_{2}(0) -\tfrac{55}{2}Z_{1}(1)Z_{2}(1) +\tfrac{117}{8}Z_{1}(1)Z_{2}(2) -\tfrac{9}{8}Z_{1}(1)Z_{2}(3)\\
+&\quad -\tfrac{117}{8}Z_{1}(2)Z_{2}(0) +\tfrac{9}{8}Z_{1}(2)Z_{2}(1) -\tfrac{5}{8}Z_{1}(3)Z_{2}(0) +\tfrac{83}{2}Z_{3}(0) +\tfrac{55}{2}Z_{3}(1)\pmod p.
+\end{aligned}
+\]
+The contributions of the exceptional lines, and the constant terms $\frac{89}{576}+\frac5{36}q$ and $\frac{1529}{576}-\frac{155}{18}q$, were determined from computations at many primes, not by a general derivation. Modulo $p$ the depth-one sums are $Z_1(a)\equiv\zeta_1(a)\,q$, $Z_2(a)\equiv\zeta_2(a)E_{p-3}$ and $Z_3(a)\equiv\zeta_3(a)B_{p-3}$, with the following values of $\zeta_j(a)$, which follow from~\ref{K:wol}--\ref{K:quarter} and the corresponding results for cubes in~\cite{SunZH}:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lcccc@{\qquad}cccc@{}}
+\toprule
+& \multicolumn{4}{c}{$p\equiv1\pmod 4$} & \multicolumn{4}{c}{$p\equiv3\pmod 4$}\\
+$a$ & $0$ & $1$ & $2$ & $3$ & $0$ & $1$ & $2$ & $3$\\\midrule
+$\zeta_1(a)$ & $-\frac34$ & $\frac34$ & $-\frac14$ & $\frac14$ & $-\frac34$ & $\frac14$ & $-\frac14$ & $\frac34$\\
+$\zeta_2(a)$ & $\frac14$ & $\frac14$ & $-\frac14$ & $-\frac14$ & $-\frac14$ & $\frac14$ & $\frac14$ & $-\frac14$\\
+$\zeta_3(a)$ & $-\frac9{64}$ & $\frac9{64}$ & $-\frac7{64}$ & $\frac7{64}$ & $-\frac9{64}$ & $\frac7{64}$ & $-\frac7{64}$ & $\frac9{64}$\\\bottomrule
+\end{tabular}
+\end{center}
+Substituting these values, the terms in $E_{p-3}$ and in $qE_{p-3}$ cancel, and~\eqref{eq:lam1red} and its companion give exactly $\lambda_p$ in both classes. A proof of Conjecture~\ref{conj:Au} along these lines therefore requires a proof that the weights $W(n,E)$ have the stated structure for all $p$, together with an exact evaluation of the exceptional lines.
+
+\subsection{A conjectural refinement}
+Carrying the method one order further requires $\Lambda_2$, which involves colored triple sums of weight~$4$. We state the expected result.
+
+\begin{conjecture}\label{conj:XVII}
+For every prime $p>5$, $S_{\rm XVII}(p)\equiv\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}$.
+\end{conjecture}
+
+Conjecture~\ref{conj:XVII} holds for all primes $13\le p<300$.

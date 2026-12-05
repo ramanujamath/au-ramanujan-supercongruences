@@ -1,0 +1,225 @@
+\section{The $1/\pi^4$ series XIII and XIV}\label{sec:pi4}
+
+Let
+\begin{align*}
+t^{\rm XIII}_n&=\frac{(\frac12)_n^7(\frac14)_n(\frac34)_n}{n!^9\,4096^n}\,(43680n^4+20632n^3+4340n^2+466n+21),\\
+t^{\rm XIV}_n&=\frac{(\frac12)_n^5(\frac14)_n(\frac34)_n(\frac13)_n(\frac23)_n}{n!^9}\Bigl(-\frac{27}{256}\Bigr)^n(4528n^4+3180n^3+972n^2+147n+9).
+\end{align*}
+Then $\sum_nt^{\rm XIII}_n=2048/\pi^4$ (Cullen) and $\sum_nt^{\rm XIV}_n=768/\pi^4$ (Zhao); see~\cite{Au,Shalev}, and numerically
+\[
+S_{\rm XIII}(p)\equiv21p^4+\tfrac{279}{20}p^9B_{p-5},\qquad S_{\rm XIV}(p)\equiv9p^4-\tfrac{837}{10}p^9B_{p-5}\pmod{p^{10}}.
+\]
+
+\begin{theorem}\label{thm:pi4}
+For primes $p>5$:
+\begin{enumerate}
+\item $S_{\rm XIII}(p)\equiv21p^4\pmod{p^6}$;
+\item $S_{\rm XIV}(p)\equiv9p^4\pmod{p^8}$;
+\item $S_{\rm XIV}(p)\equiv9p^4\pmod{p^9}$ if and only if (C) holds.
+\end{enumerate}
+\end{theorem}
+
+All three parts are proved by hand below; the $p^9$ digit of the endpoint term (Proposition~\ref{prop:dominant}(b)) is the only ingredient that rests on a computer expansion, and it is not needed for parts (1)--(3).
+
+\subsection{New classical WZ pairs}
+Au proves both formulas from the $q$-Dougall ${}_7\phi_6$ seed over $q^2$, with all five parameters equal to $\frac12-n$ and last argument $k+2n$ (XIII) or $k+n$ (XIV). Taking the classical limit factor by factor, and dropping a $1$-periodic factor $\cos^2\pi k$, gives the pairs
+\begin{align*}
+F_{13}(n,k)&=(-1)^n\frac{\Gamma(n+\frac12)^{10}}{\Gamma(2n)^5}\cdot\frac{(2k+3n+\frac12)\,\Gamma(k+n+\frac12)^5\,\Gamma(k+4n)}{\Gamma(k+2n+1)^5\,\Gamma(k-n+\frac32)},\\
+F_{14}(n,k)&=(-1)^n\frac{\Gamma(n+\frac12)^{10}}{\Gamma(2n)^5}\cdot\frac{(2k+n+\frac12)\,\Gamma(k+\frac12)^5\,\Gamma(k+3n)}{\Gamma(k+n+1)^5\,\Gamma(k-2n+\frac32)},
+\end{align*}
+with $G_{13}=F_{13}P_{13}(n,k)/(n^5(k+2n+1)^5(4k+6n+1))$ and $G_{14}=F_{14}P_{14}(n,k)/(n^5(k+n+1)^5(4k+2n+1))$. Here $P_{13},P_{14}$ are polynomials of total degree $11$ (degree $9$ in $k$) with $74$ rational coefficients each. They were found by solving the Gosper equation and interpolating, and the relation $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$ was then verified as an identity of rational functions. At $k=0$, $G_{13}(n,0)=t^{\rm XIII}_n/65536$ and $G_{14}(n,0)=-t^{\rm XIV}_n/1536$. Identically,
+\begin{equation}\label{eq:shear}
+F_{13}(n,k-n)=F_{14}(n,k).
+\end{equation}
+
+\subsection{Terminating rows}
+At $k=-j<0$ the factor $1/\Gamma(k+2n+1)^5$ vanishes to order $5$ once $j\ge2n+1$ and outweighs every pole. So $F_{13}(n,-j)=0$ for $j>2n$, and likewise $F_{14}(n,-j)=0$ for $j>n$. The WZ relation continues to hold at all integer $k$ as an identity of meromorphic functions. Telescoping over $0\le n<p$ and $-2p\le k<0$ (respectively $-p\le k<0$) therefore gives, for every integer $p\ge2$,
+\[
+S_{\rm XIII}(p)=-2048\sum_{j=1}^{2p}F_{13}(p,-j),\qquad S_{\rm XIV}(p)=-768\sum_{j=1}^{p}F_{14}(p,-j).
+\]
+Put $\Phi(k)=F_{14}(p,k)$. By~\eqref{eq:shear},
+\[
+S_{\rm XIV}=-768\sum_{k=-p}^{-1}\Phi(k),\qquad S_{\rm XIII}=-2048\sum_{k=-p}^{p-1}\Phi(k),\qquad S_{\rm XIII}-\tfrac83S_{\rm XIV}=-2048\sum_{k=0}^{p-1}\Phi(k).
+\]
+
+\subsection{Modulo $p^6$}
+Each block of $p$ consecutive values of $\Phi$ splits into:
+\begin{itemize}
+\item a part where every term has valuation $\ge9$;
+\item two \emph{endpoints}, each of valuation $4$;
+\item a \emph{middle run} $i=1,\dots,m-1$ with $\Phi\equiv p^5\kappa_p\frac{4i+1}{i(2i+1)}\binom mi^4\pmod{p^6}$.
+\end{itemize}
+Under $i\leftrightarrow m-i$, $\binom mi$ is unchanged, $4(m-i)+1\equiv-(4i+1)$ and $(m-i)(2m-2i+1)\equiv i(2i+1)$. So the middle-run summand is antisymmetric and each middle run vanishes mod $p^6$. The endpoints are explicit Gamma quotients at integers and half-integers, expanded by Lemma~\ref{lem:split} exactly as in Proposition~\ref{prop:dominant}. By Jacobsthal's congruences and $2^{p-1}=1+pq$, their values mod $p^2$, in units of $-(\text{normaliser})\cdot\Phi/p^4$, are:
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+XIII, $j=m+1$ & $-6-18p+72pq$ & XIV, $j=m+1$ & $-36-180p+720pq$\\
+XIII, $j=p$ & $3+18p-72pq$ & XIV, $j=p$ & $45+180p-720pq$\\
+XIII, $j=p+m+1$ & $-96-480p+1920pq$ & & \\
+XIII, $j=2p$ & $120+480p-1920pq$ & & \\\bottomrule
+\end{tabular}
+\end{center}
+
+The digits sum to $21+0\cdot p$ (XIII) and $9+0\cdot p$ (XIV), which proves parts (1) and the mod $p^6$ case of (2).
+
+\subsection{XIV modulo $p^8$}
+Telescope the XIV pair only down to row $K=-m$ instead of $-p$. This gives the exact decomposition
+\begin{equation}\label{eq:xivdec}
+S_{\rm XIV}(p)=-768\Bigl[G_{14}(m,-m)+\underbrace{\sum_{t=1}^{m}G_{14}(m+t,-m)}_{\text{block }\mathcal B}+\underbrace{\sum_{k=-m}^{-1}F_{14}(p,k)}_{\text{small part }\mathcal C}\Bigr].
+\end{equation}
+
+\begin{lemma}[termwise valuations]\label{lem:val}
+Let $p\ge7$. Every term of $\mathcal B$ has valuation $\ge8$, and every term of $\mathcal C$ has valuation $\ge9$.
+\end{lemma}
+\begin{proof}
+All Gamma values occurring are at integers or half-integers, and we use
+\[
+\Gamma(N+\tfrac12)=\frac{(2N)!}{4^NN!}\sqrt\pi,\qquad\frac1{\Gamma(\frac12-N)}=\frac{(2N)!}{(-4)^NN!\sqrt\pi}\qquad(N\ge0).
+\]
+The powers of $\sqrt\pi$ are the same in every term (seven factors of $\pi$ in all) and are absorbed by the normalisation of the pair, so only the factorials matter. Recall $v_p(N!)=\lfloor N/p\rfloor+\lfloor N/p^2\rfloor+\cdots$, which here is just $\lfloor N/p\rfloor$ since all arguments are $<5p<p^2$.
+
+\emph{The small part $\mathcal C$:} $n=p$, $k=-j$ with $1\le j\le m$. Then:
+$\Gamma(p+\frac12)^{10}$ contributes $10\,(v((2p)!)-v(p!))=10$;
+$\Gamma(2p)^{-5}=(2p-1)!^{-5}$ contributes $-5$;
+$\Gamma(\frac12-j)^5$ and $\Gamma(p-j+1)^{-5}$ contribute $0$ because $2j<p$;
+$\Gamma(3p-j)=(3p-j-1)!$ contributes $2$, as $2p\le3p-j-1<3p$;
+$1/\Gamma(\frac32-j-2p)=1/\Gamma(\frac12-N)$ with $N=2p+j-1$ contributes $v((2N)!)-v(N!)=4-2=2$, as $4p\le2N<5p$ and $2p\le N<3p$;
+the linear factor $2k+n+\frac12=\frac12(2p+1-4j)$ contributes $\ge0$.
+In total $v\ge10-5+2+2=9$.
+
+\emph{The block $\mathcal B$:} $n=m+t$, $k=-m$ with $1\le t\le m$, so $p<2n\le 2p-2$. The term is $F_{14}(n,-m)P_{14}(n,-m)/\bigl(n^5(t+1)^5(2t+2-p)\bigr)$; the three denominator factors are prime to $p$ and $P_{14}$ is a polynomial with $p$-integral coefficients (its denominators are powers of $2$), so it suffices to bound $v(F_{14}(n,-m))$. Now:
+$\Gamma(n+\frac12)^{10}$ contributes $10\cdot(1-0)=10$;
+$\Gamma(2n)^{-5}$ contributes $-5$;
+$\Gamma(\frac12-m)^5$ and $\Gamma(t+1)^{-5}$ contribute $0$;
+$\Gamma(3n-m)=(p+3t-2)!$ contributes $\ge1$;
+$1/\Gamma(\frac32-m-2n)=1/\Gamma(\frac12-N)$ with $N=\frac12(3p+4t-5)$ contributes $v((2N)!)-v(N!)$, which is $3-1=2$ if $4t-5<p$ and $4-2=2$ if $p\le4t-5<2p$;
+$2k+n+\frac12=t-m+\frac12=\frac12(2t+2-p)$ is a unit.
+In total $v\ge10-5+1+2=8$.
+\end{proof}
+
+\begin{proposition}[the dominant term]\label{prop:dominant}
+Let $p\ge7$.
+\begin{enumerate}[label=(\alph*)]
+\item $-768\,G_{14}(m,-m)\equiv9p^4\pmod{p^8}$.
+\item More precisely, $-768\,G_{14}(m,-m)\equiv9p^4-\frac{27}{20}p^9B_{p-5}\pmod{p^{10}}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At $n=m$, $k=-m$ one has $k+n+1=1$, $4k+2n+1=2-p$, $2k+n+\frac12=1-\frac p2$, and, by the reflection formula $\Gamma(\frac12+x)\Gamma(\frac12-x)=\pi/\cos\pi x$, the factors $\Gamma(m+\frac12)^{10}\Gamma(\frac12-m)^5/\Gamma(\frac32-3m)$ reduce to $\pm(\frac12)_m^5(\frac12)_{3m-1}$ times the common power of $\pi$. This gives the closed form
+\begin{gather*}
+G_{14}(m,-m)=-c_4\frac{(\frac12)_m^5(1-\frac p2)(\frac12)_{3m-1}\,P_{14}(m,-m)}{(p-2)!^4\,m^5\,(2-p)},\\
+P_{14}(m,-m)=\frac{3p^3(p-1)(3p-4)(3p-2)}{8192}.
+\end{gather*}
+
+\emph{Exact factorisation.} Put
+\[
+D=\prod_{u\le m}\Bigl(1-\frac pu\Bigr),\qquad E_j=\prod_{i<p}\Bigl(1+\frac{jp}i\Bigr)\ (j=1,2),\qquad E_m=\prod_{i<m}\Bigl(1+\frac pi\Bigr).
+\]
+Use $(\frac12)_m=(p-1)!/(4^mm!)$, $(\frac12)_{3m-1}=(3p-5)!/(4^{3m-1}(3m-1)!)$, and the factorisations
+\[
+(3p-1)!=2p^2(p-1)!^3E_1E_2,\qquad (3m)!=p\,(p-1)!\,(m-1)!\,E_m,\qquad m!^2=(-1)^m(p-1)!/D,
+\]
+the last because $(p-1)!=\prod_{u\le m}u(p-u)$. Together with $4^{8m}=(1+pq)^8$, all factorials cancel and one obtains the exact identity
+\begin{equation}\label{eq:domexact}
+-768\,G_{14}(m,-m)=9p^4\cdot\frac{1-p}{1-3p}\cdot\Psi,\qquad\Psi=\frac{D^3E_1E_2}{E_m(1+pq)^8}.
+\end{equation}
+
+\emph{Expansion of $\Psi$.} Take $p$-adic logarithms; every argument is $\equiv1\pmod p$, and we work modulo $p^4$. Write $B=B_{p-3}$. By~\ref{K:wol} and $H^{(3)}_{p-1}\equiv0\pmod p$,
+\[
+\log E_j=jpH_{p-1}-\tfrac12j^2p^2H^{(2)}_{p-1}+\tfrac13j^3p^3H^{(3)}_{p-1}-\cdots\equiv-\tfrac13(j+j^2)p^3B,
+\]
+so $\log E_1+\log E_2\equiv-\frac83p^3B$. By~\ref{K:leh},
+\[
+\log D=-pH_m-\tfrac12p^2H_m^{(2)}-\tfrac13p^3H_m^{(3)}\equiv2pq-p^2q^2+p^3\bigl(\tfrac23q^3+\tfrac1{12}B\bigr).
+\]
+For $E_m$ the range stops at $m-1$; since $1/m=-2/(1-p)$, we have $H_{m-1}=H_m+\frac2{1-p}$, $H^{(2)}_{m-1}=H^{(2)}_m-\frac4{(1-p)^2}$, $H^{(3)}_{m-1}=H^{(3)}_m+\frac8{(1-p)^3}$, and so
+\[
+\log E_m\equiv2p+4p^2+\tfrac{26}3p^3-2pq+p^2q^2-\tfrac23p^3q^3-\tfrac{29}{12}p^3B.
+\]
+Finally $8\log(1+pq)\equiv8pq-4p^2q^2+\frac83p^3q^3$. Adding up $3\log D+\log E_1+\log E_2-\log E_m-8\log(1+pq)$, the coefficients of $pq$, $p^2q^2$, $p^3q^3$ and $p^3B$ are
+\[
+6+0+2-8=0,\quad -3-1+4=0,\quad 2+\tfrac23-\tfrac83=0,\quad \tfrac14-\tfrac83+\tfrac{29}{12}=0,
+\]
+and what remains is
+\[
+\log\Psi\equiv-2p-4p^2-\tfrac{26}3p^3\equiv\log\frac{1-3p}{1-p}\pmod{p^4}.
+\]
+Hence $\Psi\equiv\frac{1-3p}{1-p}\pmod{p^4}$, and~\eqref{eq:domexact} gives (a).
+
+For (b) one carries the same expansion to $p^5$. This needs $H_m,\dots,H^{(5)}_m$ and $H_{p-1},\dots,H^{(5)}_{p-1}$ to correspondingly higher precision, which we expanded by the Faulhaber method of Lemma~\ref{lem:Psi} in the symbols $q,b(\cdot),e(\cdot)$. The result is $9p^4+\frac{27}4\beta p^9$, identically in both classes $p\equiv1,3\pmod4$, where $\beta=\lim_eB_n/n$ with $n=-4+(p-1)p^e$, so $\beta\equiv B_{p-5}/(p-5)\equiv-B_{p-5}/5$. This symbolic expansion was validated against exact values of~\eqref{eq:domexact} to relative precision $p^7$; part (b) is used only in Section~\ref{sec:C}.
+\end{proof}
+
+Lemma~\ref{lem:val} and Proposition~\ref{prop:dominant}(a) together give $S_{\rm XIV}(p)\equiv9p^4\pmod{p^8}$, which is part (2) of Theorem~\ref{thm:pi4}. The same symbolic method gives all four endpoints $\Phi(0),\Phi(m),\Phi(-(m+1)),\Phi(-p)$ through $p^{10}$.
+
+\subsection{The next digit and the congruence (C)}\label{sec:C}
+Numerically, $-768\mathcal C\equiv0\pmod{p^{10}}$, and $-768\mathcal B\equiv-\frac{1647}{20}p^9B_{p-5}$ with all digits below $9$ equal to zero ($13\le p\le37$). With Proposition~\ref{prop:dominant} this gives the conjectured $-\frac{27}{20}-\frac{1647}{20}=-\frac{837}{10}$. So, by Lemma~\ref{lem:val}, $S_{\rm XIV}\equiv9p^4\pmod{p^9}$ is equivalent to $\mathcal B\equiv0\pmod{p^9}$, that is, to the vanishing mod $p$ of the sum of the leading digits of the block.
+
+\begin{lemma}[leading form of the block]\label{lem:blocklead}
+For $1\le t\le m$, $G_{14}(m+t,-m)/p^8\equiv\kappa_p\,T(t)\pmod p$, where $\kappa_p$ is a $p$-adic unit independent of $t$ and
+\[
+T(t)=\frac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}{t^4(2t-1)(3t-1)\binom{2t}{t}^3}.
+\]
+\end{lemma}
+\begin{proof}[Argument]
+The leading digit is $(566t^2-445t+89)h(t)$ with $h(t+1)/h(t)=-\frac{3t^4(2t-1)(3t-1)(3t+1)}{16(t+1)^2(2t+1)^5}$. We obtained this from the factorial form and confirmed it numerically for $p\le31$. This ratio is exactly the term ratio of $\binom{3t}t/(t^4(2t-1)(3t-1)\binom{2t}t^3)$ times $-1$; indeed $h(t)=-\frac{16}3T(t)/(566t^2-445t+89)$. For $(p+1)/3<t\le m$ the factor $\binom{3t}{t}$ is $\equiv0$, consistent with the vanishing of those digits.
+\end{proof}
+
+This proves part (3) of Theorem~\ref{thm:pi4}, in the form: $S_{\rm XIV}\equiv9p^4\pmod{p^9}\iff\sum_{t=1}^mT(t)\equiv0\pmod p$, which is (C).
+
+\subsubsection*{Evidence for (C)}
+\begin{enumerate}
+\item (C) holds for all $236$ primes $7\le p<1500$, but fails mod $p^2$.
+\item In partial fractions,
+\[
+\frac{566t^2-445t+89}{t^4(2t-1)(3t-1)}=\frac{160}t+\frac{32}{t^2}+\frac{89}{t^4}+\frac{256}{2t-1}-\frac{864}{3t-1}.
+\]
+Let $B(t)=(-1)^t\binom{3t}t/\binom{2t}t^3$ and $V_w=\sum_{t\le m}w(t)B(t)$. Take the $13$ weights
+\[
+w\in\Bigl\{\tfrac1t,\dots,\tfrac1{t^4},\ \tfrac1{2t-1},\ \tfrac1{(2t-1)^2},\ \tfrac1{3t-1},\ 1,\ t,\ t^2,\ \tfrac1{t+1},\ \tfrac1{(t+1)^2},\ \tfrac1{(t+1)^3}\Bigr\}
+\]
+together with a constant. Over these,, an LLL search over $150$ primes finds exactly five integer relations valid mod $p$. Four are exact Gosper telescopings over $\Q$, for example with certificate
+\[
+-\frac{16(t+1)^2(2t-1)^4}{283t^6-387t^4+128t^3+144t^2-96t+16}.
+\] The fifth is not Gosper-summable, and modulo the other four it is (C).
+\item None of the single sums $V_w$ is elementary mod $p$, tested against $\{1,q,q_3,q^2,q_3^2,qq_3,B_{p-3}\}$.
+\end{enumerate}
+
+\subsubsection*{A new $\pi^4$ series}
+To $79$ digits,
+\begin{equation}\label{eq:pi4series}
+\sum_{t\ge1}\frac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}{t^4(2t-1)(3t-1)\binom{2t}{t}^3}=-\frac25\pi^4 .
+\end{equation}
+We could not find it in Sun's lists of conjectural series. It is an ``upside-down'' series in the sense of Guillera--Rogers~\cite{GuiRog}. It is also absent from the recent list of $\pi^4$ identities in~\cite{Shalev}, which contains a different upside-down series, at $z=\frac4{27}$. Moreover, at $450$ digits, the \emph{real} series $\sum_{t\ge1}w(t)B(t)$ over the $11$ weights above satisfy exactly five integer relations with $\{1,\pi^2,\pi^4,\zeta(3),\zeta(5),\pi^2\zeta(3),\log2\}$:
+\begin{itemize}
+\item four with rational constant, namely the same four Gosper relations;
+\item one with constant $-174-2\pi^4$: $(160,-576,864,205,1280,-3936,255,728,566,9,-90)\cdot(\text{weights})=-174-2\pi^4$.
+\end{itemize}
+So the lattice of real relations coincides with the lattice of mod-$p$ relations under $\pi^4\mapsto0$, rationals fixed, and (C) is the image of the $\pi^4$ relation.
+
+\subsubsection*{Where~\eqref{eq:pi4series} comes from}
+Write the XIV pair in Gamma form, keeping the sign $(-1)^n$ on the integer index only. The WZ relation then holds at arbitrary shifts $(n+x,k+y)$; we checked this to $10^{-45}$. With $x=-\frac12+\varepsilon$, $y=\frac12-\varepsilon$, which is the real analogue of $\varepsilon=p/2$, every term $G(j+x,y)$, $j\ge1$, is $O(\varepsilon)$, and
+\[
+\sum_{j\ge1}G(j+x,y)=\varepsilon\cdot\frac{\pi^4}{10}F(\tfrac12,\tfrac12)+O(\varepsilon^2),\qquad F(\tfrac12,\tfrac12+s)=\frac{F(\frac12,\frac12)}{(s+1)^3},
+\]
+numerically to $90$ digits. On the region $0\le s\le2t-4$ the $\varepsilon$-coefficients form an exact hypergeometric WZ pair over $\Q$:
+\[
+a(t,s)=\frac{3(-1)^{t+j+1}\Gamma(t)^{10}(2s+t+1)\,s!^5\,\Gamma(s+3t-1)\,j!\,P_{14}(t-\frac12,s+\frac12)}{\Gamma(2t-1)^5(t-\frac12)^5\Gamma(s+t+2)^5(4s+2t+2)},\qquad j=2t-3-s,
+\]
+with $a(t,0)=T(t)/2$ exactly. Its mate $b$ is obtained by deleting $P_{14}$, $(t-\frac12)^5$ and $(4s+2t+2)$ and replacing $\Gamma(s+t+2)^5$ by $\Gamma(s+t+1)^5$. In the real proof, $\pi^4$ arises from the column $F(\frac12,\frac12+s)$, through Euler sums $\sum H/(s+1)^3$, together with the limit $s\to\infty$.
+
+\subsubsection*{Why the present methods stop}
+\begin{enumerate}
+\item\emph{No better row.} Valuation grids of $F_{14},G_{14}$ show that row $-m$ is optimal. Moving the block to another column only exchanges it for runs of valuation $7$--$8$ (the column $F(m+1,\cdot)$) or $3$--$6$.
+\item\emph{Staircases give nothing new.} Telescoping inside the regularised region moves the row sum onto the diagonal $s\approx2t-4$. The diagonal series is again a $\pi^4$ series, so it is not Gosper-summable either, and its truncation mod $p$ is as hard as (C).
+\item\emph{No $p$-adic limit $s\to\infty$.} The block is not $p$-adically continuous in $k$, and the row sums $\sum_{1\le n<p}G_{14}(n,K)$ at $K=p,2p,p^2$ are $p$-adic units. Every finite stopping column either keeps about $p/6$ terms of valuation $7$, or brings in the \emph{positive run} $\sum_{k=0}^{m-1}F_{14}(p,k)$.
+\item\emph{The positive run is Ap\'ery-type.} Its valuation-$4$ terms are $\equiv c'p^4\binom mk^4/(2k+1)$. The negative middle run is $\equiv c\,p^5\binom mi^4[\frac1{2(m-i)+1}-\frac1{2i+1}]$. Since $\binom{m+k}{k}\equiv(-1)^k\binom mk$, the kernel $\binom mk^4$ is the Ap\'ery summand $\binom mk^2\binom{m+k}k^2$, and $\sum_k\binom mk^4\equiv a(p)\pmod p$, the $p$-th coefficient of $\eta(2z)^4\eta(4z)^4$ (Ahlgren--Ono). Harmonic-weighted versions reduce to $a(p)q$. But $Y=\sum_{k<m}\binom mk^4/(2k+1)$ is independent of $\{1,q,a(p),a(p)q,\ldots,B_{p-3},E_{p-3}\}$ and of the coefficients of the conductor-$32$ elliptic-curve form. It behaves like a $p$-adic quasi-period.
+\item\emph{Motivic picture} (cf.\ the Frobenius structures of~\cite{BV}). The block sum truncates $f(z)=\sum_tA_tz^t$, with $A_t=(\frac13)_t(\frac23)_tt!^2/(\frac12)_t^4$, at $z=-\frac{27}{256}$. Its operator $\theta(\theta-\frac12)^4-z(\theta+\frac13)(\theta+\frac23)(\theta+1)^3$ is reducible, and $\theta f=\frac{32}9zg(z)$ with $g={}_5F_4(\frac43,\frac53,2,2,2;\frac32,\frac32,\frac32,\frac32;z)$. The pure part, the hypergeometric motive $H(\frac13,\frac23,1,1;\frac12,\frac12,\frac12,\frac12)$ at $-\frac{27}{256}$, has irreducible Euler factors with Galois group $D_4$ for $17\le p\le113$. It does not split over any $\Q(\sqrt d)$ with $|d|\le23$, and it shows no CM pattern. So the Tate class needed for ``$p$-adic $\pi^4=0$'' must come from the mixed structure, the extensions by $\theta^{-j}$. For the $1103$ series the analogous Frobenius-stability is supplied by complex multiplication; here no algebraic source is known.
+\end{enumerate}
+
+\begin{conjecture}\label{conj:C}
+(C) holds for every prime $p>5$. Equivalently, $S_{\rm XIV}(p)\equiv9p^4\pmod{p^9}$.
+\end{conjecture}
+
+\subsection{XIII beyond $p^6$}
+Combining the identities $S_{14}(K)-S_{13}(K-p)=\text{const}$ for all $K$ (both pairs share $F$) with the rows above, XIII past $p^6$ needs the positive run $\sum_{k=0}^{m-1}\Phi(k)$ to relative precision $p^3$. This is the same Ap\'ery-type object as above. Taking $K=0$ in the same identity also shows that $S_{\rm XIV}\equiv9p^4\pmod{p^9}$ is equivalent to the vanishing mod $p^9$ of a block of valuation-$8$ terms in XIII's row $-p$. This is (C) rewritten in XIII's coordinates.

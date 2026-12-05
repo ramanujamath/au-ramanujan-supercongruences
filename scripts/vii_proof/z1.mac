@@ -1,0 +1,4 @@
+load(zeilberger)$
+F:(-1)^k*binomial(n,k)*binomial(n+k,k)*binomial(e+k-1,k)$
+r:Zeilberger(F,k,n)$
+print(r)$

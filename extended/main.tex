@@ -1,0 +1,90 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Leg}[2]{\Bigl(\frac{#1}{#2}\Bigr)}
+\newcommand{\poch}[2]{(#1)_{#2}}
+\newcommand{\Li}{\mathfrak{L}}
+\newcommand{\Hh}[2]{H^{(#1)}_{#2}}
+\newcommand{\vp}{v_p}
+\newcommand{\bB}{B_{p-3}}
+\newcommand{\bE}{E_{p-3}}
+
+\title[$p$-adic analogues of Ramanujan-type series]{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series\\ from Au's Wilf--Zeilberger seeds:\\ proofs, reductions, and a conjecture}
+
+\author{Sumit Kumar Jha}
+\address{Plot No.~78, Jal Shakti Vihar, Greater Noida, Uttar Pradesh, India}
+\email{sumitkumarjha75@gmail.com}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+K.~C.~Au recently gave $q$-analogues, and hence Wilf--Zeilberger (WZ) proofs, of many Ramanujan-type series for $1/\pi$, $1/\pi^2$, $1/\pi^3$ and $1/\pi^4$. We study the truncations
+$S(p)=\sum_{n<p}t_n$ of these series at $n=p-1$, for primes $p$. Numerically every one of them obeys a single law: $S(p)\equiv a\,\chi(p)\,p^{k}+c\,p^{2k+1}L(2+k-p,\psi)\pmod{p^{2k+2}}$, where $a$ is the constant term of the polynomial in $t_n$, $\chi$ and $\psi$ are explicit quadratic characters and $c$ is a rational constant.
+
+We prove this law, assuming only classical published congruences, for the $1/\pi$ series III, IV, I, XVI and X (mod $p^4$) and for the $1/\pi^2$ series VII, IX and VIII (mod $p^6$). For the $1/\pi^3$ series XVII we prove Au's conjectured congruence mod $p^7$ and extend it to mod $p^8$: $S(p)\equiv(-1/p)\,p^3-3p^7E_{p-5}$. For the $1/\pi^4$ series of Cullen (XIII) and of Zhao (XIV), we find new classical WZ pairs and terminating row identities. From these we prove $S_{\rm XIII}(p)\equiv 21p^4\pmod{p^6}$, $S_{\rm XIV}(p)\equiv 9p^4\pmod{p^6}$ and, further, $S_{\rm XIV}(p)\equiv 9p^4\pmod{p^8}$.
+
+We show that the next digit of $S_{\rm XIV}$ is equivalent to a single congruence (C) for a hypergeometric sum of length $(p-1)/2$. (C) is the $p$-adic counterpart of a new $\pi^4$ series, which we found numerically. We give evidence that (C) holds because ``the $p$-adic $\pi^4$ vanishes'', and we explain why the methods of this paper stop short of proving it. Two methodological tools may be of independent use: \emph{acceleration identities}, which present one Ramanujan series as a diagonal of another's WZ pair, and a \emph{finite arcsine-squared identity}. An appendix audits an independent claimed proof for Ramanujan's $1103$ series.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sec1_intro}
+\input{sec2_notation}
+\input{sec3_method}
+\input{sec4_vii}
+\input{sec5_pi1}
+\input{sec6_pi2}
+\input{sec7_chi3}
+\input{sec8_xvii}
+\input{sec9_pi4}
+\input{sec10_open}
+\input{appendix}
+
+\begin{thebibliography}{99}
+\bibitem{AuJSC} K.~C.~Au, \emph{Wilf--Zeilberger seeds and non-trivial hypergeometric identities}, J.~Symbolic Comput.\ 130 (2025), 102421; arXiv:2312.14051.
+\bibitem{Au} K.~C.~Au, \emph{$q$-analogues of Wilf--Zeilberger seeds and Ramanujan $1/\pi^k$-formulas}, arXiv:2403.04555.
+\bibitem{BV} F.~Beukers and M.~Vlasenko, \emph{Dwork crystals I, II, III}, arXiv:1903.11155 and sequels (II in Int.\ Math.\ Res.\ Not.\ IMRN 2021, no.~6), III arXiv:2105.14841; and \emph{Frobenius structure and $p$-adic zeta function}, arXiv:2302.09603.
+\bibitem{Gui05} J.~Guillera, \emph{Some binomial series obtained by the WZ-method}, Adv.\ in Appl.\ Math.\ 29 (2002), 599--603; arXiv:math/0503345.
+\bibitem{Gui11} J.~Guillera, \emph{Generators of some Ramanujan formulas}, Ramanujan J.\ 11 (2006), 41--48; see also arXiv:1104.0392.
+\bibitem{GuiRog} J.~Guillera and M.~Rogers, \emph{Ramanujan series upside-down}, J.~Aust.\ Math.\ Soc.\ 97 (2014), 78--106; arXiv:1206.3981.
+\bibitem{Leh} E.~Lehmer, \emph{On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson}, Ann.\ of Math.\ 39 (1938), 350--360.
+\bibitem{GuoZud} V.~J.~W.~Guo and W.~Zudilin, \emph{A $q$-microscope for supercongruences}, Adv.\ Math.\ 346 (2019), 329--358.
+\bibitem{Long} L.~Long, \emph{Hypergeometric evaluation identities and supercongruences}, Pacific J.\ Math.\ 249 (2011), 405--418.
+\bibitem{MaoSun} G.-S.~Mao and Z.-W.~Sun, \emph{New congruences involving products of two binomial coefficients}, Ramanujan J.\ (2019), doi:10.1007/s11139-018-0089-5; arXiv:1601.04782.
+\bibitem{MT} S.~Mattarei and R.~Tauraso, \emph{Congruences for central binomial sums and finite polylogarithms}, arXiv:1012.1308.
+\bibitem{MT25} S.~Mattarei and R.~Tauraso, \emph{Congruences for sums involving $\binom{rk}{k}$}, arXiv:2505.09849.
+\bibitem{Shalev} N.~Shalev, \emph{Borwein--Bradley-type identities for Ramanujan-type series for $1/\pi^4$}, arXiv:2610.04770.
+\bibitem{SunZH} Z.-H.~Sun, \emph{Congruences concerning Bernoulli numbers and Bernoulli polynomials}, Discrete Appl.\ Math.\ 105 (2000), 193--223; and \emph{Congruences involving Bernoulli and Euler numbers}, J.~Number Theory 128 (2008), 280--312.
+\bibitem{SunZW} Z.-W.~Sun, \emph{$p$-adic congruences motivated by series}, arXiv:1111.4988; and \emph{On congruences related to central binomial coefficients}, J.~Number Theory 131 (2011), 2219--2238, arXiv:0911.2415.
+\bibitem{Tau} R.~Tauraso, \emph{Supercongruences for a truncated hypergeometric series}, arXiv:1007.3852 (the case $x=\frac12$ in the last section); and \emph{Some congruences for central binomial sums involving Fibonacci and Lucas numbers}, J.~Integer Seq.\ 19 (2016), Article 16.5.4.
+\bibitem{Zud} W.~Zudilin, \emph{Ramanujan-type supercongruences}, J.~Number Theory 129 (2009), 1848--1857; arXiv:0805.2788.
+\bibitem{ZudGui} W.~Zudilin, \emph{Quadratic transformations and Guillera's formulas for $1/\pi^2$}, Math.\ Notes 81 (2007), 297--301; arXiv:math/0509465.
+\bibitem{Zhao1103} \texttt{zhao-1103-supercongruence}, manuscript and code, \url{https://github.com/ramanujamath/zhao-1103-supercongruence} (unrefereed).
+\end{thebibliography}
+
+\end{document}
