@@ -33,7 +33,9 @@ left out of the submission or downgraded there to conjectures:
 |---|---|---|
 | XVII mod p⁷ (Au's conjecture) | **Theorem 1.2 / 8.1, proved** (reduction in Prop. 8.8, Λ₁ ≡ λₚ in Thm. 8.12) | claimed proved (the Λ₁ step was not derived there) |
 | XVII ≡ (−1/p)p³ − 3p⁷E_{p−5} mod p⁸ | Conjecture 8.14 | computer-assisted (Lemma 8.4) |
-| XIV mod p⁹ ⇔ congruence (C) | conditional, Conjecture 9.6 | Theorem 9.1(3) |
+| XIV mod p⁹ ⇔ congruence (C) | conditional, Conjecture 9.9 | Theorem 9.1(3) |
+| Upside-down π⁴ series = −2π⁴/5 | **Theorem 9.6, proved** (half-integer WZ lattice, k-derivative) | conjectured |
+| (C) ⇔ s′ₘ(p/2) ≡ 0 mod p | Proposition 9.10 (reduction; (C) still open) | — |
 | p-adic "π⁴ = 0" analysis, Appendix B audit of the 1103 proof | — | Sections 9.5–10, App. B |
 
 ## Building

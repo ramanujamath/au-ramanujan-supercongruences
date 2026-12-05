@@ -157,15 +157,75 @@ Therefore $\Psi\equiv(1-3p)/(1-p)\pmod{p^4}$, and~\eqref{eq:domexact} gives the 
 By Lemma~\ref{lem:val}, $\mathcal B\equiv\mathcal C\equiv0\pmod{p^8}$. Hence~\eqref{eq:xivdec} and Proposition~\ref{prop:dominant} give $S_{\rm XIV}(p)\equiv9p^4\pmod{p^8}$.
 \end{proof}
 
-\subsection{Conjectures for Series XIV}
+\subsection{An upside-down series for $\pi^4$}\label{subsec:pi4series}
+For $t\ge1$ put
+\[
+T(t)=\frac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}{t^4\,(2t-1)\,(3t-1)\,\binom{2t}{t}^3}.
+\]
+In the sense of Guillera and Rogers~\cite{GuiRog}, $\sum_tT(t)$ is an ``upside-down'' series: its summand is the reciprocal of a hypergeometric term of the kind that occurs in Ramanujan-type series, times a rational function. It arises from Series~XIV in Section~\ref{subsec:conjXIV} below, and the WZ pair of Series~XIV evaluates it.
+
+\begin{theorem}\label{thm:pi4series}
+$\displaystyle\sum_{t=1}^{\infty}T(t)=-\frac25\pi^4$.
+\end{theorem}
+
+Write $F_{14}=(-1)^n\Phi$ and $G_{14}=(-1)^n\Psi$, so that $\Phi$ and $\Psi$ are the expressions of Proposition~\ref{prop:wz1314} without the sign. For integers $t\ge1$ put
+\[
+f(t,k)=(-1)^t\,\Phi(t-\tfrac12,k),\qquad g(t,k)=(-1)^t\,\Psi(t-\tfrac12,k).
+\]
+After division by $F_{14}(n,k)$, the WZ relation is an identity of rational functions in $n$ and $k$. In it, $F_{14}(n+1,k)/F_{14}(n,k)=-\Phi(n+1,k)/\Phi(n,k)$, and this is also the value of $f(t+1,k)/f(t,k)$ at $n=t-\frac12$. Hence
+\begin{equation}\label{eq:halfWZ}
+f(t+1,k)-f(t,k)=g(t,k+1)-g(t,k)
+\end{equation}
+wherever both sides are defined, in particular for $t\ge1$ and real $k\ge\frac12$.
+
+\begin{lemma}\label{lem:halffacts}
+\begin{enumerate}
+\item $f(1,k)=-2/(k+\frac12)^3$.
+\item $P_{14}(t-\frac12,\frac12)=\frac1{256}t^3(t-1)(t+1)^5(566t^2-445t+89)$. For every $t\ge1$, $g(t,\frac12)=0$ and $\partial_kg(t,\frac12)=-\frac16T(t)$.
+\item The coefficient of $k^9$ in $P_{14}$ is $-\frac1{2048}(820n^2+180n+13)$. As $k\to\infty$, $g(t,k)\to c_t$, where
+\[
+c_t=\frac{(-1)^u(205u^2+250u+77)}{32\,(2u+1)^5\binom{2u}{u}^5},\qquad u=t-1.
+\]
+\item There are constants $C$ and $N$ such that $|f(t,k)|,|g(t,k)|\le C\,t^N(27/256)^t$ for all $t\ge1$ and all $k$ in $K=[\frac12,\infty)\cup\{|k-\frac12|\le\frac14\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $n=\frac12$ we have $\Gamma(n+\frac12)=\Gamma(2n)=1$, and the remaining Gamma quotient is $(2k+1)/(k+\frac12)^4$.
+
+(2) The factorisation is a direct computation. For $t\ge2$, the factor $1/\Gamma(k-2n+\frac32)=1/\Gamma(k+\frac52-2t)$ has a simple zero at $k=\frac12$, with derivative $-(2t-3)!$. Every other factor of $g$ is finite there. So $g(t,\frac12)=0$, and $\partial_kg(t,\frac12)$ is a ratio of factorials times $P_{14}(t-\frac12,\frac12)$, which simplifies to $-T(t)/6$. For $t=1$, the factor $t-1$ gives $g(1,\frac12)=0$, and a direct computation gives $\partial_kg(1,\frac12)=\frac{105}{16}=-T(1)/6$.
+
+(3) As $k\to\infty$ the Gamma quotient in $k$ is $\sim k^{-4}$, and $(2k+n+\frac12)P_{14}/((k+n+1)^5(4k+2n+1))\sim\frac12\,\mathrm{LC}_k(P_{14})\,k^4$. At $n=u+\frac12$, moreover, $\Gamma(n+\frac12)^{10}/\Gamma(2n)^5=\binom{2u}{u}^{-5}$.
+
+(4) Put $y=k+\frac12$ and $n=t-\frac12$. Then
+\[
+\frac{\Gamma(k+\frac12)^5\,\Gamma(k+3n)}{\Gamma(k+n+1)^5\,\Gamma(k-2n+\frac32)}
+=\frac{\prod_{j=1}^{2t-2}(y-j)\prod_{j=t}^{3t-3}(y+j)}{\prod_{i=0}^{t-1}(y+i)^4}.
+\]
+Pair the $4t-4$ numerator factors $y\pm a$, in increasing order of $a$, with the denominator factors $y+b$, where $b$ runs through $\{1,\dots,t-1\}$ four times; every pair then has $a\ge b$. The four leftover factors give $y^{-4}$. For real $y\ge1$, each ratio is at most $(y+a)/(y+b)$, which does not increase in $y$. For $|k-\frac12|\le\frac14$, each ratio is at most $\frac{1+a}{1+b}(1+\frac1b)$. In both cases the quotient is at most $C\,t^N|y|^{-4}\,(2t-1)!\,(3t-2)!/t!^5\le C\,t^N|y|^{-4}\,108^t$. The prefactor $\binom{2t-2}{t-1}^{-5}$ is at most $C\,t^{5/2}1024^{-t}$. The remaining rational factor is at most $C\,t^N(1+|y|)^4$, because $P_{14}$ has degree $9$ in $k$ and total degree $11$. Finally $108/1024=27/256$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pi4series}]
+For $k\in K$ put $s(k)=\sum_{t\ge1}g(t,k)$. By Lemma~\ref{lem:halffacts}(4), $s$ is continuous on $[\frac12,\infty)$ and holomorphic on $|k-\frac12|<\frac14$, and it may be differentiated termwise there. Summing~\eqref{eq:halfWZ} over $t$, and using $f(t,k)\to0$, gives
+\[
+s(k+1)-s(k)=-f(1,k)=\frac{2}{(k+\frac12)^3}.
+\]
+Hence $h(k)=s(k)+2\zeta(3,k+\frac12)$ has period $1$. By Lemma~\ref{lem:halffacts}(3) and (4) and dominated convergence, $s(k+N)\to\sum_tc_t$ as $N\to\infty$ for every real $k\ge\frac12$, so $h$ is the constant $\sum_tc_t$. Thus $s(k)=\sum_tc_t-2\zeta(3,k+\frac12)$ near $k=\frac12$, and therefore $s'(\frac12)=6\zeta(4)=\pi^4/15$. On the other hand, Lemma~\ref{lem:halffacts}(2) gives $s'(\frac12)=-\frac16\sum_tT(t)$.
+\end{proof}
+
+\begin{remark}
+Setting $k=\frac12$ in $s(k)=\sum_tc_t-2\zeta(3,k+\frac12)$ gives $\sum_tc_t=2\zeta(3)$, which is the series of Amdeberhan and Zeilberger~\cite{AZ},
+\[
+\zeta(3)=\frac1{64}\sum_{u\ge0}\frac{(-1)^u(205u^2+250u+77)\,u!^{10}}{(2u+1)!^5}.
+\]
+So the WZ pair of Zhao's series yields both this series for $\zeta(3)$ and Theorem~\ref{thm:pi4series}: they are the value and the $k$-derivative at $k=\frac12$ of the same function $s$. The ancillary script \texttt{verify\_pi4.py} checks parts (1)--(3) of Lemma~\ref{lem:halffacts} exactly.
+\end{remark}
+
+\subsection{Conjectures for Series XIV}\label{subsec:conjXIV}
 By~\eqref{eq:xivdec} and Lemma~\ref{lem:val},
 \begin{equation}\label{eq:mod9}
 S_{\rm XIV}(p)\equiv-768\bigl[G_{14}(m,-m)+\mathcal B\bigr]\pmod{p^9}.
 \end{equation}
-For $1\le t\le m$ put
-\[
-T(t)=\frac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}{t^4\,(2t-1)\,(3t-1)\,\binom{2t}{t}^3}.
-\]
 
 \begin{conjecture}\label{conj:C}
 For every prime $p>5$,
@@ -179,14 +239,28 @@ The two statements of Conjecture~\ref{conj:C} are related as follows. Suppose th
 \begin{equation}\label{eq:twoterms}
 -768\,G_{14}(m,-m)\equiv9p^4\pmod{p^9}\quad\text{and}\quad G_{14}(m+t,-m)\equiv\kappa_p\,p^8\,T(t)\pmod{p^9}\ \ (1\le t\le m)
 \end{equation}
-for some $p$-adic unit $\kappa_p$ independent of $t$. Then~\eqref{eq:mod9} shows that $S_{\rm XIV}(p)\equiv9p^4\pmod{p^9}$ if and only if~(C) holds. Both congruences in~\eqref{eq:twoterms} hold for all primes $7\le p\le31$, and~(C) holds for all primes $7\le p<1500$. The congruence (C) does not hold modulo $p^2$.
+for some $p$-adic unit $\kappa_p$ independent of $t$. Then~\eqref{eq:mod9} shows that $S_{\rm XIV}(p)\equiv9p^4\pmod{p^9}$ if and only if~(C) holds. Both congruences in~\eqref{eq:twoterms} hold for all primes $7\le p\le31$, and~(C) holds for all primes $7\le p<1500$. The second statement of Conjecture~\ref{conj:C} is the case $m=4$ of a conjecture of Guillera~\cite[\S4]{GuiBil}.
 
-The sum in~(C) is the truncation at $t=m$ of the following series.
+The sum in~(C) is the truncation at $t=m$ of the series of Theorem~\ref{thm:pi4series}. The proof of that theorem has a finite form, and it reduces~(C) to a single congruence, which we have not been able to prove.
 
-\begin{conjecture}\label{conj:pi4}
+\begin{proposition}\label{prop:Cred}
+Let $p>5$ be prime and $s_m(k)=\sum_{t=1}^mg(t,k)$. Then
 \[
-\sum_{t=1}^{\infty}\frac{(-1)^t\,(566t^2-445t+89)\binom{3t}{t}}{t^4\,(2t-1)\,(3t-1)\,\binom{2t}{t}^3}=-\frac25\pi^4 .
+\sum_{t=1}^{m}T(t)=-6\Bigl[s_m'(\tfrac p2)-\sum_{i=0}^{m-1}\partial_kf(m+1,\tfrac12+i)+6H^{(4)}_m\Bigr],
 \]
-\end{conjecture}
+and every term $\partial_kf(m+1,\frac12+i)$ with $0\le i<m$ is divisible by $p$. Consequently~(C) is equivalent to $s_m'(\frac p2)\equiv0\pmod p$.
+\end{proposition}
 
-The two sides of Conjecture~\ref{conj:pi4} agree to $79$ decimal digits. In the sense of Guillera and Rogers~\cite{GuiRog}, the series is an ``upside-down'' series: its summand is the reciprocal of a hypergeometric term of the kind that occurs in Ramanujan-type series, times a rational function.
+\begin{proof}
+Summing~\eqref{eq:halfWZ} over $1\le t\le m$ gives $s_m(k+1)-s_m(k)=f(m+1,k)+2/(k+\frac12)^3$. Differentiate this in $k$, sum it over $k=\frac12+i$ for $0\le i<m$, and use Lemma~\ref{lem:halffacts}(2); note that $\frac12+m=\frac p2$. This gives the identity. At $n=m+\frac12=\frac p2$ and $k=\frac12+i$, the factor $1/\Gamma(k-2n+\frac32)=1/\Gamma(i+2-p)$ has a simple zero, with derivative $\pm(p-2-i)!$. The factor $\Gamma(k+3n)=(i+\frac{3p-1}2)!$ has $p$-adic valuation exactly $1$. All other factors are $p$-adic units. Hence $\partial_kf(m+1,\frac12+i)\equiv0\pmod p$. Finally, $H^{(4)}_m\equiv0\pmod p$ for $p>5$.
+\end{proof}
+
+Modulo $p$, the identities $\binom{2t}{t}\equiv(-4)^t\binom mt$ and the analogous reduction of $\binom{3t}t$ turn~(C) into a congruence for a terminating sum. Let $0\le a<p$ with $3a+1\equiv0\pmod p$, and put $b=p-1-a$. For $p\equiv1\pmod3$, (C) is equivalent to
+\[
+\sum_{t=1}^{\min(a,b)}\Bigl(-\frac{27}{256}\Bigr)^t\frac{(566t^2-445t+89)\binom at\binom bt}{t^4(2t-1)(3t-1)\binom mt^4}\equiv0\pmod p.
+\]
+For $p\equiv2\pmod3$ the term $T(\frac{p+1}3)$ must be added on the left. Numerically, (C) has the refinement
+\begin{equation}\label{eq:Cp2}
+\sum_{t=1}^{m}T(t)\equiv-36\,H^{(4)}_m\equiv-\frac{2232}{5}\,p\,B_{p-5}\pmod{p^2}\qquad(7\le p\le43),
+\end{equation}
+in which $s_m'(\frac p2)$ and the sum over $i$ in Proposition~\ref{prop:Cred} are each divisible by $p^2$. The second congruence in~\eqref{eq:Cp2} is $H^{(4)}_m\equiv\frac{62}5pB_{p-5}\pmod{p^2}$~\cite{SunZH}. Since $2232=72\cdot31$, the sum vanishes modulo $p^2$ for $p=31$. Presumably~\eqref{eq:Cp2} accounts for the term $-\frac{837}{10}p^9B_{p-5}$ in the expected value of $S_{\rm XIV}(p)$ modulo $p^{10}$. The ancillary script \texttt{conjC\_reduction.py} checks these statements.

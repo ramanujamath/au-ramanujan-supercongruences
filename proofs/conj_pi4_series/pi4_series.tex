@@ -1,0 +1,112 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\title{A proof of Conjecture 9.7: an upside-down series for $\pi^4$}
+\author{Sumit Kumar Jha}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{thm}
+With $T(t)=\dfrac{(-1)^t(566t^2-445t+89)\binom{3t}{t}}{t^4(2t-1)(3t-1)\binom{2t}{t}^3}$,
+\[
+\sum_{t=1}^{\infty}T(t)=-\frac25\pi^4 .
+\]
+\end{theorem}
+
+The proof uses only the WZ pair $(F_{14},G_{14})$ of Series~XIV (Proposition~9.2), evaluated on the shifted lattice $n\in\frac12+\mathbb Z$ and differentiated in $k$.
+
+\section{The pair on the half-integer lattice}
+Let $P=P_{14}$ be the polynomial of the ancillary file \texttt{cert\_XIV.txt}, and put
+\[
+\Phi(n,k)=\frac{\Gamma(n+\frac12)^{10}}{\Gamma(2n)^5}\cdot\frac{(2k+n+\frac12)\,\Gamma(k+\frac12)^5\,\Gamma(k+3n)}{\Gamma(k+n+1)^5\,\Gamma(k-2n+\frac32)},\qquad
+\Psi(n,k)=\frac{\Phi(n,k)\,P(n,k)}{n^5(k+n+1)^5(4k+2n+1)},
+\]
+so that $F_{14}=(-1)^n\Phi$ and $G_{14}=(-1)^n\Psi$. For integers $t\ge1$ and real $k\ge\frac12$ define
+\[
+f(t,k)=(-1)^t\,\Phi(t-\tfrac12,k),\qquad g(t,k)=(-1)^t\,\Psi(t-\tfrac12,k).
+\]
+After division by $F_{14}(n,k)$, the WZ relation of Proposition~9.2 is an identity of rational functions in $n,k$ in which $F_{14}(n+1,k)/F_{14}(n,k)=-\Phi(n+1,k)/\Phi(n,k)$. The ratio $f(t+1,k)/f(t,k)$ is the same rational function at $n=t-\frac12$. Hence
+\begin{equation}\label{wz}
+f(t+1,k)-f(t,k)=g(t,k+1)-g(t,k)\qquad(t\ge1,\ k\ge\tfrac12),
+\end{equation}
+since no denominator vanishes there: $n^5(k+n+1)^5(4k+2n+1)>0$, and $\Gamma(k+\frac12)$, $\Gamma(k+3n)$ are finite.
+
+\section{Three facts}
+\begin{lemma}\label{facts}
+\begin{enumerate}
+\item $\Phi(\frac12,k)=\dfrac{2}{(k+\frac12)^3}$, so $f(1,k)=-2/(k+\frac12)^3$.
+\item $P(t-\frac12,\frac12)=\frac1{256}\,t^3(t-1)(t+1)^5(566t^2-445t+89)$, and for every $t\ge1$
+\[
+g(t,\tfrac12)=0,\qquad \frac{\partial g}{\partial k}(t,\tfrac12)=-\frac16\,T(t).
+\]
+\item The coefficient of $k^9$ in $P(n,k)$ is $-\frac1{2048}(820n^2+180n+13)$, and $g(t,k)\to c_t$ as $k\to\infty$, where
+\[
+c_t=\frac{(-1)^{u}(205u^2+250u+77)}{32\,(2u+1)^5\binom{2u}{u}^5},\qquad u=t-1 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $n=\frac12$ all of $\Gamma(n+\frac12)$, $\Gamma(2n)$ equal $1$, and $\Gamma(k+\frac32)/\Gamma(k+\frac12)=k+\frac12$.
+
+(2) The factorisation is a direct computation. For $t\ge2$ the factor $1/\Gamma(k-2n+\frac32)=1/\Gamma(k+\frac52-2t)$ has a simple zero at $k=\frac12$ with derivative $(-1)^{2t-3}(2t-3)!=-(2t-3)!$, and every other factor of $g$ is finite there. So $g(t,\frac12)=0$, and $\partial_kg(t,\frac12)$ is a ratio of factorials times $P(t-\frac12,\frac12)$. Simplifying gives $-T(t)/6$. For $t=1$ the factor $t-1$ of $P(t-\frac12,\frac12)$ gives $g(1,\frac12)=0$, and a direct computation gives $\partial_kg(1,\frac12)=\frac{105}{16}=-T(1)/6$. The script \texttt{verify\_pi4.py} checks these identities exactly.
+
+(3) As $k\to\infty$ with $n$ fixed, $\Gamma(k+\frac12)^5\Gamma(k+3n)/(\Gamma(k+n+1)^5\Gamma(k-2n+\frac32))\sim k^{-4}$, $2k+n+\frac12\sim2k$, and $P/((k+n+1)^5(4k+2n+1))\sim\mathrm{LC}_k(P)\,k^3/4$. Hence $\Psi(n,k)\to\Gamma(n+\frac12)^{10}\,\mathrm{LC}_k(P)/(2n^5\Gamma(2n)^5)$. At $n=u+\frac12$ we have $\Gamma(n+\frac12)^{10}/\Gamma(2n)^5=\binom{2u}{u}^{-5}$, and the stated $c_t$ follows.
+\end{proof}
+
+\section{A uniform bound}
+\begin{lemma}\label{bound}
+There are constants $C,N$ such that
+\[
+|g(t,k)|,\ |f(t,k)|\le C\,t^{N}\Bigl(\frac{27}{256}\Bigr)^{t}
+\]
+for all $t\ge1$ and all $k\in K:=[\tfrac12,\infty)\cup\{|k-\tfrac12|\le\tfrac14\}$.
+\end{lemma}
+
+\begin{proof}
+Put $y=k+\frac12$ and $n=t-\frac12$. Since $\Gamma(x+5t-4)/\Gamma(x)=(x)_{5t-4}$,
+\[
+A:=\frac{\Gamma(k+\frac12)^5\,\Gamma(k+3n)}{\Gamma(k+n+1)^5\,\Gamma(k-2n+\frac32)}
+=\frac{\prod_{j=1}^{2t-2}(y-j)\ \prod_{j=t}^{3t-3}(y+j)}{\prod_{i=0}^{t-1}(y+i)^4}.
+\]
+The numerator has $4t-4$ factors $y\pm a$ with $a$ running over $\{1,\dots,2t-2\}\cup\{t,\dots,3t-3\}$. Pair them, in increasing order of $a$, with the denominator factors $y+b$, where $b$ runs over $\{1,\dots,t-1\}$ four times. The $i$-th smallest $a$ is at least $\lceil i/4\rceil$, the $i$-th smallest $b$, so every pair has $a\ge b$. The four factors $y$ left over give $y^{-4}$.
+
+\emph{Real $k\ge\frac12$.} Here $y\ge1$, and $|y\pm a|/(y+b)\le(y+a)/(y+b)$, which is non-increasing in $y$ because $a\ge b$. Hence $|A|\le y^{-4}R_t$, where $R_t$ is the product of the ratios at $y=1$, namely
+\[
+R_t=\frac{(2t-1)!\,(3t-2)!}{t!^5}\le C\,t^N\,108^t .
+\]
+
+\emph{$|k-\frac12|\le\frac14$.} Here $\frac34\le|y|\le\frac54$, and $|y\pm a|/|y+b|\le(\frac54+a)/(\frac34+b)\le\frac{1+a}{1+b}(1+\frac{1}{b})$. The product of the factors $1+1/b$ is $t^{O(1)}$, so again $|A|\le C\,t^N108^t$.
+
+In both cases the prefactor is $\Gamma(n+\frac12)^{10}/\Gamma(2n)^5=\binom{2t-2}{t-1}^{-5}\le C\,t^{5/2}\,1024^{-t}$. The remaining factor is $(2k+n+\frac12)P(n,k)/(n^5(k+n+1)^5(4k+2n+1))$. $P$ has degree $9$ in $k$ and total degree $11$, and on $K$ we have $|k+n+1|\ge c\max(t,|y|)$ and $|4k+2n+1|\ge c\max(t,|y|)$. So this factor is at most $C\,t^{N}(1+|y|)^4$, and $(1+|y|)^4|y|^{-4}\le C$ on $K$. Multiplying, and using $108/1024=27/256$, gives the bound for $g$. For $f$, drop the last rational factor.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm}}
+For $k\in K$ put $s(k)=\sum_{t\ge1}g(t,k)$. By Lemma~\ref{bound} the series converges uniformly on $K$. So $s$ is holomorphic on the disc $|k-\frac12|<\frac14$, it may be differentiated termwise there, and it is continuous on $[\frac12,\infty)$. Summing~\eqref{wz} over $1\le t<M$ and letting $M\to\infty$ (Lemma~\ref{bound} gives $f(M,k)\to0$), we get $s(k+1)-s(k)=-f(1,k)=2/(k+\frac12)^3$ by Lemma~\ref{facts}(1). Let $\zeta(3,x)=\sum_{j\ge0}(x+j)^{-3}$ be the Hurwitz zeta function. Then $h(k)=s(k)+2\zeta(3,k+\frac12)$ satisfies $h(k+1)=h(k)$.
+
+Fix real $k\ge\frac12$. Lemma~\ref{facts}(3) and Lemma~\ref{bound}, by dominated convergence, give $s(k+N)\to\sum_tc_t$ as $N\to\infty$; also $\zeta(3,k+N+\frac12)\to0$. Thus $h(k)=\lim_N h(k+N)=\sum_tc_t$, a constant independent of $k$. Hence
+\[
+s(k)=\textstyle\sum_tc_t-2\zeta(3,k+\tfrac12)\qquad(k\ge\tfrac12),
+\]
+and both sides are holomorphic on the disc $|k-\frac12|<\frac14$, so they agree there. Differentiating at $k=\frac12$ and using $\partial_x\zeta(3,x)=-3\zeta(4,x)$,
+\[
+s'(\tfrac12)=6\,\zeta(4)=\frac{\pi^4}{15}.
+\]
+By Lemma~\ref{facts}(2), $s'(\frac12)=\sum_t\partial_kg(t,\frac12)=-\frac16\sum_tT(t)$. Therefore $\sum_tT(t)=-\frac{6\pi^4}{15}=-\frac25\pi^4$. \qed
+
+\begin{remark}
+Putting $k=\frac12$ in the formula for $s$ gives $0=\sum_tc_t-2\zeta(3)$, which is the Amdeberhan--Zeilberger series
+\[
+\zeta(3)=\frac1{64}\sum_{u\ge0}\frac{(-1)^u(205u^2+250u+77)\,u!^{10}}{(2u+1)!^5}.
+\]
+So the XIV pair yields both this series and Conjecture~9.7, as the value and the $k$-derivative of one function $s$ at $k=\frac12$.
+\end{remark}
+
+\begin{remark}[Relation to Conjecture C]
+In the exact decomposition of $S_{\rm XIV}(p)$ in Section~9.4 of the paper the terms of $\mathcal B$ are $G_{14}(m+t,-m)=G_{14}(t-\frac12+\frac p2,\ \frac12-\frac p2)$. They are the finite analogue of $g(t,\frac12+\varepsilon)$ with $\varepsilon=-p/2$, which is why they equal $p^8$ times a unit multiple of $T(t)$. The proof above suggests a route to Conjecture~C: telescope the XIV pair along $n=m+t$ ($1\le t\le m$) in $k$, with $F_{14}(m+1,k)$ in place of $2/(k+\frac12)^3$, and compare the resulting finite sum with harmonic sums modulo $p$.
+\end{remark}
+
+\end{document}
