@@ -51,12 +51,11 @@ where $a$ is the value at $n=0$ of the polynomial factor of $t_n$ (for example $
 \begin{theorem}\label{thm:main3}
 For Gourevich's series,
 \[
-\sum_{n=0}^{p-1}\frac{(\frac12)_n^7}{n!^7}\,\frac{(6n+1)(28n^2+8n+1)}{64^n}\equiv\Leg{-1}{p}p^3\pmod{p^6}.
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^7}{n!^7}\,\frac{(6n+1)(28n^2+8n+1)}{64^n}\equiv\Leg{-1}{p}p^3\pmod{p^7}.
 \]
-Moreover, modulo $p^7$ the difference between the two sides is $-16p^6(\Lambda_1-\lambda_p)$, where $\Lambda_1$ is an explicit sum of length $p$ and $\lambda_p$ an explicit constant (Section~\ref{sec:xvii}).
 \end{theorem}
 
-Theorem~\ref{thm:main3} reduces Au's conjecture to the single congruence $\Lambda_1\equiv\lambda_p\pmod p$ (Conjecture~\ref{conj:Au}), which holds for all primes $13\le p<600$.
+This is Au's conjecture. The proof (Section~\ref{sec:xvii}) first reduces it to a single congruence $\Lambda_1\equiv\lambda_p\pmod p$, where $\Lambda_1$ is an explicit sum of length $p$ and $\lambda_p$ an explicit constant. It then writes $\Lambda_1$ exactly in terms of colored double harmonic sums of level~$4$ and eliminates these with the stuffle relation, the reflection $n\mapsto p-n$ and the relation coming from $\sum_{a+b+c=p}1/(abc)$.
 
 \begin{theorem}\label{thm:main4}
 For Cullen's series~XIII and Zhao's series~XIV (defined in Section~\ref{sec:pi4}),
@@ -75,7 +74,7 @@ Each proof uses a WZ pair $(F,G)$ whose $k=0$ column is the given series. A tele
 \item an identity for $\sum_k\binom{x}{k}\binom{-1-x}{k}/k$ under the shift $x\mapsto x-1$ (Lemma~\ref{lem:R});
 \item a finite form of the series for $\arcsin^2$ (Theorem~\ref{thm:arcsin});
 \item functional equations of finite dilogarithms over $\F_p$ (Proposition~\ref{prop:polylog});
-\item for Series~XVII, relations among colored multiple harmonic sums of level~$4$ (Proposition~\ref{prop:rel}).
+\item for Series~XVII, a congruence for $H_{\lfloor p/4\rfloor}$ modulo $p^3$ (Lemma~\ref{lem:quarter}) and relations among colored double harmonic sums of level~$4$ (Proposition~\ref{prop:rel}).
 \end{itemize}
 Two \emph{acceleration identities} (Propositions~\ref{prop:accI} and~\ref{prop:accVIII}) express Series~I through the WZ pair of Series~IV and Series~VIII through the WZ pair of Series~IX.
 
