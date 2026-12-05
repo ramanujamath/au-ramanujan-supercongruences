@@ -20,6 +20,7 @@ Gourevich's 1/π³ series (XVII) and the 1/π⁴ series of Cullen (XIII) and Zha
 | [`journal/anc/`](journal/anc) | Ancillary files cited in Appendix A: WZ certificates `cert_XIII.txt`, `cert_XIV.txt`, kernel certificates `kernel_cert_*.txt`, and the scripts that check them |
 | [`cover_letter/`](cover_letter) | Cover letter to the editors (`.tex` and `.pdf`) |
 | [`extended/`](extended) | Longer working version, *"p-adic analogues of Ramanujan-type 1/π^k series from Au's WZ seeds: proofs, reductions, and a conjecture"* (32 pp.), with its `verification/` scripts |
+| [`proofs/au_conjecture_mod_p7/`](proofs/au_conjecture_mod_p7) | Proof of Conjecture 8.3 (Λ₁ ≡ λₚ mod p), hence of Au's conjecture for XVII mod p⁷: write-up (`.tex`, `.pdf`) and `verify_lambda1.py` |
 | [`scripts/vii_proof/`](scripts/vii_proof) | Scripts for the Series VII proof (Section 4) and the numerical law for all 14 series; see its own README |
 
 ### Journal vs. extended version
@@ -30,7 +31,7 @@ left out of the submission or downgraded there to conjectures:
 | Statement | `journal/` | `extended/` |
 |---|---|---|
 | XVII mod p⁶ | Theorem 1.2 | implied by the mod p⁷ claim |
-| XVII mod p⁷ (Au's conjecture) | reduced to Λ₁ ≡ λₚ (mod p), Conjecture 8.3 | claimed proved |
+| XVII mod p⁷ (Au's conjecture) | reduced to Λ₁ ≡ λₚ (mod p), Conjecture 8.3 — **now proved** in [`proofs/au_conjecture_mod_p7/`](proofs/au_conjecture_mod_p7) | claimed proved (the Λ₁ step was not derived there) |
 | XVII ≡ (−1/p)p³ − 3p⁷E_{p−5} mod p⁸ | Conjecture 8.4 | computer-assisted (Lemma 8.4) |
 | XIV mod p⁹ ⇔ congruence (C) | conditional, Conjecture 9.6 | Theorem 9.1(3) |
 | p-adic "π⁴ = 0" analysis, Appendix B audit of the 1103 proof | — | Sections 9.5–10, App. B |
@@ -62,6 +63,12 @@ python3 verify_wz.py            # WZ relations for the XIII and XIV pairs (Propo
 python3 check_kernel_certs.py   # the three kernel certificates of Appendix A.2, exact
 python3 kernel_deg3.py          # degree-three kernel identities, Appendix A.3, exact
 python3 check_lambda1.py        # Conjecture 8.3 (Λ₁ ≡ λₚ mod p) numerically, 13 ≤ p < 600
+```
+
+From `proofs/au_conjecture_mod_p7/` (SymPy):
+
+```sh
+python3 verify_lambda1.py 200   # exact algebra of the proof of Λ₁ ≡ λₚ, plus numerical checks of each lemma
 ```
 
 `prove.py <name> J dc dk dn ed` re-runs the certificate search for one kernel identity (slow); `ct.py`,

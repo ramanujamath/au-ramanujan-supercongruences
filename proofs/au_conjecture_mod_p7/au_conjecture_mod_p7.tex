@@ -1,0 +1,303 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Leg}[2]{\Bigl(\frac{#1}{#2}\Bigr)}
+\newcommand{\res}[1]{\langle #1\rangle}
+
+\title[Au's conjecture modulo $p^7$]{A proof of Au's conjecture for Gourevich's series modulo $p^7$}
+\author{Sumit Kumar Jha}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+In the journal version of \emph{Supercongruences for Ramanujan-type series for $1/\pi$, $1/\pi^2$, $1/\pi^3$ and $1/\pi^4$ via Wilf--Zeilberger pairs}, Theorem~8.1 shows that the truncation $S(p)$ of Gourevich's series satisfies $S(p)\equiv\Leg{-1}{p}p^3-16p^6(\Lambda_1-\lambda_p)\pmod{p^7}$, where $\Lambda_1$ is an explicit sum of length $p$ and $\lambda_p$ an explicit constant, and Conjecture~8.3 asserts $\Lambda_1\equiv\lambda_p\pmod p$. We prove Conjecture~8.3. The proof writes $\Lambda_1$ exactly as a combination of level-$4$ colored double harmonic sums and depth-one sums, eliminates the double sums with the stuffle relation, the reflection $n\mapsto p-n$ and the relation coming from $\sum_{a+b+c=p}1/(abc)$, and evaluates the depth-one sums classically. Together with Theorem~8.1 this proves Au's conjecture $S(p)\equiv\Leg{-1}{p}p^3\pmod{p^7}$ for all primes $p>5$.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Throughout, $p>5$ is prime, $m=(p-1)/2$, $\varepsilon\in\{1,3\}$ is the residue of $p$ modulo $4$, $c_4=\Leg{-1}{p}$, $q=(2^{p-1}-1)/p$, $B=B_{p-3}$ and $E=E_{p-3}$. All congruences are modulo $p$ in $\mathbb Z_{(p)}$. For an integer $N$ we write $\res N\in\{0,\dots,p-1\}$ for its residue modulo $p$; for $p\nmid N$ and $N>0$ we put $H^*_N=\sum_{i\le N,\ p\nmid i}1/i$.
+
+We recall the definitions of Section~8 of the journal version. For $1\le k<p$ let $Q_k=\frac1{16},\frac9{16},\frac{225}{16}$ according as $4k<p$, $p<4k<3p$ or $4k>3p$, and
+\[
+A_1(k)=\begin{cases}
+-2-\frac2k-20q+2\bigl(2H^*_{4k}+2H^*_{4k-1}-H_{2k-1}-H_{2k}-H_{k-1}-H_k\bigr), & 2k<p,\\[2pt]
+-2-\frac2k-20q+2\bigl(4H^*_{2j}-2H_j-H_{k-1}-H_k\bigr),\quad j=2k-p, & 2k>p.
+\end{cases}
+\]
+Call $k$ \emph{generic} if $k\ne m$ and $p\nmid(4k+1)(4k+3)$, and put
+\[
+\Lambda_1=\sum_{k\ \mathrm{generic}}\frac{Q_k(2k+1)A_1(k)}{(4k+1)^2(4k+3)^2},\qquad
+\lambda_p=\frac{809}{576}-\frac54c_4+\frac5{36}q+\frac{13}8c_4q+\frac{127}{64}c_4B .
+\]
+
+\begin{theorem}\label{thm:main}
+For every prime $p>5$, $\Lambda_1\equiv\lambda_p\pmod p$. Explicitly,
+\[
+\Lambda_1\equiv\begin{cases}\dfrac{89}{576}+\dfrac{127}{72}q+\dfrac{127}{64}B_{p-3}, & p\equiv1\pmod4,\\[8pt]
+\dfrac{1529}{576}-\dfrac{107}{72}q-\dfrac{127}{64}B_{p-3}, & p\equiv3\pmod4.\end{cases}
+\]
+\end{theorem}
+
+\begin{corollary}[Au's conjecture]
+For every prime $p>5$,
+\[
+\sum_{n=0}^{p-1}\frac{(\frac12)_n^7}{n!^7}\,\frac{(6n+1)(28n^2+8n+1)}{64^n}\equiv\Leg{-1}{p}p^3\pmod{p^7}.
+\]
+\end{corollary}
+\begin{proof}
+Theorem~8.1 of the journal version gives $S(p)\equiv c_4p^3-16p^6(\Lambda_1-\lambda_p)\pmod{p^7}$; apply Theorem~\ref{thm:main}.
+\end{proof}
+
+The proof has four steps: a simplification of $A_1$ (Lemma~\ref{lem:A}), an exact formula for $\Lambda_1$ in terms of colored sums (Lemma~\ref{lem:exact}), relations among colored double sums (Lemma~\ref{lem:rel}), and the values of the depth-one sums (Lemma~\ref{lem:depth1}).
+
+\section{Colored sums}
+For $j\ge1$ and residue classes $a,c,s$ modulo $4$ put
+\[
+Z_j(a)=\sum_{\substack{0<n<p\\ n\equiv a\ (4)}}\frac1{n^j},\qquad
+T_{12}(c,s)=\sum_{\substack{0<n<e<p\\ n\equiv c,\ e\equiv s\ (4)}}\frac1{n\,e^2},\qquad
+T_{21}(c,s)=\sum_{\substack{0<n<e<p\\ n\equiv c,\ e\equiv s\ (4)}}\frac1{n^2e}.
+\]
+Classes are always read modulo $4$; for instance $Z_1(\varepsilon-c)$ means $Z_1$ at the class of $\varepsilon-c$. We also use the partial sums $P_c(e)=\sum_{0<n<e,\ n\equiv c\,(4)}1/n$.
+
+\section{The simplification of $A_1$}
+
+\begin{lemma}\label{lem:A}
+For $1\le k<p$,
+\[
+A_1(k)\equiv-2-20q+8H_{\res{4k}}-4H_{\res{2k}}-4H_{k}\pmod p .
+\]
+\end{lemma}
+\begin{proof}
+If $N=tp+r$ with $0\le r<p$ and $t\ge0$, then $H^*_N=tH_{p-1}+\sum_{i\le r}1/(tp+i)\equiv H_r=H_{\res N}$, because $H_{p-1}\equiv0$.
+Let $2k<p$. Then $H^*_{4k-1}=H^*_{4k}-\frac1{4k}$, $H_{2k-1}=H_{2k}-\frac1{2k}$ and $H_{k-1}=H_k-\frac1k$, so $2(2H^*_{4k}+2H^*_{4k-1}-H_{2k-1}-H_{2k}-H_{k-1}-H_k)=8H^*_{4k}-4H_{2k}-4H_k-\frac1k+\frac1k+\frac2k$, and together with $-\frac2k$ the terms in $1/k$ cancel. Hence $A_1(k)=-2-20q+8H^*_{4k}-4H_{2k}-4H_k$, and $H^*_{4k}\equiv H_{\res{4k}}$, $H_{2k}=H_{\res{2k}}$.
+Let $2k>p$. Then $j=2k-p=\res{2k}$, $H^*_{2j}=H^*_{4k-2p}\equiv H_{\res{4k}}$, and the terms in $1/k$ are $-\frac2k+\frac2k=0$.
+\end{proof}
+
+\section{An exact formula for $\Lambda_1$}
+
+Let $x=\res{4k}$. As $k$ runs over $1,\dots,p-1$, so does $x$. Write $4k=x+up$ with $u=\lfloor4k/p\rfloor\in\{0,1,2,3\}$ and let $\rho\in\{0,1,2,3\}$ be the class of $x$ modulo $4$. Since $x\equiv-up\pmod 4$, $u$ depends only on $\rho$:
+\[
+u=u(\rho)=(-\varepsilon\rho)\bmod 4,\qquad Q_k=Q(\rho):=\tfrac1{16}\bigl(1,9,9,225\bigr)_{u(\rho)} .
+\]
+The index $k$ is generic exactly when $x\notin\{p-3,p-2,p-1\}$. Modulo $p$ we have $4k+1\equiv x+1$, $4k+3\equiv x+3$, $2k+1\equiv(x+2)/2$, and
+\[
+\frac{2k+1}{(4k+1)^2(4k+3)^2}\equiv\frac18\Bigl(\frac1{(x+1)^2}-\frac1{(x+3)^2}\Bigr).
+\]
+For $\rho\in\{0,1,2,3\}$ and a class $c$ put
+\[
+\gamma(\rho,c)=8-8\,[c\equiv\rho\ (2)]-16\,[c\equiv\rho\ (4)],
+\]
+\[
+C(\rho)=-2-20q-8\,[\rho\text{ odd}]\bigl(Z_1(0)+Z_1(2)\bigr)-16\sum_{v<u(\rho)}Z_1(-v\varepsilon).
+\]
+Thus $\gamma(\rho,\rho)=-16$, $\gamma(\rho,\rho+2)=0$ and $\gamma(\rho,\rho\pm1)=8$.
+
+\begin{lemma}\label{lem:Ax}
+With $A(x)$ the right-hand side of Lemma~\ref{lem:A},
+\[
+A(x)\equiv C(\rho)+\sum_{c}\gamma(\rho,c)P_c(x+1)\equiv C(\rho)+\sum_{c}\gamma(\rho,c)P_c(x+3)-\frac8{x+1}.
+\]
+\end{lemma}
+\begin{proof}
+We have $\res{2k}=\res{x/2}$, which is $x/2$ for even $x$ and $(x+p)/2$ for odd $x$. Writing $H_N=2\sum_{n\le 2N,\,2\mid n}1/n$ and reducing the terms with $n>p$ by $n\mapsto n-p$ (which changes the parity of $n$),
+\[
+H_{\res{2k}}\equiv2\Bigl([x\text{ odd}]\bigl(Z_1(0)+Z_1(2)\bigr)+\sum_{n\le x,\ n\equiv x\,(2)}\frac1n\Bigr).
+\]
+Similarly $k=(x+up)/4$, $H_k=4\sum_{n\le x+up,\,4\mid n}1/n$, and the multiples of $4$ in $(vp,(v+1)p)$ reduce to the class $-v\varepsilon$ modulo $4$; the last block $(up,up+x]$ reduces to the class $-u\varepsilon\equiv\rho$. Hence
+\[
+H_k\equiv4\Bigl(\sum_{v<u}Z_1(-v\varepsilon)+\sum_{n\le x,\ n\equiv x\,(4)}\frac1n\Bigr).
+\]
+Substituting these and $H_x=\sum_{n\le x}1/n$ into $A(x)$ gives $A(x)\equiv C(\rho)+\sum_{n\le x}\gamma(\rho,n)/n=C(\rho)+\sum_c\gamma(\rho,c)P_c(x+1)$. For the second form, $\sum_c\gamma(\rho,c)P_c(x+3)$ adds the terms $n=x+1$ and $n=x+2$, of classes $\rho+1$ and $\rho+2$, that is $8/(x+1)+0$.
+\end{proof}
+
+\begin{lemma}\label{lem:exact}
+Let $a_{cs}=16\bigl(Q(s-1)\gamma(s-1,c)-Q(s+1)\gamma(s+1,c)\bigr)$. Then
+\[
+128\,\Lambda_1\equiv\sum_{c,s}a_{cs}\,T_{12}(c,s)+R_\varepsilon\pmod p,
+\]
+where the integers $a_{cs}$ (row $c$, column $s$) are
+\[
+p\equiv1:\ \begin{pmatrix}-1728 & -16 & 1728 & 16\\
+3600 & -64 & -3600 & 64\\
+-1728 & 144 & 1728 & -144\\
+-144 & -64 & 144 & 64\end{pmatrix},\qquad
+p\equiv3:\ \begin{pmatrix}1728 & -16 & -1728 & 16\\
+144 & -64 & -144 & 64\\
+1728 & 144 & -1728 & -144\\
+-3600 & -64 & 3600 & 64\end{pmatrix},
+\]
+and $R_\varepsilon$ is the depth-one expression
+\begin{align*}
+R_1&=5184 Z_1(0) Z_2(0) + 144 Z_1(0) Z_2(1) - 5184 Z_1(0) Z_2(2) - 144 Z_1(0) Z_2(3)\\
+&\quad  - 450 Z_1(0) - 34 Z_1(1) + 5328 Z_1(2) Z_2(0) - 5328 Z_1(2) Z_2(2)\\
+&\quad  + 450 Z_1(2) + 3600 Z_1(3) Z_2(0) + 144 Z_1(3) Z_2(1) - 3600 Z_1(3) Z_2(2)\\
+&\quad  - 144 Z_1(3) Z_2(3) + 34 Z_1(3) + 4320 Z_2(0) q - 468 Z_2(0)\\
+&\quad  + 160 Z_2(1) q - 20 Z_2(1) - 4320 Z_2(2) q - 468 Z_2(2)\\
+&\quad  - 160 Z_2(3) q - 20 Z_2(3) + \frac{160 q}{9} + \frac{178}{9},\\
+R_3&=- 5184 Z_1(0) Z_2(0) + 144 Z_1(0) Z_2(1) + 5184 Z_1(0) Z_2(2) - 144 Z_1(0) Z_2(3)\\
+&\quad  - 914 Z_1(0) - 3600 Z_1(1) Z_2(0) + 144 Z_1(1) Z_2(1) + 3600 Z_1(1) Z_2(2)\\
+&\quad  - 144 Z_1(1) Z_2(3) - 918 Z_1(1) - 5328 Z_1(2) Z_2(0) + 5328 Z_1(2) Z_2(2)\\
+&\quad  - 1782 Z_1(2) + 14 Z_1(3) - 4320 Z_2(0) q - 468 Z_2(0)\\
+&\quad  + 160 Z_2(1) q - 20 Z_2(1) + 4320 Z_2(2) q - 468 Z_2(2)\\
+&\quad  - 160 Z_2(3) q - 20 Z_2(3) - \frac{9920 q}{9} + \frac{3058}{9}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+By the formula for the weight above,
+\[
+8\Lambda_1\equiv\sum_{x=1}^{p-4}Q(\rho)A(x)\Bigl(\frac1{(x+1)^2}-\frac1{(x+3)^2}\Bigr).
+\]
+In the first part put $e=x+1$ and use the first form of Lemma~\ref{lem:Ax}; in the second put $e=x+3$ and use the second form. Since $e$ is an integer with $e\le p-1$, the class of $x$ is that of $e-1$, respectively $e-3\equiv e+1$:
+\begin{align*}
+8\Lambda_1&\equiv\sum_{e=2}^{p-3}\frac{Q(e-1)\bigl[C(e-1)+\sum_c\gamma(e-1,c)P_c(e)\bigr]}{e^2}\\
+&\quad-\sum_{e=4}^{p-1}\frac{Q(e+1)\bigl[C(e+1)+\sum_c\gamma(e+1,c)P_c(e)-\frac8{e-2}\bigr]}{e^2}.
+\end{align*}
+Extend both sums to $1\le e\le p-1$ (except in the term $8/(e-2)$). The full sums are
+$\sum_{c,s}\bigl(Q(s-1)\gamma(s-1,c)-Q(s+1)\gamma(s+1,c)\bigr)T_{12}(c,s)+\sum_s\bigl(Q(s-1)C(s-1)-Q(s+1)C(s+1)\bigr)Z_2(s)$.
+The terms added back are those with $e\in\{1,p-2,p-1\}$ in the first sum and $e\in\{1,2,3\}$ in the second; there $P_c(e)$ is a rational number for $e\le3$, and $P_c(p-d)=Z_1(c)-\sum_{j\le d,\ p-j\equiv c}\frac1{p-j}\equiv Z_1(c)+\sum_{j\le d,\ \varepsilon-j\equiv c}\frac1j$ for $d=1,2$, while $1/(p-d)^2\equiv1/d^2$. Finally
+\[
+\sum_{e=4}^{p-1}\frac{8\,Q(e+1)}{(e-2)e^2}=8\sum_{e=4}^{p-1}Q(e+1)\Bigl(\frac1{4(e-2)}-\frac1{4e}-\frac1{2e^2}\Bigr)
+\]
+is a combination of $Z_1$, $Z_2$ and rationals after the shift $e-2=d$ and the removal of the terms $e\le3$ and $d\in\{p-2,p-1\}$. Multiplying by $16$ and collecting gives the stated $a_{cs}$ and $R_\varepsilon$.
+\end{proof}
+
+\begin{remark}
+This is the ``structure of the weights $W(n,E)$'' that Section~8.5 of the journal version observed numerically. The only exceptional line is the term $-8/(e-2)$, and the boundary terms are the six values of $e$ listed in the proof.
+\end{remark}
+
+\section{Relations}
+
+\begin{lemma}\label{lem:rel}
+For all classes $c,s$, and for all classes $r_1,r_2,r_3$ with $r_1+r_2+r_3\equiv\varepsilon\pmod4$, the following hold modulo $p$:
+\begin{align*}
+\mathrm{St}(c,s)&:=T_{12}(c,s)+T_{21}(s,c)-Z_1(c)Z_2(s)+[c=s]\,Z_3(c)=0,\\
+\mathrm{Re}(c,s)&:=T_{12}(c,s)+T_{21}(\varepsilon-s,\varepsilon-c)\equiv0,\\
+X(r_1,r_2,r_3)&:=T_{21}(r_3,\varepsilon-r_1)+T_{21}(r_3,\varepsilon-r_2)\ \text{ is invariant under permutations of }(r_1,r_2,r_3).
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{Stuffle.} Split $Z_1(c)Z_2(s)=\sum_{n,e}1/(ne^2)$ according as $n<e$, $n>e$ or $n=e$.
+
+\emph{Reflection.} Substitute $n'=p-n$, $e'=p-e$. Then $n<e$ becomes $e'<n'$, the classes become $\varepsilon-c$ and $\varepsilon-s$, and $1/(ne^2)\equiv-1/(n'e'^2)$.
+
+\emph{The sum over $a+b+c=p$.} Let $\Sigma=\sum 1/(abc)$ over $a,b,c\ge1$ with $a+b+c=p$ and $a\equiv r_1$, $b\equiv r_2$, $c\equiv r_3$; it is symmetric in the three pairs $(a,r_1),(b,r_2),(c,r_3)$. Fix $c$ and put $e=p-c$. Since $\frac1{ab}=\frac1e\bigl(\frac1a+\frac1b\bigr)$,
+\[
+\sum_{a+b=e}\frac1{ab}=\frac1e\bigl(P_{r_1}(e)+P_{r_2}(e)\bigr).
+\]
+Now $1/e\equiv-1/c$, and $P_{r_1}(p-c)=\sum_{a<p-c}1/a\equiv-\sum_{a'>c,\ a'\equiv\varepsilon-r_1}1/a'$ with $a'=p-a$. Hence
+$\Sigma\equiv\sum_c\frac1{c^2}\sum_{a'>c}\frac1{a'}+(r_1\leftrightarrow r_2)=X(r_1,r_2,r_3)$, and $X$ inherits the symmetry of $\Sigma$.
+\end{proof}
+
+\section{Depth-one sums}
+
+\begin{lemma}\label{lem:depth1}
+Modulo $p$,
+\begin{gather*}
+Z_1(0)\equiv-\tfrac34q,\quad Z_1(2)\equiv-\tfrac14q,\quad Z_1(\varepsilon)\equiv\tfrac34q,\quad Z_1(\varepsilon+2)\equiv\tfrac14q;\\
+Z_2(0)\equiv Z_2(\varepsilon)\equiv\tfrac14c_4E,\qquad Z_2(2)\equiv Z_2(\varepsilon+2)\equiv-\tfrac14c_4E;\\
+Z_3(0)\equiv-\tfrac9{64}B,\quad Z_3(2)\equiv-\tfrac7{64}B,\quad Z_3(\varepsilon)\equiv\tfrac9{64}B,\quad Z_3(\varepsilon+2)\equiv\tfrac7{64}B.
+\end{gather*}
+\end{lemma}
+\begin{proof}
+We have $Z_j(0)=4^{-j}H^{(j)}_{\lfloor p/4\rfloor}$ and $Z_j(0)+Z_j(2)=2^{-j}H^{(j)}_m$, and the reflection $n\mapsto p-n$ gives $Z_j(\varepsilon-a)\equiv(-1)^jZ_j(a)$. The inputs are Lehmer's $H_m\equiv-2q$, $H^{(2)}_m\equiv0$, $H^{(3)}_m\equiv-2B$ and $H_{\lfloor p/4\rfloor}\equiv-3q$, and $H^{(2)}_{\lfloor p/4\rfloor}\equiv4c_4E$ (Lehmer, Z.-H.~Sun); these are (K2) and (K4) of the journal version. It remains to show $H^{(3)}_{\lfloor p/4\rfloor}\equiv-9B$. Put $N=\lfloor p/4\rfloor$ and $n=p-3$. Since $k^{-3}\equiv k^{n-1}$,
+\[
+H^{(3)}_N\equiv\sum_{k=1}^Nk^{n-1}=\frac{B_n(N+1)-B_n}{n},
+\]
+and $N+1=r+p/4$ with $r\in\{\frac14,\frac34\}$. The Taylor expansion $B_n(r+p/4)=\sum_i\binom ni B_{n-i}(r)(p/4)^i$ has $p$-integral coefficients, so $B_n(N+1)\equiv B_n(r)$. For even $n$, $B_n(\frac34)=B_n(\frac14)=2^{-n}(2^{1-n}-1)B_n$, and $2^{-n}\equiv4$, $2^{1-n}\equiv8$. Hence $B_n(N+1)\equiv28B$ and $H^{(3)}_N\equiv27B/(-3)=-9B$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Consider the following integer combination of the relations of Lemma~\ref{lem:rel} (each entry is a relation and its multiplier).
+
+\medskip
+\noindent$p\equiv1\pmod4$:\par\smallskip
+{\small\noindent\begin{tabular}{@{}ll@{\quad}ll@{\quad}ll@{}}
+$\mathrm{St}(0,0)$ & $1792$ & $\mathrm{St}(1,1)$ & $-64$ & $\mathrm{Re}(2,3)$ & $-144$ \\
+$\mathrm{Re}(0,0)$ & $-3520$ & $\mathrm{St}(1,2)$ & $-3600$ & $\mathrm{St}(3,0)$ & $-144$ \\
+$\mathrm{St}(0,1)$ & $1792$ & $\mathrm{St}(1,3)$ & $64$ & $\mathrm{St}(3,1)$ & $-64$ \\
+$\mathrm{Re}(0,1)$ & $-1808$ & $\mathrm{St}(2,0)$ & $-1792$ & $\mathrm{St}(3,2)$ & $144$ \\
+$\mathrm{Re}(0,2)$ & $1728$ & $\mathrm{Re}(2,0)$ & $64$ & $\mathrm{St}(3,3)$ & $64$ \\
+$\mathrm{St}(0,3)$ & $-3584$ & $\mathrm{St}(2,1)$ & $1792$ & $X(0,0,1)-X(0,1,0)$ & $1792$ \\
+$\mathrm{Re}(0,3)$ & $3600$ & $\mathrm{Re}(2,1)$ & $-1648$ & $X(0,2,3)-X(2,3,0)$ & $-1792$ \\
+$\mathrm{St}(1,0)$ & $3600$ & $\mathrm{Re}(2,2)$ & $1728$ & $X(1,1,3)-X(1,3,1)$ & $1792$ \\
+\end{tabular}}
+
+\medskip
+\noindent$p\equiv3\pmod4$:\par\smallskip
+{\small\noindent\begin{tabular}{@{}ll@{\quad}ll@{\quad}ll@{}}
+$\mathrm{St}(0,0)$ & $-1792$ & $\mathrm{St}(1,1)$ & $-1792$ & $\mathrm{St}(3,1)$ & $-64$ \\
+$\mathrm{Re}(0,0)$ & $3520$ & $\mathrm{Re}(1,1)$ & $1728$ & $\mathrm{St}(3,2)$ & $3600$ \\
+$\mathrm{St}(0,1)$ & $3584$ & $\mathrm{Re}(1,2)$ & $-144$ & $\mathrm{St}(3,3)$ & $64$ \\
+$\mathrm{Re}(0,1)$ & $-3600$ & $\mathrm{Re}(1,3)$ & $64$ & $X(0,0,3)-X(0,3,0)$ & $-1792$ \\
+$\mathrm{Re}(0,2)$ & $-1728$ & $\mathrm{St}(2,0)$ & $1728$ & $X(0,1,2)-X(0,2,1)$ & $-1792$ \\
+$\mathrm{St}(0,3)$ & $-1792$ & $\mathrm{St}(2,1)$ & $144$ & $X(0,1,2)-X(1,2,0)$ & $1792$ \\
+$\mathrm{Re}(0,3)$ & $1808$ & $\mathrm{St}(2,2)$ & $-1728$ & $X(1,3,3)-X(3,3,1)$ & $1792$ \\
+$\mathrm{St}(1,0)$ & $1792$ & $\mathrm{St}(2,3)$ & $-144$ & & \\
+$\mathrm{Re}(1,0)$ & $-1648$ & $\mathrm{St}(3,0)$ & $-3600$ & & \\
+\end{tabular}}
+\medskip
+
+A direct expansion shows that this combination equals $\sum_{c,s}a_{cs}T_{12}(c,s)-D_\varepsilon$, with no other double sum, where
+\begin{align*}
+D_1&=1792 Z_1(0) Z_2(0) + 1792 Z_1(0) Z_2(1) - 3584 Z_1(0) Z_2(3) + 3600 Z_1(1) Z_2(0)\\
+&\quad  - 64 Z_1(1) Z_2(1) - 3600 Z_1(1) Z_2(2) + 64 Z_1(1) Z_2(3) - 1792 Z_1(2) Z_2(0)\\
+&\quad  + 1792 Z_1(2) Z_2(1) - 144 Z_1(3) Z_2(0) - 64 Z_1(3) Z_2(1) + 144 Z_1(3) Z_2(2)\\
+&\quad  + 64 Z_1(3) Z_2(3) - 1792 Z_3(0) + 64 Z_3(1) - 64 Z_3(3),\\
+D_3&=- 1792 Z_1(0) Z_2(0) + 3584 Z_1(0) Z_2(1) - 1792 Z_1(0) Z_2(3) + 1792 Z_1(1) Z_2(0)\\
+&\quad  - 1792 Z_1(1) Z_2(1) + 1728 Z_1(2) Z_2(0) + 144 Z_1(2) Z_2(1) - 1728 Z_1(2) Z_2(2)\\
+&\quad  - 144 Z_1(2) Z_2(3) - 3600 Z_1(3) Z_2(0) - 64 Z_1(3) Z_2(1) + 3600 Z_1(3) Z_2(2)\\
+&\quad  + 64 Z_1(3) Z_2(3) + 1792 Z_3(0) + 1792 Z_3(1) + 1728 Z_3(2)\\
+&\quad  - 64 Z_3(3).
+\end{align*}
+Since the combination is $\equiv0$, Lemma~\ref{lem:exact} gives $128\Lambda_1\equiv D_\varepsilon+R_\varepsilon$, that is
+\begin{align*}
+128\Lambda_1&\equiv 6976 Z_1(0) Z_2(0) + 1936 Z_1(0) Z_2(1) - 5184 Z_1(0) Z_2(2) - 3728 Z_1(0) Z_2(3)\\
+&\quad  - 450 Z_1(0) + 3600 Z_1(1) Z_2(0) - 64 Z_1(1) Z_2(1) - 3600 Z_1(1) Z_2(2)\\
+&\quad  + 64 Z_1(1) Z_2(3) - 34 Z_1(1) + 3536 Z_1(2) Z_2(0) + 1792 Z_1(2) Z_2(1)\\
+&\quad  - 5328 Z_1(2) Z_2(2) + 450 Z_1(2) + 3456 Z_1(3) Z_2(0) + 80 Z_1(3) Z_2(1)\\
+&\quad  - 3456 Z_1(3) Z_2(2) - 80 Z_1(3) Z_2(3) + 34 Z_1(3) + 4320 Z_2(0) q\\
+&\quad  - 468 Z_2(0) + 160 Z_2(1) q - 20 Z_2(1) - 4320 Z_2(2) q\\
+&\quad  - 468 Z_2(2) - 160 Z_2(3) q - 20 Z_2(3) - 1792 Z_3(0)\\
+&\quad  + 64 Z_3(1) - 64 Z_3(3) + \frac{160 q}{9} + \frac{178}{9}\quad(p\equiv1),\\
+128\Lambda_1&\equiv - 6976 Z_1(0) Z_2(0) + 3728 Z_1(0) Z_2(1) + 5184 Z_1(0) Z_2(2) - 1936 Z_1(0) Z_2(3)\\
+&\quad  - 914 Z_1(0) - 1808 Z_1(1) Z_2(0) - 1648 Z_1(1) Z_2(1) + 3600 Z_1(1) Z_2(2)\\
+&\quad  - 144 Z_1(1) Z_2(3) - 918 Z_1(1) - 3600 Z_1(2) Z_2(0) + 144 Z_1(2) Z_2(1)\\
+&\quad  + 3600 Z_1(2) Z_2(2) - 144 Z_1(2) Z_2(3) - 1782 Z_1(2) - 3600 Z_1(3) Z_2(0)\\
+&\quad  - 64 Z_1(3) Z_2(1) + 3600 Z_1(3) Z_2(2) + 64 Z_1(3) Z_2(3) + 14 Z_1(3)\\
+&\quad  - 4320 Z_2(0) q - 468 Z_2(0) + 160 Z_2(1) q - 20 Z_2(1)\\
+&\quad  + 4320 Z_2(2) q - 468 Z_2(2) - 160 Z_2(3) q - 20 Z_2(3)\\
+&\quad  + 1792 Z_3(0) + 1792 Z_3(1) + 1728 Z_3(2) - 64 Z_3(3)\\
+&\quad  - \frac{9920 q}{9} + \frac{3058}{9}\quad(p\equiv3).
+\end{align*}
+Substitute Lemma~\ref{lem:depth1}. The terms in $E$ and in $qE$ cancel. What remains is
+\[
+128\Lambda_1\equiv\frac{178}9+\frac{2032}9q+254B\quad(p\equiv1),\qquad
+128\Lambda_1\equiv\frac{3058}9-\frac{1712}9q-254B\quad(p\equiv3),
+\]
+which is the statement of Theorem~\ref{thm:main}. Finally,
+$\lambda_p=\frac{809}{576}\mp\frac54+\bigl(\frac5{36}\pm\frac{13}8\bigr)q\pm\frac{127}{64}B$ equals $\frac{89}{576}+\frac{127}{72}q+\frac{127}{64}B$ for $c_4=1$ and $\frac{1529}{576}-\frac{107}{72}q-\frac{127}{64}B$ for $c_4=-1$. \qed
+
+\begin{remark}
+The proof uses neither the doubling relations nor the relations from $\sum_{a+b+c=2p}$, and the constant $\Theta=T_{12}(0,0)$ of the extended version never enters: the coefficient vector of $\Lambda_1$ lies in the span of the three families in Lemma~\ref{lem:rel}. The constants $\frac{89}{576}+\frac5{36}q$ and $\frac{1529}{576}-\frac{155}{18}q$ of formula~(7) of the journal version, which were found numerically there, are now derived: in the present normalisation their role is played by the rational and $q$-terms of $R_\varepsilon$, which come from $C(\rho)$ and the boundary terms of Lemma~\ref{lem:exact}. The mod $p^8$ refinement (Conjecture~8.4) still needs $\Lambda_2$, which involves colored triple sums of weight $4$.
+\end{remark}
+
+\section*{Verification}
+The script \texttt{verify\_lambda1.py} in this folder checks the algebra of the proof exactly: it builds $a_{cs}$ and $R_\varepsilon$ from the recipe in the proof of Lemma~\ref{lem:exact}, checks that the multipliers above eliminate every double sum, and checks that the substitution of Lemma~\ref{lem:depth1} gives $\lambda_p$. It also checks Lemmas~\ref{lem:A}--\ref{lem:depth1} and the theorem numerically for all primes $7\le p<200$.
+
+\end{document}
